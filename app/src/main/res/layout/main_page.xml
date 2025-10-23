@@ -2,6 +2,7 @@
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -18,9 +19,11 @@
             android:id="@+id/searchEditText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="Search..."
+            android:autofillHints=""
+            android:hint="@string/hint_search"
             style="@style/ThemeOverlay.Material3.TextInputEditText"
             android:backgroundTint="@color/md_theme_primaryContainer"
+            android:inputType="text"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
             android:drawableStart="@android:drawable/ic_menu_search"
@@ -40,7 +43,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="8"
-        android:background="@color/cardview_light_background">
+        android:background="@color/md_theme_background">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -51,7 +54,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Scrollable content..."
+                android:text="@string/placeholder_scrollable_content"
                 style="@style/TextAppearance.AppCompat.Title"/>
         </LinearLayout>
     </ScrollView>
@@ -69,13 +72,16 @@
             android:layout_height="match_parent"
             android:layout_margin="15dp"
             android:layout_weight="1"
+            android:contentDescription="@string/description_home_button"
             android:src="@drawable/home"
-            app:tint="@color/md_theme_primary_mediumContrast"/>
+            app:tint="@color/md_theme_primary_mediumContrast"
+            tools:ignore="NestedWeights" />
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_margin="15dp"
             android:layout_weight="1"
+            android:contentDescription="@string/description_charts_button"
             android:src="@drawable/line_chart"
             app:tint="@color/md_theme_primary_mediumContrast"/>
         <ImageView
@@ -83,6 +89,7 @@
             android:layout_height="match_parent"
             android:layout_margin="15dp"
             android:layout_weight="1"
+            android:contentDescription="@string/description_saved_button"
             android:src="@drawable/diskette"
             app:tint="@color/md_theme_primary_mediumContrast"/>
         <ImageView
@@ -90,6 +97,7 @@
             android:layout_height="match_parent"
             android:layout_margin="15dp"
             android:layout_weight="1"
+            android:contentDescription="@string/description_settings_button"
             android:src="@drawable/settings"
             app:tint="@color/md_theme_primary_mediumContrast" />
 

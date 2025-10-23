@@ -1,4 +1,29 @@
 <resources>
     <string name="app_name">SongCatalogueApp</string>
     <string name="message"> Message </string>
+    <string name="title_login">LOGIN</string>
+    <string name="label_email">Email</string>
+    <string name="hint_enter_your_email">Enter your email</string>
+    <string name="label_password">Password</string>
+    <string name="hint_enter_your_password">Enter your password</string>
+    <string name="switch_remember_me">Remember me</string>
+    <string name="button_login">Login</string>
+    <string name="title_register">REGISTER</string>
+    <string name="label_name_and_surname">Name and Surname</string>
+    <string name="hint_name_and_surname">Enter full name</string>
+    <string name="label_nickname">Nickname</string>
+    <string name="hint_nickname">Enter nickname</string>
+    <string name="hint_email">Enter email</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="hint_re_enter_password">Re-enter password</string>
+    <string name="button_register">Register</string>
+    <string name="hint_search">Search...</string>
+    <string name="description_home_button">Home button</string>
+    <string name="description_charts_button">Charts button</string>
+    <string name="description_saved_button">Saved button</string>
+    <string name="description_settings_button">Settings button</string>
+    <string name="appname_sound">SOUND</string>
+    <string name="appname_scout">SCOUT</string>
+    <string name="placeholder_scrollable_content">Scrollable content...</string>
 </resources>
