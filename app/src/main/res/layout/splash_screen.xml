@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Lottie animation view -->
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottieAnimation"
         android:layout_width="0dp"
@@ -18,6 +19,7 @@
         app:lottie_autoPlay="true"
         app:lottie_loop="true"/>
 
+    <!-- 1st half of app name -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,6 +30,7 @@
         app:layout_constraintVertical_bias="0.3"
         style="@style/AppTitle"/>
 
+    <!-- 2nd half of app name -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

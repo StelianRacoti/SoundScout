@@ -5,16 +5,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Title of the page -->
     <TextView
         android:id="@+id/login_title"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="@dimen/title_view_height"
         style = "@style/TextAppearance.AppCompat.Large"
         android:gravity="center"
+        android:textAllCaps="true"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/login_email"
         android:text="@string/title_login"/>
 
-    <!-- Email Label -->
+    <!-- Email label -->
     <TextView
         android:id="@+id/login_email"
         android:layout_width="wrap_content"
@@ -23,10 +26,11 @@
         style="@style/TextAppearance.AppCompat.Medium"
         app:layout_constraintTop_toBottomOf="@id/login_title"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="24dp"
-        android:layout_marginStart="16dp" />
+        app:layout_constraintBottom_toTopOf="@id/login_text_email"
+        android:layout_marginTop="@dimen/login_label_top_margin"
+        android:layout_marginStart="@dimen/login_margin_horizontal"/>
 
-    <!-- Email Input -->
+    <!-- Email box -->
     <EditText
         android:id="@+id/login_text_email"
         android:layout_width="0dp"
@@ -35,26 +39,28 @@
         android:hint="@string/hint_email"
         android:inputType="textEmailAddress"
         style="@style/MyFormEditText"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginStart="@dimen/login_margin_horizontal"
+        android:layout_marginEnd="@dimen/login_margin_horizontal"
+        android:layout_marginTop="@dimen/login_box_top_margin"
         app:layout_constraintTop_toBottomOf="@id/login_email"
+        app:layout_constraintBottom_toTopOf="@id/label_password"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Password Label -->
+    <!-- Password label -->
     <TextView
         android:id="@+id/label_password"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_password"
         style="@style/TextAppearance.AppCompat.Medium"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="16dp"
+        android:layout_marginTop="@dimen/login_label_top_margin"
+        android:layout_marginStart="@dimen/login_margin_horizontal"
         app:layout_constraintTop_toBottomOf="@id/login_text_email"
+        app:layout_constraintBottom_toTopOf="@id/edit_text_password"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Password Input -->
+    <!-- Password box -->
     <EditText
         android:id="@+id/edit_text_password"
         android:layout_width="0dp"
@@ -63,26 +69,30 @@
         android:hint="@string/hint_password"
         android:inputType="textPassword"
         style="@style/MyFormEditText"
-        android:layout_marginTop="4dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="@dimen/login_box_top_margin"
+        android:layout_marginStart="@dimen/login_margin_horizontal"
+        android:layout_marginEnd="@dimen/login_margin_horizontal"
         app:layout_constraintTop_toBottomOf="@id/label_password"
+        app:layout_constraintBottom_toTopOf="@id/login_switch"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Switch for "remember me" -->
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/login_switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
         app:layout_constraintTop_toBottomOf="@id/edit_text_password"
+        app:layout_constraintBottom_toTopOf="@id/login_button"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="@dimen/login_label_top_margin"
         android:thumbTint="@color/md_theme_secondary_mediumContrast"
         android:trackTint="@color/md_theme_secondaryContainer_mediumContrast"
         android:text="@string/switch_remember_me"/>
 
+    <!-- Login button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/login_button"
         android:layout_width="wrap_content"
@@ -90,12 +100,12 @@
         android:text="@string/button_login"
         app:icon="@drawable/enter"
         app:iconGravity="textStart"
-        app:iconPadding="8dp"
-        app:iconSize="24dp"
+        app:iconPadding="@dimen/button_icon_padding"
+        app:iconSize="@dimen/button_icon_size"
         app:layout_constraintTop_toBottomOf="@id/login_switch"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="@dimen/login_label_top_margin"
         style="@style/RegisterButton" />
 
 
