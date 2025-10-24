@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Search view (fixed at top) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/menu_height"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/scrollView"
+        android:backgroundTint="@color/md_theme_secondary_mediumContrast" >
+        <!-- Search bar -->
+        <EditText
+            android:id="@+id/searchEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_search"
+            style="@style/ThemeOverlay.Material3.TextInputEditText"
+            android:backgroundTint="@color/md_theme_primaryContainer"
+            android:inputType="text"
+            android:paddingStart="@dimen/search_bar_padding"
+            android:paddingEnd="@dimen/search_bar_padding"
+            android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawablePadding="@dimen/search_drawable_padding"
+            android:drawableTint="@color/md_theme_onSecondary_mediumContrast"
+            android:textColor="@color/md_theme_onSecondary_mediumContrast"
+            android:textColorHint="@color/md_theme_onSecondary_mediumContrast"
+             />
+    </androidx.cardview.widget.CardView>
+
+
+
+
+    <!-- Scrollable content (middle) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/searchView"
+        app:layout_constraintBottom_toTopOf="@id/menuView"
+        android:background="@color/md_theme_background">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/placeholder_scrollable_content"
+            app:layout_constraintTop_toTopOf="@id/scrollView"
+            app:layout_constraintLeft_toLeftOf="@id/scrollView"
+            style="@style/TextAppearance.AppCompat.Large"
+            />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Menu view (fixed at bottom) -->
+    <LinearLayout
+        android:id="@+id/menuView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/menu_height"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/scrollView"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:background="@color/md_theme_secondaryContainer">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/main_page_icon_margin"
+            android:layout_weight="1"
+            android:contentDescription="@string/description_home_button"
+            android:src="@drawable/home"
+            app:tint="@color/md_theme_primary_mediumContrast"
+            tools:ignore="NestedWeights" />
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/main_page_icon_margin"
+            android:layout_weight="1"
+            android:contentDescription="@string/description_charts_button"
+            android:src="@drawable/chart"
+            app:tint="@color/md_theme_primary_mediumContrast"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/main_page_icon_margin"
+            android:layout_weight="1"
+            android:contentDescription="@string/description_saved_button"
+            android:src="@drawable/diskette_bold"
+            app:tint="@color/md_theme_primary_mediumContrast"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/main_page_icon_margin"
+            android:layout_weight="1"
+            android:contentDescription="@string/description_settings_button"
+            android:src="@drawable/settings"
+            app:tint="@color/md_theme_primary_mediumContrast" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

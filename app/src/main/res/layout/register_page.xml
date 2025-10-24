@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Page title -->
+        <TextView
+            android:id="@+id/register_title"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/title_view_height"
+            style = "@style/TextAppearance.AppCompat.Large"
+            android:gravity="center"
+            android:textAllCaps="true"
+            app:layout_constraintTop_toTopOf="parent"
+            android:text="@string/title_register"/>
+
+        <!-- Name and Surname label -->
+        <TextView
+            android:id="@+id/label_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_name_and_surname"
+            style="@style/TextAppearance.AppCompat.Medium"
+            android:layout_marginStart="@dimen/register_margin_horizontal"
+            app:layout_constraintTop_toBottomOf="@id/register_title"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin" />
+
+        <!-- Name and Surname box-->
+        <EditText
+            android:id="@+id/edit_text_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_name_and_surname"
+            android:inputType="textPersonName"
+            style="@style/MyFormEditText"
+            app:layout_constraintTop_toBottomOf="@id/label_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Nickname label -->
+        <TextView
+            android:id="@+id/label_nickname"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_nickname"
+            android:layout_marginStart="@dimen/register_margin_horizontal"
+            style="@style/TextAppearance.AppCompat.Medium"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_name"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin" />
+
+        <!-- Nickname box -->
+        <EditText
+            android:id="@+id/edit_text_nickname"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_nickname"
+            android:inputType="textPersonName"
+            style="@style/MyFormEditText"
+            app:layout_constraintTop_toBottomOf="@id/label_nickname"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Email label -->
+        <TextView
+            android:id="@+id/label_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_email"
+            android:layout_marginStart="@dimen/register_margin_horizontal"
+            style="@style/TextAppearance.AppCompat.Medium"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_nickname"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin" />
+
+        <!-- Email box -->
+        <EditText
+            android:id="@+id/edit_text_email"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress"
+            style="@style/MyFormEditText"
+            app:layout_constraintTop_toBottomOf="@id/label_email"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Password label -->
+        <TextView
+            android:id="@+id/label_password"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_password"
+            android:layout_marginStart="@dimen/register_margin_horizontal"
+            style="@style/TextAppearance.AppCompat.Medium"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_email"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin" />
+
+        <!-- Password box -->
+        <EditText
+            android:id="@+id/edit_text_password"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_password"
+            android:inputType="textPassword"
+            style="@style/MyFormEditText"
+            app:layout_constraintTop_toBottomOf="@id/label_password"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Confirm password label -->
+        <TextView
+            android:id="@+id/label_confirm_password"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_confirm_password"
+            android:layout_marginStart="@dimen/register_margin_horizontal"
+            style="@style/TextAppearance.AppCompat.Medium"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_password"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin" />
+
+        <!-- Confirm password box -->
+        <EditText
+            android:id="@+id/edit_text_confirm_password"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/hint_re_enter_password"
+            android:inputType="textPassword"
+            style="@style/MyFormEditText"
+            app:layout_constraintTop_toBottomOf="@id/label_confirm_password"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+<!--        I used MaterialButton to include the icon in the button as well-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/register_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_register"
+            app:icon="@drawable/person_add"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/button_icon_padding"
+            app:iconSize="@dimen/button_icon_size"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_confirm_password"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/register_label_top_margin"
+            style="@style/RegisterButton" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</ScrollView>
