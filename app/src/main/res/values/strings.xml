@@ -25,5 +25,16 @@
     <string name="description_settings_button">Settings button</string>
     <string name="appname_sound">SOUND</string>
     <string name="appname_scout">SCOUT</string>
-    <string name="placeholder_scrollable_content">Scrollable content</string>
+    <string name="placeholder_scrollable_content">Log-out</string>
+    <string name="register_link">Don\'t have an account? Register here</string>
+    <string name="password_length_error">Password must be at least 8 characters long</string>
+    <string name="password_uppercase_error">"Must contain at least one uppercase letter"</string>
+    <string name="password_lowercase_error">"Must contain at least one lowercase letter"</string>
+    <string name="password_digit_error">"Must contain at least one digit"</string>
+    <string name="password_special_error">"Must contain at least one special character"</string>
+    <string name="email_length_error">"Must be at least 4 characters long"</string>
+    <string name="email_characters_error">Only letters, numbers, and email characters allowed</string>
+    <string name="email_format_error">Invalid email format</string>
+    <string name="confirm_match_error">Passwords do not match</string>
+    <string name="wrong_credentials_error">Incorrect email or password</string>
 </resources>
