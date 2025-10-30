@@ -37,4 +37,5 @@
     <string name="email_format_error">Invalid email format</string>
     <string name="confirm_match_error">Passwords do not match</string>
     <string name="wrong_credentials_error">Incorrect email or password</string>
+    <string name="go_back_to_login">Already have an account? Go back to login</string>
 </resources>
