@@ -1,7 +1,6 @@
 package com.example.songcatalogueapp
 
 import android.animation.Animator
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -9,18 +8,25 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.airbnb.lottie.LottieAnimationView
 import com.example.demoapplication.util.SharedPreferencesHelper
+import com.example.songcatalogueapp.databinding.SplashScreenBinding
 import util.navigateTo
 
 class SplashScreenActivity : AppCompatActivity() {
+
+    private var _binding: SplashScreenBinding? = null
+    private val binding get() = _binding!!
     private lateinit var lottieAnimationView: LottieAnimationView
     private lateinit var sharedPref: SharedPreferencesHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
+        sharedPref = SharedPreferencesHelper(this)
         super.onCreate(savedInstanceState)
+        _binding = SplashScreenBinding.inflate(layoutInflater)
+        val view = binding.root
         enableEdgeToEdge()
-        setContentView(R.layout.splash_screen)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        setContentView(view)
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -43,7 +49,7 @@ class SplashScreenActivity : AppCompatActivity() {
                 if (isLoggedIn) {
                     navigateTo(MainActivity::class.java)
                 } else {
-                    navigateTo(LoginActivity::class.java)
+                    navigateTo(AuthActivity::class.java)
                 }
 
             }
@@ -61,8 +67,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
     private fun initViews() {
 
-        lottieAnimationView = findViewById<LottieAnimationView>(R.id.lottieAnimation)
-        sharedPref = SharedPreferencesHelper(this)
+        lottieAnimationView = binding.lottieAnimation
     }
 
 }

@@ -1,62 +1,69 @@
 package com.example.songcatalogueapp
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.material3.Button
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
+import androidx.navigation.fragment.findNavController
 import com.example.demoapplication.util.SharedPreferencesHelper
-import com.google.android.material.button.MaterialButton
-import org.intellij.lang.annotations.Pattern
-import util.navigateTo
+import com.example.songcatalogueapp.databinding.FragmentRegisterBinding
 
-class RegisterActivity : AppCompatActivity() {
-    private lateinit var registerButton: MaterialButton
-    private lateinit var emailField: EditText
-    private lateinit var passwordField: EditText
-    private lateinit var confirmField: EditText
-    private lateinit var nameSurnameField: EditText
-    private lateinit var nicknameField: EditText
-    override fun onCreate(savedInstanceState: Bundle?) {
+class RegisterFragment : Fragment() {
 
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.register_page)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+    private var _binding: FragmentRegisterBinding? = null
+    private val binding get() = _binding!!
 
-        initViews()
+    private lateinit var sharedPrefs: SharedPreferencesHelper
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        sharedPrefs = SharedPreferencesHelper(requireContext())
+        _binding = FragmentRegisterBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+
+        super.onViewCreated(view, savedInstanceState)
         addChangedTextListeners()
         setOnClickListeners()
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     private fun setOnClickListeners() {
 
-        registerButton.setOnClickListener {
-            val email = emailField.text.toString()
-            val password = passwordField.text.toString()
+        binding.registerToLoginText.setOnClickListener {
+            findNavController().navigate(R.id.action_register_to_login)
+        }
+
+        binding.registerButton.setOnClickListener {
+            val email = binding.editTextEmail.text.toString()
+            val password = binding.editTextPassword.text.toString()
             saveCredentials(email, password)
             // Some debugging to check if they were saved properly
             Log.d("TAG VALUE", "Saved Email")
             Log.d("TAG VALUE", "Saved Password")
-            navigateTo(LoginActivity::class.java)
+            findNavController().navigate(R.id.action_register_to_login)
         }
     }
 
     private fun addChangedTextListeners() {
 
         val fields = listOf(
-            emailField, passwordField, confirmField,
-            nameSurnameField, nicknameField
+            binding.editTextEmail, binding.editTextPassword, binding.editTextConfirmPassword,
+            binding.editTextName, binding.editTextNickname
         )
 
         fields.forEach { field ->
@@ -66,32 +73,22 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    private fun initViews() {
-
-        registerButton = findViewById<MaterialButton>(R.id.register_button)
-        registerButton.isEnabled = false
-        emailField = findViewById<EditText>(R.id.edit_text_email)
-        passwordField = findViewById<EditText>(R.id.edit_text_password)
-        confirmField = findViewById<EditText>(R.id.edit_text_confirm_password)
-        nameSurnameField = findViewById<EditText>(R.id.edit_text_name)
-        nicknameField = findViewById<EditText>(R.id.edit_text_nickname)
-    }
-
     private fun updateRegisterButtonState() {
 
 
-        val emailValid = validateEmail(emailField.text.toString(), emailField)
-        val passwordValid = validatePassword(passwordField.text.toString(), passwordField)
+        val emailValid = validateEmail(binding.editTextEmail.text.toString(), binding.editTextEmail)
+        val passwordValid =
+            validatePassword(binding.editTextPassword.text.toString(), binding.editTextPassword)
         val confirmPasswordValid = validateConfirmPassword(
-            passwordField.text.toString(),
-            confirmField.text.toString(),
-            confirmField
+            binding.editTextPassword.text.toString(),
+            binding.editTextConfirmPassword.text.toString(),
+            binding.editTextConfirmPassword
         )
 
-        val nameNotEmpty = nameSurnameField.text.toString().trim().isNotEmpty()
-        val nicknameNotEmpty = nicknameField.text.toString().trim().isNotEmpty()
+        val nameNotEmpty = binding.editTextName.text.toString().trim().isNotEmpty()
+        val nicknameNotEmpty = binding.editTextNickname.text.toString().trim().isNotEmpty()
 
-        registerButton.isEnabled = emailValid &&
+        binding.registerButton.isEnabled = emailValid &&
                 passwordValid &&
                 confirmPasswordValid &&
                 nameNotEmpty &&
@@ -100,7 +97,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun saveCredentials(email: String, password: String) {
 
-        val sharedPref = SharedPreferencesHelper(this)
+        val sharedPref = SharedPreferencesHelper(requireContext())
         sharedPref.saveString(SharedPreferencesHelper.EMAIL, email)
         sharedPref.saveString(SharedPreferencesHelper.PASSWORD, password)
     }
@@ -110,6 +107,7 @@ class RegisterActivity : AppCompatActivity() {
         confirmedPassword: String,
         confirmText: EditText
     ): Boolean {
+
         if (password != confirmedPassword) {
             confirmText.error = getString(R.string.confirm_match_error)
             return false

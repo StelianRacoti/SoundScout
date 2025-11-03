@@ -7,6 +7,10 @@ android {
     namespace = "com.example.songcatalogueapp"
     compileSdk = 36
 
+    buildFeatures {
+        viewBinding = true
+    }
+
     defaultConfig {
         applicationId = "com.example.songcatalogueapp"
         minSdk = 34
@@ -37,6 +41,8 @@ android {
 
 dependencies {
 
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     implementation("com.airbnb.android:lottie:6.6.6")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
