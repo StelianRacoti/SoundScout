@@ -1,4 +1,4 @@
-package com.example.songcatalogueapp
+package presentation.view
 
 import android.animation.Animator
 import android.os.Bundle

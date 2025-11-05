@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/song_details_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/details_tab_padding"
+    tools:context="presentation.view.SongInfoFragment">
+
+    <!-- Duration -->
+    <TextView
+        android:id="@+id/label_duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/duration"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/song_details_duration"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_duration"
+        app:layout_constraintTop_toTopOf="@id/label_duration" />
+
+    <!-- BPM -->
+    <TextView
+        android:id="@+id/label_bpm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/details_padding_bottom"
+        android:text="@string/bpm"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_duration" />
+
+    <TextView
+        android:id="@+id/song_details_bpm"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_bpm"
+        app:layout_constraintTop_toTopOf="@id/label_bpm" />
+
+    <!-- Featured Artists -->
+    <TextView
+        android:id="@+id/label_featured_artists"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/details_padding_bottom"
+        android:text="@string/featured_artists"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_bpm" />
+
+    <TextView
+        android:id="@+id/song_details_featured_artists"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_featured_artists"
+        app:layout_constraintTop_toTopOf="@id/label_featured_artists" />
+
+    <!-- Music Video -->
+    <TextView
+        android:id="@+id/label_music_video"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/details_padding_bottom"
+        android:text="@string/music_video"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_featured_artists" />
+
+    <TextView
+        android:id="@+id/song_details_music_video"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_music_video"
+        app:layout_constraintTop_toTopOf="@id/label_music_video" />
+
+    <!-- Number of Streams -->
+    <TextView
+        android:id="@+id/label_streams"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/details_padding_bottom"
+        android:text="@string/streams"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_music_video" />
+
+    <TextView
+        android:id="@+id/song_details_no_streams"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_streams"
+        app:layout_constraintTop_toTopOf="@id/label_streams" />
+
+    <!-- Release Date -->
+    <TextView
+        android:id="@+id/label_release_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/details_padding_bottom"
+        android:text="@string/release_date"
+        android:textSize="@dimen/details_text_size"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_streams" />
+
+    <TextView
+        android:id="@+id/song_details_release_date"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/details_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_release_date"
+        app:layout_constraintTop_toTopOf="@id/label_release_date" />
+
+    <TextView
+        android:id="@+id/song_details_empty_state"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/empty_song_info"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/md_theme_onBackground"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

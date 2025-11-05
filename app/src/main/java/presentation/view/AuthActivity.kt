@@ -1,4 +1,4 @@
-package com.example.songcatalogueapp
+package presentation.view
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

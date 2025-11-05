@@ -12,13 +12,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SongCatalogueApp">
         <activity
-            android:name=".AuthActivity"
+            android:name="presentation.view.AuthActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name="presentation.view.MainActivity"
             android:exported="false" />
         <activity
-            android:name=".SplashScreenActivity"
+            android:name="presentation.view.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
