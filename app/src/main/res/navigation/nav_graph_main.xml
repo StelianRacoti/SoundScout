@@ -1,0 +1,26 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_main"
+    app:startDestination="@id/songListFragment">
+
+    <fragment
+        android:id="@+id/songListFragment"
+        android:name="presentation.view.SongListFragment"
+        tools:layout="@layout/fragment_song_list">
+
+        <action
+            android:id="@+id/action_songListFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="presentation.view.DetailsFragment"
+        tools:layout="@layout/fragment_details">
+        <argument
+            android:name="song_id"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>

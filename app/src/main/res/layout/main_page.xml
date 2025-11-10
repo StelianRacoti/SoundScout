@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/menu_height"
         android:backgroundTint="@color/md_theme_secondary_mediumContrast"
-        app:layout_constraintBottom_toTopOf="@id/scroll_view"
+        app:layout_constraintBottom_toTopOf="@id/nav_host_main"
         app:layout_constraintTop_toTopOf="parent">
 
         <!-- Search bar -->
@@ -35,26 +35,21 @@
             android:paddingEnd="@dimen/search_bar_padding"
             android:textColor="@color/md_theme_onSecondary_mediumContrast"
             android:textColorHint="@color/md_theme_onSecondary_mediumContrast" />
+
     </androidx.cardview.widget.CardView>
 
-    <!-- Scrollable content (middle) -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/scroll_view"
-        android:layout_width="match_parent"
+    <!--nav host container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_main"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/md_theme_background"
+        app:defaultNavHost="true"
         app:layout_constraintBottom_toTopOf="@id/menu_view"
-        app:layout_constraintTop_toBottomOf="@id/search_view">
-
-        <TextView
-            android:id="@+id/text_link"
-            style="@style/TextAppearance.AppCompat.Large"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/placeholder_scrollable_content"
-            app:layout_constraintLeft_toLeftOf="@id/scroll_view"
-            app:layout_constraintTop_toTopOf="@id/scroll_view" />
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_view"
+        app:navGraph="@navigation/nav_graph_main" />
 
     <!-- Menu view (fixed at bottom) -->
     <LinearLayout
@@ -64,7 +59,7 @@
         android:background="@color/md_theme_secondaryContainer"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scroll_view">
+        app:layout_constraintTop_toBottomOf="@id/nav_host_main">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -95,12 +90,13 @@
             app:tint="@color/md_theme_primary_mediumContrast" />
 
         <ImageView
+            android:id="@+id/logout_button"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_margin="@dimen/main_page_icon_margin"
             android:layout_weight="1"
-            android:contentDescription="@string/description_settings_button"
-            android:src="@drawable/settings"
+            android:contentDescription="@string/logout_button"
+            android:src="@drawable/logout"
             app:tint="@color/md_theme_primary_mediumContrast" />
 
     </LinearLayout>

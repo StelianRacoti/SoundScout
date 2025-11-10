@@ -1,16 +1,17 @@
-package com.example.songcatalogueapp
+package presentation.view
 
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.demoapplication.util.SharedPreferencesHelper
+import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentRegisterBinding
 
 class RegisterFragment : Fragment() {
@@ -98,8 +99,8 @@ class RegisterFragment : Fragment() {
     private fun saveCredentials(email: String, password: String) {
 
         val sharedPref = SharedPreferencesHelper(requireContext())
-        sharedPref.saveString(SharedPreferencesHelper.EMAIL, email)
-        sharedPref.saveString(SharedPreferencesHelper.PASSWORD, password)
+        sharedPref.saveString(SharedPreferencesHelper.Companion.EMAIL, email)
+        sharedPref.saveString(SharedPreferencesHelper.Companion.PASSWORD, password)
     }
 
     private fun validateConfirmPassword(

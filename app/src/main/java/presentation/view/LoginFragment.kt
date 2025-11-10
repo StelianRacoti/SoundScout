@@ -1,14 +1,15 @@
-package com.example.songcatalogueapp
+package presentation.view
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.demoapplication.util.SharedPreferencesHelper
+import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentLoginBinding
 import util.navigateTo
 
@@ -46,12 +47,12 @@ class LoginFragment : Fragment() {
 
         val inputEmail = binding.loginTextEmail.text.toString()
         val inputPassword = binding.editTextPassword.text.toString()
-        val savedEmail = sharedPref.getString(SharedPreferencesHelper.EMAIL)
-        val savedPassword = sharedPref.getString(SharedPreferencesHelper.PASSWORD)
+        val savedEmail = sharedPref.getString(SharedPreferencesHelper.Companion.EMAIL)
+        val savedPassword = sharedPref.getString(SharedPreferencesHelper.Companion.PASSWORD)
 
         if (inputEmail == savedEmail && inputPassword == savedPassword) {
             if (binding.loginSwitch.isChecked) {
-                sharedPref.saveBoolean(SharedPreferencesHelper.IS_LOGGED_IN, true)
+                sharedPref.saveBoolean(SharedPreferencesHelper.Companion.IS_LOGGED_IN, true)
             }
             return true
         } else {

@@ -12,6 +12,10 @@ constraintlayout = "2.1.4"
 filamentAndroid = "1.17.1"
 material3 = "1.4.0"
 navigationUiKtx = "2.8.3"
+materialVersion = "1.13.0"
+recyclerview = "1.4.0"
+viewpager2 = "1.1.0"
+lottie = "6.6.6"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,7 +30,10 @@ filament-android = { group = "com.google.ar.sceneform", name = "filament-android
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-navigation-fragment-ktx = {module="androidx.navigation:navigation-fragment-ktx",version.ref ="navigationUiKtx"}
 androidx-navigation-ui-ktx = {module="androidx.navigation:navigation-ui-ktx",version.ref ="navigationUiKtx"}
-
+google-material = { group = "com.google.android.material", name = "material", version.ref = "materialVersion" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
+lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
