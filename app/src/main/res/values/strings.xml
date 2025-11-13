@@ -62,4 +62,7 @@
     <string name="tab_artist_details">Artist Details</string>
     <string name="empty_artist_info">Artist information unavailable</string>
     <string name="empty_song_info">Song information unavailable</string>
+    <string name="name_surname_error">Missing name and surname</string>
+    <string name="nickname_error">Missing nickname</string>
+    <string name="password_error">Password must contain at least one uppercase letter, one digit and one special character</string>
 </resources>
