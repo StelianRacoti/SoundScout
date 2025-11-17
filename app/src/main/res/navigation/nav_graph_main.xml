@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/songListFragment"
-        android:name="presentation.view.SongListFragment"
+        android:name="ui.view.SongListFragment"
         tools:layout="@layout/fragment_song_list">
 
         <action
@@ -16,7 +16,7 @@
 
     <fragment
         android:id="@+id/detailsFragment"
-        android:name="presentation.view.DetailsFragment"
+        android:name="ui.view.DetailsFragment"
         tools:layout="@layout/fragment_details">
         <argument
             android:name="song_id"
