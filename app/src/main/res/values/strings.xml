@@ -65,4 +65,7 @@
     <string name="name_surname_error">Missing name and surname</string>
     <string name="nickname_error">Missing nickname</string>
     <string name="password_error">Password must contain at least one uppercase letter, one digit and one special character</string>
+    <string name="broadcast_button">Broadcast button</string>
+    <string name="broadcast_notification_title"> Broadcast received</string>
+    <string name="broadcast_notification_content"> Received broadcast from Travel app </string>
 </resources>
