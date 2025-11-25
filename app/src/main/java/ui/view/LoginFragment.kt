@@ -7,13 +7,17 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentLoginBinding
 import core.usecase.LoginUserUseCase
 import infra.local.SharedPreferencesHelper
 import infra.repository.UserRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.LoginViewModel
 import ui.viewmodel.factory.LoginViewModelFactory
 import util.navigateTo
@@ -41,26 +45,12 @@ class LoginFragment : Fragment() {
         initButton()
         addTextChangedListeners()
         setClickListeners()
-        setObservers()
+        startCoroutines()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun setObservers() {
-        loginViewModel.loginUser.observe(viewLifecycleOwner) { validCredentials ->
-            if (validCredentials) {
-                navigateTo(MainActivity::class.java)
-            } else {
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.wrong_credentials_error),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
     }
 
     private fun initButton() {
@@ -74,10 +64,6 @@ class LoginFragment : Fragment() {
             binding.loginTextEmail.text.toString(),
             binding.editTextPassword.text.toString()
         )
-
-        loginViewModel.enableButton.observe(viewLifecycleOwner) { shouldColor ->
-            binding.loginButton.isEnabled = shouldColor
-        }
     }
 
     private fun setClickListeners() {
@@ -113,5 +99,36 @@ class LoginFragment : Fragment() {
         val loginUserUseCase = LoginUserUseCase(userRepository)
         val factory = LoginViewModelFactory(loginUserUseCase)
         loginViewModel = ViewModelProvider(this, factory).get(LoginViewModel::class.java)
+    }
+
+    private fun startCoroutines() {
+
+        lifecycleScope.launch {
+            loginViewModel.loginUserState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { validCredentials ->
+                if (validCredentials) {
+                    navigateTo(MainActivity::class.java)
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.wrong_credentials_error),
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                }
+
+            }
+        }
+
+        lifecycleScope.launch {
+            loginViewModel.enableButtonState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { enableButtonState ->
+                binding.loginButton.isEnabled = enableButtonState
+            }
+        }
     }
 }

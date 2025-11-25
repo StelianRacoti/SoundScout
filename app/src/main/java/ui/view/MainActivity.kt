@@ -10,7 +10,10 @@ import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import application.receivers.BatteryChangedReceiver
 import application.receivers.TravelAppReceiver
 import application.services.UserInactivityService
@@ -18,6 +21,7 @@ import com.example.songcatalogueapp.databinding.MainPageBinding
 import core.usecase.SetUserLoggedOutUseCase
 import infra.local.SharedPreferencesHelper
 import infra.repository.UserRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.MainViewModel
 import ui.viewmodel.factory.MainViewModelFactory
 import util.navigateTo
@@ -46,26 +50,35 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setOnClickListeners()
         setContentView(binding.root)
-        setObservers()
+        startCoroutines()
         askNotificationPermission()
         setReceivers()
     }
 
-    override fun onStart() {
-        super.onStart()
-
-    }
-
     override fun onResume() {
+
         super.onResume()
         val intent = Intent(this, UserInactivityService::class.java)
         stopService(intent)
     }
 
     override fun onStop() {
+
         super.onStop()
         val intent = Intent(this, UserInactivityService::class.java)
         startService(intent)
+    }
+
+    private fun startCoroutines() {
+
+        lifecycleScope.launch {
+            mainViewModel.setUserLoggedOutState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect {
+                navigateTo(AuthActivity::class.java)
+            }
+        }
     }
 
     private fun setReceivers() {
@@ -77,12 +90,6 @@ class MainActivity : AppCompatActivity() {
         val filterTravelApp = IntentFilter("com.inesengel.travelapp.ACTION_SHOW_ENTITIES")
         registerReceiver(travelAppReceiver, filterTravelApp, RECEIVER_EXPORTED)
 
-    }
-
-    private fun setObservers() {
-        mainViewModel.setUserLoggedOut.observe(this) {
-            navigateTo(AuthActivity::class.java)
-        }
     }
 
     private fun setOnClickListeners() {
@@ -97,7 +104,6 @@ class MainActivity : AppCompatActivity() {
                 "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
             )
             sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
-            Log.i("Broadcast Log", "Broadcast button pressed")
         }
     }
 

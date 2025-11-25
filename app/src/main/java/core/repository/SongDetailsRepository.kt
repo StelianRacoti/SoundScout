@@ -1,9 +1,8 @@
 package core.repository
 
 import core.model.SongDetails
+import kotlinx.coroutines.flow.Flow
 
 interface SongDetailsRepository {
-    val songDetailsList: List<SongDetails>
-
-    fun findSongDetailById(songId: Int): SongDetails?
+    fun findSongDetailById(songId: Int): Flow<SongDetails?>
 }

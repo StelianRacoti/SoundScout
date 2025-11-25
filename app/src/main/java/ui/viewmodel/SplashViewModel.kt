@@ -1,18 +1,18 @@
 package ui.viewmodel
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import core.usecase.CheckUserLoggedInUseCase
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
 
 class SplashViewModel(
-    private val checkUserLoggedInUseCase: CheckUserLoggedInUseCase
+    checkUserLoggedInUseCase: CheckUserLoggedInUseCase
 ) : ViewModel() {
-    private val _isLoggedIn = MutableLiveData<Boolean>()
-    val isLoggedIn: LiveData<Boolean>
-        get() = _isLoggedIn
+    val loggedInState: SharedFlow<Boolean> = checkUserLoggedInUseCase.invoke().stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly, false
+    )
 
-    fun checkUserLoggedIn() {
-        _isLoggedIn.value = checkUserLoggedInUseCase.invoke()
-    }
 }

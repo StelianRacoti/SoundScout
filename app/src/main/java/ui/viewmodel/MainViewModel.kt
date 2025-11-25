@@ -1,19 +1,21 @@
 package ui.viewmodel
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import core.usecase.SetUserLoggedOutUseCase
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
 
-class MainViewModel (
+class MainViewModel(
     private val loggedOutUseCase: SetUserLoggedOutUseCase
-): ViewModel() {
-
-    private val _setUserLoggedOut = MutableLiveData<Unit>()
-    val setUserLoggedOut: LiveData<Unit>
-        get() = _setUserLoggedOut
+) : ViewModel() {
+    private val _setUserLoggedOutState = MutableSharedFlow<Unit>()
+    val setUserLoggedOutState: SharedFlow<Unit> = _setUserLoggedOutState
 
     fun setUserLoggedOut() {
-        _setUserLoggedOut.value = loggedOutUseCase.invoke()
+        viewModelScope.launch {
+            _setUserLoggedOutState.emit(loggedOutUseCase.invoke())
+        }
     }
 }

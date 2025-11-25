@@ -5,12 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentSongInfoBinding
 import core.usecase.GetSongDetailsByIdUseCase
 import infra.datasources.SongsDetailsDataSource
 import infra.repository.SongDetailsRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.SongDetailsViewModel
 import ui.viewmodel.factory.SongDetailsViewModelFactory
 import util.Constants
@@ -28,6 +32,7 @@ class SongDetailsFragment : Fragment() {
         arguments?.let {
             songId = it.getInt(Constants.ARG_SONG_ID)
         }
+
     }
 
     override fun onCreateView(
@@ -36,37 +41,44 @@ class SongDetailsFragment : Fragment() {
     ): View? {
         _binding = FragmentSongInfoBinding.inflate(inflater, container, false)
         songDetailsViewModel.getSongDetailsById(songId)
-        setObservers()
+        startCoroutines()
         return binding.root
     }
 
-    private fun setObservers() {
-        songDetailsViewModel.songDetailsById.observe(viewLifecycleOwner) { songDetails ->
-            if (songDetails != null) {
-                binding.apply {
-                    songDetailsDuration.text =
-                        getString(
-                            R.string.song_duration,
-                            songDetails.duration / 60,
-                            songDetails.duration % 60
-                        )
-                    songDetailsBpm.text = getString(R.string.song_bpm, songDetails.bpm)
-                    songDetailsFeaturedArtists.text =
-                        if (songDetails.featuredArtists.isEmpty()) getString(R.string.none)
-                        else songDetails.featuredArtists.joinToString(Constants.COMMA_SEPARATOR)
-                    songDetailsMusicVideo.text =
-                        if (songDetails.musicVideo) getString(R.string.yes) else getString(R.string.no)
-                    songDetailsNoStreams.text = songDetails.noStreams.toString()
-                    songDetailsReleaseDate.text = songDetails.releaseDate.toString()
+    private fun startCoroutines() {
+
+        lifecycleScope.launch {
+            songDetailsViewModel.songDetailsState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { songDetails ->
+                if (songDetails != null) {
+                    binding.apply {
+                        songDetailsDuration.text =
+                            getString(
+                                R.string.song_duration,
+                                songDetails.duration / 60,
+                                songDetails.duration % 60
+                            )
+                        songDetailsBpm.text = getString(R.string.song_bpm, songDetails.bpm)
+                        songDetailsFeaturedArtists.text =
+                            if (songDetails.featuredArtists.isEmpty()) getString(R.string.none)
+                            else songDetails.featuredArtists.joinToString(Constants.COMMA_SEPARATOR)
+                        songDetailsMusicVideo.text =
+                            if (songDetails.musicVideo) getString(R.string.yes) else getString(R.string.no)
+                        songDetailsNoStreams.text = songDetails.noStreams.toString()
+                        songDetailsReleaseDate.text = songDetails.releaseDate.toString()
+                    }
+                } else {
+                    // Just show the empty state message
+                    binding.songDetailsEmptyState.visibility = View.VISIBLE
                 }
-            } else {
-                // Just show the empty state message
-                binding.songDetailsEmptyState.visibility = View.VISIBLE
             }
         }
     }
 
     private fun setUpViewModel() {
+
         val songDetailsDataSource = SongsDetailsDataSource()
         val songDetailsRepository = SongDetailsRepositoryImpl(songDetailsDataSource)
         val getSongDetailsByIdUseCase = GetSongDetailsByIdUseCase(songDetailsRepository)
