@@ -3,18 +3,19 @@ package ui.view
 import android.animation.Animator
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.Observer
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.airbnb.lottie.LottieAnimationView
-import infra.local.SharedPreferencesHelper
 import com.example.songcatalogueapp.databinding.SplashScreenBinding
-import core.repository.UserRepository
 import core.usecase.CheckUserLoggedInUseCase
+import infra.local.SharedPreferencesHelper
 import infra.repository.UserRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.SplashViewModel
 import ui.viewmodel.factory.SplashViewModelFactory
 import util.navigateTo
@@ -25,8 +26,9 @@ class SplashScreenActivity : AppCompatActivity() {
     private val binding get() = _binding!!
     private lateinit var lottieAnimationView: LottieAnimationView
     private lateinit var sharedPref: SharedPreferencesHelper
-
     private lateinit var viewModel: SplashViewModel
+
+    private var _isLoggedIn: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -43,13 +45,19 @@ class SplashScreenActivity : AppCompatActivity() {
 
         setUpViewModel()
         initViews()
+        startCoroutines()
         addAnimatorListeners()
-        setObservers()
     }
 
-    private fun setObservers() {
-        viewModel.isLoggedIn.observe(this) { isLoggedIn ->
-            navigateTo(if (isLoggedIn) MainActivity::class.java else AuthActivity::class.java)
+    private fun startCoroutines() {
+
+        lifecycleScope.launch {
+            viewModel.loggedInState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { isLoggedIn ->
+                _isLoggedIn = isLoggedIn
+            }
         }
     }
 
@@ -70,7 +78,7 @@ class SplashScreenActivity : AppCompatActivity() {
             }
 
             override fun onAnimationEnd(animation: Animator) {
-                viewModel.checkUserLoggedIn()
+                navigateTo(if (_isLoggedIn) MainActivity::class.java else AuthActivity::class.java)
             }
 
             override fun onAnimationRepeat(animation: Animator) {

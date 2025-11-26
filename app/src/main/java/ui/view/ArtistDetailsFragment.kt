@@ -5,12 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentArtistInfoBinding
 import core.usecase.GetArtistDetailsByIdUseCase
 import infra.datasources.ArtistsDetailsDataSource
 import infra.repository.ArtistDetailsRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.ArtistDetailsViewModel
 import ui.viewmodel.factory.ArtistDetailsViewModelFactory
 import util.Constants
@@ -38,26 +42,32 @@ class ArtistDetailsFragment : Fragment() {
 
         _binding = FragmentArtistInfoBinding.inflate(inflater, container, false)
         artistDetailsViewModel.getArtistDetailsById(songId)
-        setObservers()
+        startCoroutines()
         return binding.root
     }
 
-    private fun setObservers(){
-        artistDetailsViewModel.artistDetailsById.observe(viewLifecycleOwner) { artistDetails ->
-            if (artistDetails != null) {
-                binding.apply {
-                    artistDetailsName.text = artistDetails.artistName
-                    artistDetailsBio.text = artistDetails.bio
-                    artistDetailsBirthDate.text =
-                        artistDetails.birthDate?.toString() ?: getString(R.string.unknown)
-                    artistDetailsGenres.text =
-                        artistDetails.genres.joinToString(Constants.COMMA_SEPARATOR)
-                    artistDetailsNumberOfAlbums.text = artistDetails.numberOfAlbums.toString()
-                    artistDetailsNumberOfFollowers.text = artistDetails.numberOfFollowers.toString()
+    private fun startCoroutines() {
+        lifecycleScope.launch {
+            artistDetailsViewModel.artistDetailsState.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { artistDetails ->
+                if (artistDetails != null) {
+                    binding.apply {
+                        artistDetailsName.text = artistDetails.artistName
+                        artistDetailsBio.text = artistDetails.bio
+                        artistDetailsBirthDate.text =
+                            artistDetails.birthDate?.toString() ?: getString(R.string.unknown)
+                        artistDetailsGenres.text =
+                            artistDetails.genres.joinToString(Constants.COMMA_SEPARATOR)
+                        artistDetailsNumberOfAlbums.text = artistDetails.numberOfAlbums.toString()
+                        artistDetailsNumberOfFollowers.text =
+                            artistDetails.numberOfFollowers.toString()
+                    }
+                } else {
+                    // Just show the empty state message
+                    binding.artistDetailsEmptyState.visibility = View.VISIBLE
                 }
-            } else {
-                // Just show the empty state message
-                binding.artistDetailsEmptyState.visibility = View.VISIBLE
             }
         }
     }

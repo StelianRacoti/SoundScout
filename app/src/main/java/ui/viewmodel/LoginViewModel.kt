@@ -1,27 +1,35 @@
 package ui.viewmodel
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import core.usecase.LoginUserUseCase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
 
 class LoginViewModel(
     private val loginUserUseCase: LoginUserUseCase
 ) : ViewModel() {
-    private val _loginUser = MutableLiveData<Boolean>()
-    val loginUser: LiveData<Boolean>
-        get() = _loginUser
-
-    private val _enableButton = MutableLiveData<Boolean>()
-    val enableButton: LiveData<Boolean>
-        get() = _enableButton
+    private val _loginUserState = MutableSharedFlow<Boolean>()
+    val loginUserState: SharedFlow<Boolean> = _loginUserState
+    private val _enableButtonState = MutableSharedFlow<Boolean>()
+    val enableButtonState: SharedFlow<Boolean> = _enableButtonState
 
     fun loginUser(email: String, password: String, isLoggedIn: Boolean) {
-        _loginUser.value = loginUserUseCase.invoke(email, password, isLoggedIn)
+        viewModelScope.launch(Dispatchers.IO) {
+            loginUserUseCase.invoke(email, password, isLoggedIn).collect { validCredentials ->
+                _loginUserState.emit(validCredentials)
+            }
+        }
     }
 
     fun checkFields(email: String, password: String) {
-        _enableButton.value = email.isNotEmpty() &&
-                password.isNotEmpty()
+        viewModelScope.launch(Dispatchers.IO) {
+            _enableButtonState.emit(
+                email.isNotEmpty() &&
+                        password.isNotEmpty()
+            )
+        }
     }
 }

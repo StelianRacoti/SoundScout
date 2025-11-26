@@ -1,19 +1,25 @@
 package ui.viewmodel
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import core.model.SongDetails
 import core.usecase.GetSongDetailsByIdUseCase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 class SongDetailsViewModel(
     private val getSongDetailsById: GetSongDetailsByIdUseCase
 ) : ViewModel() {
-    private val _songDetailsById = MutableLiveData<SongDetails>()
-    val songDetailsById: LiveData<SongDetails>
-        get() = _songDetailsById
+    private var _songDetailsState = MutableStateFlow<SongDetails?>(SongDetails())
+    val songDetailsState: StateFlow<SongDetails?> = _songDetailsState
 
     fun getSongDetailsById(songId: Int) {
-        _songDetailsById.value = getSongDetailsById.invoke(songId)
+        viewModelScope.launch(Dispatchers.IO) {
+            getSongDetailsById.invoke(songId).collect { songDetails ->
+                _songDetailsState.value = songDetails
+            }
+        }
     }
 }

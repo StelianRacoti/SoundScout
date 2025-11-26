@@ -1,27 +1,21 @@
 package ui.viewmodel
 
 import android.util.Patterns
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import core.usecase.RegisterUserUseCase
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
 import util.AuthError
 import util.AuthStatus
 
 class RegisterViewModel(
     private val registerUserUseCase: RegisterUserUseCase
 ) : ViewModel() {
-    private val _registerUser = MutableLiveData<Unit>()
-    val registerUser: LiveData<Unit>
-        get() = _registerUser
-
-    private val _validCredentials = MutableLiveData<AuthStatus>()
-    val validCredentials: LiveData<AuthStatus>
+    private val _validCredentials = MutableSharedFlow<AuthStatus>()
+    val validCredentials: SharedFlow<AuthStatus>
         get() = _validCredentials
-
-    fun registerUser(email: String, password: String) {
-        _registerUser.value = registerUserUseCase.invoke(email, password)
-    }
 
     fun validateFields(
         nameSurname: String,
@@ -30,25 +24,29 @@ class RegisterViewModel(
         password: String,
         confirmPassword: String
     ) {
-        val validEmail = validateEmail(email)
-        val validPassword = validatePassword(password)
-        val validConfirmPassword = validateConfirmPassword(password, confirmPassword)
-        val validNameSurname = nameSurname.isNotEmpty()
-        val validNickname = nickname.isNotEmpty()
+        viewModelScope.launch {
+            val validEmail = validateEmail(email)
+            val validPassword = validatePassword(password)
+            val validConfirmPassword = validateConfirmPassword(password, confirmPassword)
+            val validNameSurname = nameSurname.isNotEmpty()
+            val validNickname = nickname.isNotEmpty()
 
-        if (!validNameSurname) {
-            _validCredentials.value = AuthStatus.AuthError(AuthError.INVALID_NAME)
-        } else if (!validNickname) {
-            _validCredentials.value = AuthStatus.AuthError(AuthError.INVALID_NICKNAME)
-        } else if (!validEmail) {
-            _validCredentials.value = AuthStatus.AuthError(AuthError.INVALID_EMAIL)
-        } else if (!validPassword) {
-            _validCredentials.value = AuthStatus.AuthError(AuthError.INVALID_PASSWORD)
-        } else if (!validConfirmPassword) {
-            _validCredentials.value = AuthStatus.AuthError(AuthError.MISMATCHED_PASSWORDS)
-        } else {
-            _validCredentials.value = AuthStatus.AuthSuccess()
+            if (!validNameSurname) {
+                _validCredentials.emit(AuthStatus.AuthError(AuthError.INVALID_NAME))
+            } else if (!validNickname) {
+                _validCredentials.emit(AuthStatus.AuthError(AuthError.INVALID_NICKNAME))
+            } else if (!validEmail) {
+                _validCredentials.emit(AuthStatus.AuthError(AuthError.INVALID_EMAIL))
+            } else if (!validPassword) {
+                _validCredentials.emit(AuthStatus.AuthError(AuthError.INVALID_PASSWORD))
+            } else if (!validConfirmPassword) {
+                _validCredentials.emit(AuthStatus.AuthError(AuthError.MISMATCHED_PASSWORDS))
+            } else {
+                registerUserUseCase.invoke(email, password)
+                _validCredentials.emit(AuthStatus.AuthSuccess())
+            }
         }
+
     }
 
     private fun validateConfirmPassword(

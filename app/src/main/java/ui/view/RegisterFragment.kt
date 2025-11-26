@@ -5,13 +5,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentRegisterBinding
 import core.usecase.RegisterUserUseCase
 import infra.local.SharedPreferencesHelper
 import infra.repository.UserRepositoryImpl
+import kotlinx.coroutines.launch
 import ui.viewmodel.RegisterViewModel
 import ui.viewmodel.factory.RegisterViewModelFactory
 import util.AuthError
@@ -23,6 +27,8 @@ class RegisterFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var sharedPrefs: SharedPreferencesHelper
     private lateinit var registerViewModel: RegisterViewModel
+
+    private var _correctRegistration: Boolean = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,7 +44,7 @@ class RegisterFragment : Fragment() {
 
         super.onViewCreated(view, savedInstanceState)
         setOnClickListeners()
-        setObservers()
+        startCoroutines()
     }
 
     override fun onDestroyView() {
@@ -46,38 +52,44 @@ class RegisterFragment : Fragment() {
         _binding = null
     }
 
-    private fun setObservers() {
-        registerViewModel.registerUser.observe(viewLifecycleOwner) {
-            findNavController().navigate(R.id.action_register_to_login)
-        }
+    private fun startCoroutines() {
+        lifecycleScope.launch {
+            registerViewModel.validCredentials.flowWithLifecycle(
+                lifecycle,
+                Lifecycle.State.STARTED
+            ).collect { authStatus ->
+                when (authStatus) {
 
-        registerViewModel.validCredentials.observe(viewLifecycleOwner) { authStatus ->
-            when (authStatus) {
-                is AuthStatus.AuthSuccess -> registerViewModel.registerUser(
-                    binding.editTextEmail.text.toString(),
-                    binding.editTextPassword.text.toString()
-                )
+                    is AuthStatus.AuthSuccess -> {
+                        _correctRegistration = true
+                    }
 
-                is AuthStatus.AuthError -> when (authStatus.error) {
-                    AuthError.INVALID_NAME -> binding.editTextName.error =
-                        getString(R.string.name_surname_error)
-
-                    AuthError.INVALID_NICKNAME -> binding.editTextNickname.error =
-                        getString(R.string.nickname_error)
-
-                    AuthError.INVALID_EMAIL -> binding.editTextEmail.error =
-                        getString(R.string.email_format_error)
-
-                    AuthError.INVALID_PASSWORD -> binding.editTextPassword.error =
-                        getString(R.string.password_error)
-
-                    AuthError.MISMATCHED_PASSWORDS -> binding.editTextConfirmPassword.error =
-                        getString(R.string.confirm_match_error)
-
-                    else -> binding.editTextEmail.error =
-                        getString(R.string.wrong_credentials_error)
+                    is AuthStatus.AuthError -> mapErrors(authStatus)
                 }
             }
+        }
+
+    }
+
+    private fun mapErrors(authStatus: AuthStatus.AuthError) {
+        when (authStatus.error) {
+            AuthError.INVALID_NAME -> binding.editTextName.error =
+                getString(R.string.name_surname_error)
+
+            AuthError.INVALID_NICKNAME -> binding.editTextNickname.error =
+                getString(R.string.nickname_error)
+
+            AuthError.INVALID_EMAIL -> binding.editTextEmail.error =
+                getString(R.string.email_format_error)
+
+            AuthError.INVALID_PASSWORD -> binding.editTextPassword.error =
+                getString(R.string.password_error)
+
+            AuthError.MISMATCHED_PASSWORDS -> binding.editTextConfirmPassword.error =
+                getString(R.string.confirm_match_error)
+
+            else -> binding.editTextEmail.error =
+                getString(R.string.wrong_credentials_error)
         }
     }
 
@@ -96,7 +108,6 @@ class RegisterFragment : Fragment() {
         }
 
         binding.registerButton.setOnClickListener {
-
             registerViewModel.validateFields(
                 binding.editTextName.text.toString(),
                 binding.editTextNickname.text.toString(),
@@ -104,7 +115,9 @@ class RegisterFragment : Fragment() {
                 binding.editTextPassword.text.toString(),
                 binding.editTextConfirmPassword.text.toString()
             )
-
+            if (_correctRegistration) {
+                findNavController().navigate(R.id.action_register_to_login)
+            }
         }
     }
 }

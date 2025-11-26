@@ -2,11 +2,12 @@ package core.usecase
 
 import com.example.myfirstproject.project.Song
 import core.repository.SongRepository
+import kotlinx.coroutines.flow.Flow
 
 class GetAllSongsUseCase(
     private val songRepository: SongRepository
 ) {
-    operator fun invoke(): List<Song> {
+    operator fun invoke(): Flow<List<Song>> {
         return songRepository.songs
     }
 }
