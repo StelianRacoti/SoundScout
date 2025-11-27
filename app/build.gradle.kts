@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.android.hilt)
 }
 
 android {
@@ -41,6 +43,8 @@ android {
 
 dependencies {
 
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
     implementation (libs.androidx.recyclerview)
     implementation (libs.androidx.viewpager2)
     implementation(libs.androidx.navigation.fragment.ktx)

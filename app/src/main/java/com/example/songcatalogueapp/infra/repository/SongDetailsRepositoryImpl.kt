@@ -1,0 +1,16 @@
+package com.example.songcatalogueapp.infra.repository
+
+import com.example.songcatalogueapp.core.model.SongDetails
+import com.example.songcatalogueapp.core.repository.SongDetailsRepository
+import com.example.songcatalogueapp.infra.datasources.SongsDetailsDataSource
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+
+class SongDetailsRepositoryImpl(
+    private val songDetailsDataSource: SongsDetailsDataSource
+) : SongDetailsRepository {
+
+    override fun findSongDetailById(songId: Int): Flow<SongDetails?> = flow {
+        emit(songDetailsDataSource.songsDetailsList.find { it.id == songId })
+    }
+}

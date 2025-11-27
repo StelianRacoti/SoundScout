@@ -5,7 +5,7 @@
     android:id="@+id/details_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="ui.view.DetailsFragment">
+    tools:context=".ui.view.DetailsFragment">
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/details_tab_layout"

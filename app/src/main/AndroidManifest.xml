@@ -12,6 +12,7 @@
 
     <application
         android:allowBackup="true"
+        android:name=".MyApplication"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -20,20 +21,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SongCatalogueApp">
         <receiver
-            android:name="application.receivers.BootCompletedReceiver"
+            android:name=".application.receivers.BootCompletedReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
         <activity
-            android:name="ui.view.AuthActivity"
+            android:name=".ui.view.AuthActivity"
             android:exported="false" />
         <activity
-            android:name="ui.view.MainActivity"
+            android:name=".ui.view.MainActivity"
             android:exported="false" />
         <activity
-            android:name="ui.view.SplashScreenActivity"
+            android:name=".ui.view.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -41,7 +42,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name="application.services.UserInactivityService"
+        <service android:name=".application.services.UserInactivityService"
             android:exported="false"
             android:foregroundServiceType="shortService"/>
     </application>
