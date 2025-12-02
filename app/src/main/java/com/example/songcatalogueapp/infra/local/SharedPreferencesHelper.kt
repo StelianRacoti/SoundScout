@@ -1,16 +1,10 @@
 package com.example.songcatalogueapp.infra.local
 
-import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import javax.inject.Inject
 
-class SharedPreferencesHelper @Inject constructor(context: Context) {
-
-    private val prefsFile = "MyPreferences"
-
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences(prefsFile, Context.MODE_PRIVATE)
+class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPreferences) {
 
     fun saveString(key: String, value: String) {
         prefs.edit { putString(key, value) }

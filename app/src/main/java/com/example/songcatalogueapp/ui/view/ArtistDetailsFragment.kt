@@ -5,31 +5,28 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.example.songcatalogueapp.R
-import com.example.songcatalogueapp.core.usecase.GetArtistDetailsByIdUseCase
 import com.example.songcatalogueapp.databinding.FragmentArtistInfoBinding
-import com.example.songcatalogueapp.infra.datasources.ArtistsDetailsDataSource
-import com.example.songcatalogueapp.infra.repository.ArtistDetailsRepositoryImpl
 import com.example.songcatalogueapp.ui.viewmodel.ArtistDetailsViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.ArtistDetailsViewModelFactory
 import com.example.songcatalogueapp.util.Constants
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ArtistDetailsFragment : Fragment() {
 
     private var _binding: FragmentArtistInfoBinding? = null
     private val binding get() = _binding!!
     private var songId: Int = -1
-    private lateinit var artistDetailsViewModel: ArtistDetailsViewModel
+    private val artistDetailsViewModel: ArtistDetailsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
-        setUpViewModel()
         arguments?.let {
             songId = it.getInt(Constants.ARG_SONG_ID)
         }
@@ -70,16 +67,6 @@ class ArtistDetailsFragment : Fragment() {
                 }
             }
         }
-    }
-
-    private fun setUpViewModel() {
-        val artistDetailsDataSource = ArtistsDetailsDataSource()
-        val artistDetailsRepository = ArtistDetailsRepositoryImpl(artistDetailsDataSource)
-        val getArtistDetailsByIdUseCase = GetArtistDetailsByIdUseCase(artistDetailsRepository)
-        val factory = ArtistDetailsViewModelFactory(getArtistDetailsByIdUseCase)
-        artistDetailsViewModel =
-            ViewModelProvider(this, factory).get(ArtistDetailsViewModel::class.java)
-
     }
 
     companion object {

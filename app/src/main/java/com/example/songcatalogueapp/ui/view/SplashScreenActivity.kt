@@ -3,30 +3,27 @@ package com.example.songcatalogueapp.ui.view
 import android.animation.Animator
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.airbnb.lottie.LottieAnimationView
-import com.example.songcatalogueapp.core.usecase.CheckUserLoggedInUseCase
 import com.example.songcatalogueapp.databinding.SplashScreenBinding
-import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
-import com.example.songcatalogueapp.infra.repository.UserRepositoryImpl
 import com.example.songcatalogueapp.ui.viewmodel.SplashViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.SplashViewModelFactory
 import com.example.songcatalogueapp.util.navigateTo
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class SplashScreenActivity : AppCompatActivity() {
 
     private var _binding: SplashScreenBinding? = null
     private val binding get() = _binding!!
     private lateinit var lottieAnimationView: LottieAnimationView
-    private lateinit var sharedPref: SharedPreferencesHelper
-    private lateinit var viewModel: SplashViewModel
+    private val viewModel: SplashViewModel by viewModels()
 
     private var _isLoggedIn: Boolean = false
 
@@ -43,7 +40,6 @@ class SplashScreenActivity : AppCompatActivity() {
             insets
         }
 
-        setUpViewModel()
         initViews()
         startCoroutines()
         addAnimatorListeners()
@@ -59,15 +55,6 @@ class SplashScreenActivity : AppCompatActivity() {
                 _isLoggedIn = isLoggedIn
             }
         }
-    }
-
-    private fun setUpViewModel() {
-
-        sharedPref = SharedPreferencesHelper(this)
-        val userRepository = UserRepositoryImpl(sharedPref)
-        val checkUserLoggedInUseCase = CheckUserLoggedInUseCase(userRepository)
-        val factory = SplashViewModelFactory(checkUserLoggedInUseCase)
-        viewModel = ViewModelProvider(this, factory).get(SplashViewModel::class.java)
     }
 
     private fun addAnimatorListeners() {

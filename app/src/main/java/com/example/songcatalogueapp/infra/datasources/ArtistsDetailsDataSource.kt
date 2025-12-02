@@ -3,8 +3,9 @@ package com.example.songcatalogueapp.infra.datasources
 import com.example.songcatalogueapp.core.model.ArtistDetails
 import com.example.songcatalogueapp.core.model.Genre
 import java.time.LocalDate
+import javax.inject.Inject
 
-class ArtistsDetailsDataSource {
+class ArtistsDetailsDataSource @Inject constructor() {
     val artistDetailsList: List<ArtistDetails> = listOf(
         ArtistDetails(
             id = 1,

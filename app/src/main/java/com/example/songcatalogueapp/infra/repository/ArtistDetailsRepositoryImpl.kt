@@ -5,8 +5,9 @@ import com.example.songcatalogueapp.core.repository.ArtistDetailsRepository
 import com.example.songcatalogueapp.infra.datasources.ArtistsDetailsDataSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import javax.inject.Inject
 
-class ArtistDetailsRepositoryImpl(
+class ArtistDetailsRepositoryImpl @Inject constructor(
     private val artistsDetailsDataSource: ArtistsDetailsDataSource
 ) :
     ArtistDetailsRepository {

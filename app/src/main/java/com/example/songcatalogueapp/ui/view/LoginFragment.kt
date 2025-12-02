@@ -7,34 +7,31 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.databinding.FragmentLoginBinding
-import com.example.songcatalogueapp.core.usecase.LoginUserUseCase
-import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
-import com.example.songcatalogueapp.infra.repository.UserRepositoryImpl
 import com.example.songcatalogueapp.ui.viewmodel.LoginViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.LoginViewModelFactory
 import com.example.songcatalogueapp.util.navigateTo
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
-    private lateinit var sharedPref: SharedPreferencesHelper
 
-    private lateinit var loginViewModel: LoginViewModel
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        setUpViewModel()
         _binding = FragmentLoginBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -91,14 +88,6 @@ class LoginFragment : Fragment() {
             updateButtonState()
         }
 
-    }
-
-    private fun setUpViewModel() {
-        sharedPref = SharedPreferencesHelper(requireContext())
-        val userRepository = UserRepositoryImpl(sharedPref)
-        val loginUserUseCase = LoginUserUseCase(userRepository)
-        val factory = LoginViewModelFactory(loginUserUseCase)
-        loginViewModel = ViewModelProvider(this, factory).get(LoginViewModel::class.java)
     }
 
     private fun startCoroutines() {

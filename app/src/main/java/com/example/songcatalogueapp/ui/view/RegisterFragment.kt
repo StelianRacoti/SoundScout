@@ -5,28 +5,26 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.songcatalogueapp.R
-import com.example.songcatalogueapp.core.usecase.RegisterUserUseCase
 import com.example.songcatalogueapp.databinding.FragmentRegisterBinding
-import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
-import com.example.songcatalogueapp.infra.repository.UserRepositoryImpl
 import com.example.songcatalogueapp.ui.viewmodel.RegisterViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.RegisterViewModelFactory
 import com.example.songcatalogueapp.util.AuthError
 import com.example.songcatalogueapp.util.AuthStatus
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class RegisterFragment : Fragment() {
 
     private var _binding: FragmentRegisterBinding? = null
     private val binding get() = _binding!!
-    private lateinit var sharedPrefs: SharedPreferencesHelper
-    private lateinit var registerViewModel: RegisterViewModel
+
+    private val registerViewModel: RegisterViewModel by viewModels()
 
     private var _correctRegistration: Boolean = false
 
@@ -34,8 +32,6 @@ class RegisterFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
-        setUpViewModel()
         _binding = FragmentRegisterBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -93,18 +89,10 @@ class RegisterFragment : Fragment() {
         }
     }
 
-    private fun setUpViewModel() {
-        sharedPrefs = SharedPreferencesHelper(requireContext())
-        val userRepository = UserRepositoryImpl(sharedPrefs)
-        val userRegisterUserUseCase = RegisterUserUseCase(userRepository)
-        val factory = RegisterViewModelFactory(userRegisterUserUseCase)
-        registerViewModel = ViewModelProvider(this, factory).get(RegisterViewModel::class.java)
-    }
-
     private fun setOnClickListeners() {
 
         binding.registerToLoginText.setOnClickListener {
-            findNavController().navigate(R.id.action_register_to_login)
+            findNavController().navigateUp()
         }
 
         binding.registerButton.setOnClickListener {
@@ -116,7 +104,7 @@ class RegisterFragment : Fragment() {
                 binding.editTextConfirmPassword.text.toString()
             )
             if (_correctRegistration) {
-                findNavController().navigate(R.id.action_register_to_login)
+                findNavController().navigateUp()
             }
         }
     }

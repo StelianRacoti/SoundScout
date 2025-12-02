@@ -2,8 +2,9 @@ package com.example.songcatalogueapp.infra.datasources
 
 import com.example.myfirstproject.project.Song
 import com.example.songcatalogueapp.core.model.Genre
+import javax.inject.Inject
 
-class SongsDataSource() {
+class SongsDataSource @Inject constructor() {
     val songs: List<Song> = listOf(
         Song(
             id = 1,

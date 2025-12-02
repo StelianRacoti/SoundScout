@@ -6,11 +6,14 @@ import androidx.lifecycle.viewModelScope
 import com.example.songcatalogueapp.core.usecase.RegisterUserUseCase
 import com.example.songcatalogueapp.util.AuthError
 import com.example.songcatalogueapp.util.AuthStatus
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class RegisterViewModel(
+@HiltViewModel
+class RegisterViewModel @Inject constructor(
     private val registerUserUseCase: RegisterUserUseCase
 ) : ViewModel() {
     private val _validCredentials = MutableSharedFlow<AuthStatus>()

@@ -4,12 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.songcatalogueapp.core.model.SongDetails
 import com.example.songcatalogueapp.core.usecase.GetSongDetailsByIdUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class SongDetailsViewModel(
+@HiltViewModel
+class SongDetailsViewModel @Inject constructor(
     private val getSongDetailsById: GetSongDetailsByIdUseCase
 ) : ViewModel() {
     private var _songDetailsState = MutableStateFlow<SongDetails?>(SongDetails())

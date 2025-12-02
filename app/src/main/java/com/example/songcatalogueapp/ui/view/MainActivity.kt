@@ -9,29 +9,26 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.example.songcatalogueapp.application.receivers.BatteryChangedReceiver
 import com.example.songcatalogueapp.application.receivers.TravelAppReceiver
 import com.example.songcatalogueapp.application.services.UserInactivityService
-import com.example.songcatalogueapp.core.usecase.SetUserLoggedOutUseCase
 import com.example.songcatalogueapp.databinding.MainPageBinding
-import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
-import com.example.songcatalogueapp.infra.repository.UserRepositoryImpl
 import com.example.songcatalogueapp.ui.viewmodel.MainViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.MainViewModelFactory
 import com.example.songcatalogueapp.util.navigateTo
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private var _binding: MainPageBinding? = null
     private val binding get() = _binding!!
-    private lateinit var sharedPrefs: SharedPreferencesHelper
-    private lateinit var mainViewModel: MainViewModel
+    private val mainViewModel: MainViewModel by viewModels()
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) {
@@ -45,8 +42,6 @@ class MainActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         _binding = MainPageBinding.inflate(layoutInflater)
-
-        setUpViewModel()
         enableEdgeToEdge()
         setOnClickListeners()
         setContentView(binding.root)
@@ -105,15 +100,6 @@ class MainActivity : AppCompatActivity() {
             )
             sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
         }
-    }
-
-    private fun setUpViewModel() {
-        sharedPrefs = SharedPreferencesHelper(this)
-        val userRepository = UserRepositoryImpl(sharedPrefs)
-        val userLoggedOutUseCase = SetUserLoggedOutUseCase(userRepository)
-        val factory = MainViewModelFactory(userLoggedOutUseCase)
-        mainViewModel = ViewModelProvider(this, factory).get(MainViewModel::class.java)
-
     }
 
     fun askNotificationPermission() {

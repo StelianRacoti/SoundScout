@@ -6,8 +6,9 @@ import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-class UserRepositoryImpl(
+class UserRepositoryImpl @Inject constructor(
     private val sharedPreferencesHelper: SharedPreferencesHelper
 ) : UserRepository {
 
@@ -21,8 +22,10 @@ class UserRepositoryImpl(
 
     override fun getSavedUser(): Flow<User> = flow {
         val savedEmail = sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.EMAIL)
-        val savedPassword = sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.PASSWORD)
-        val isLoggedIn = sharedPreferencesHelper.getBoolean(SharedPreferencesHelper.Companion.IS_LOGGED_IN)
+        val savedPassword =
+            sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.PASSWORD)
+        val isLoggedIn =
+            sharedPreferencesHelper.getBoolean(SharedPreferencesHelper.Companion.IS_LOGGED_IN)
         emit(User(savedEmail, savedPassword, isLoggedIn))
     }
 

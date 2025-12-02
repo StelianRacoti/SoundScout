@@ -6,28 +6,26 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.myfirstproject.project.SongRepositoryImpl
 import com.example.songcatalogueapp.R
-import com.example.songcatalogueapp.core.usecase.GetAllSongsUseCase
 import com.example.songcatalogueapp.databinding.FragmentSongListBinding
-import com.example.songcatalogueapp.infra.datasources.SongsDataSource
 import com.example.songcatalogueapp.ui.binding.SongAdapter
 import com.example.songcatalogueapp.ui.viewmodel.SongListViewModel
-import com.example.songcatalogueapp.ui.viewmodel.factory.SongListViewModelFactory
 import com.example.songcatalogueapp.util.Constants
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class SongListFragment : Fragment() {
 
     private var _binding: FragmentSongListBinding? = null
     private val binding get() = _binding!!
-    private lateinit var songListViewModel: SongListViewModel
+    private val songListViewModel: SongListViewModel by viewModels()
     private lateinit var songAdapter: SongAdapter
 
     override fun onCreateView(
@@ -35,7 +33,6 @@ class SongListFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        setUpViewModel()
         _binding = FragmentSongListBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -85,15 +82,6 @@ class SongListFragment : Fragment() {
                 binding.circularProgressBar.isVisible = isLoading
             }
         }
-    }
-
-    private fun setUpViewModel() {
-
-        val songsDataSource = SongsDataSource()
-        val songRepository = SongRepositoryImpl(songsDataSource)
-        val getAllSongsUseCase = GetAllSongsUseCase(songRepository)
-        val factory = SongListViewModelFactory(getAllSongsUseCase)
-        songListViewModel = ViewModelProvider(this, factory).get(SongListViewModel::class.java)
     }
 
 }
