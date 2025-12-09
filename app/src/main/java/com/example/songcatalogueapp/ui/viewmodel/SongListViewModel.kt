@@ -2,33 +2,42 @@ package com.example.songcatalogueapp.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myfirstproject.project.Song
 import com.example.songcatalogueapp.core.usecase.GetAllSongsUseCase
+import com.example.songcatalogueapp.ui.SongListState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.plus
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SongListViewModel @Inject constructor(
-    getAllSongsUseCase: GetAllSongsUseCase
+    val getAllSongsUseCase: GetAllSongsUseCase
 ) : ViewModel() {
 
-    private val _isLoadingState = MutableStateFlow(true)
-    val isLoadingState: StateFlow<Boolean> = _isLoadingState
-    val allSongsState: StateFlow<List<Song>> = getAllSongsUseCase.invoke()
-        .onStart { _isLoadingState.value = true } // start the loading when the emission starts
-        .onEach { _isLoadingState.value = false } // stop loading when the first value is emitted
-        .stateIn(
-            viewModelScope + Dispatchers.IO,
-            SharingStarted.Eagerly,
-            listOf()
-        )
+    private val _state = MutableStateFlow(SongListState())
+    val state: StateFlow<SongListState>
+        get() = _state
+
+    init {
+        getAllSongs()
+    }
+
+    private fun getAllSongs() {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
+            delay(DELAY_MS)
+            getAllSongsUseCase().collect { songs ->
+                _state.update { it.copy(songList = songs) }
+            }
+            _state.update { it.copy(isLoading = false) }
+        }
+    }
+
+    companion object {
+        private const val DELAY_MS = 2_000L
+    }
 
 }
