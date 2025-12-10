@@ -15,6 +15,10 @@
     <dimen name="main_scroll_menu_weight">8</dimen>
     <dimen name="menu_height">100dp</dimen>
     <dimen name="item_height">100dp</dimen>
+    <dimen name="song_image_size">100dp</dimen>
+    <dimen name="song_image_padding">10dp</dimen>
+    <dimen name="list_spacer_height">2dp</dimen>
+    <dimen name="item_spacer_height">10dp</dimen>
     <dimen name="title_start_margin">16dp</dimen>
     <dimen name="artist_start_margin">14dp</dimen>
     <dimen name="song_title_font_size">30sp</dimen>
