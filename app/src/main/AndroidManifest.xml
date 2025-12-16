@@ -2,7 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <permission android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES"
+    <permission
+        android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES"
         android:protectionLevel="signature" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -11,8 +12,8 @@
     <uses-permission android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES" />
 
     <application
-        android:allowBackup="true"
         android:name=".MyApplication"
+        android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -20,6 +21,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SongCatalogueApp">
+        <activity
+            android:name=".ui.view.OnboardingActivity"
+            android:exported="false" />
+
         <receiver
             android:name=".application.receivers.BootCompletedReceiver"
             android:exported="true">
@@ -27,6 +32,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
         <activity
             android:name=".ui.view.AuthActivity"
             android:exported="false" />
@@ -42,9 +48,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name=".application.services.UserInactivityService"
+
+        <service
+            android:name=".application.services.UserInactivityService"
             android:exported="false"
-            android:foregroundServiceType="shortService"/>
+            android:foregroundServiceType="shortService" />
     </application>
 
 </manifest>

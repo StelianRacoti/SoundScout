@@ -8,15 +8,17 @@ import javax.inject.Inject
 class ArtistsDetailsDataSource @Inject constructor() {
     val artistDetailsList: List<ArtistDetails> = listOf(
         ArtistDetails(
+            artistId = 1,
             id = 1,
             artistName = "The Weeknd",
             bio = "Abel Tesfaye, known professionally as The Weeknd, is a Canadian singer, songwriter, and record producer.",
             birthDate = LocalDate.of(1990, 2, 16),
             genres = listOf(Genre.POP, Genre.ELECTRONIC, Genre.RNB),
             numberOfAlbums = 5,
-            numberOfFollowers = 30000000
+            numberOfFollowers = 30000000,
         ),
         ArtistDetails(
+            artistId = 2,
             id = 2,
             artistName = "Queen",
             bio = "Queen is a British rock band formed in London in 1970, known for their iconic hits.",
@@ -26,6 +28,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 25000000
         ),
         ArtistDetails(
+            artistId = 3,
             id = 3,
             artistName = "Ed Sheeran",
             bio = "Edward Christopher Sheeran is an English singer-songwriter known for his pop hits worldwide.",
@@ -35,6 +38,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 35000000
         ),
         ArtistDetails(
+            artistId = 4,
             id = 4,
             artistName = "Eminem",
             bio = "Marshall Bruce Mathers III, known as Eminem, is an American rapper, songwriter, and record producer.",
@@ -44,6 +48,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 40000000
         ),
         ArtistDetails(
+            artistId = 5,
             id = 5,
             artistName = "Mark Ronson",
             bio = "Mark Daniel Ronson is an English-American musician, DJ, songwriter and record producer.",
@@ -53,6 +58,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 12000000
         ),
         ArtistDetails(
+            artistId = 6,
             id = 6,
             artistName = "Nirvana",
             bio = "Nirvana was an American rock band formed in Aberdeen, Washington, in 1987.",
@@ -62,6 +68,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 22000000
         ),
         ArtistDetails(
+            artistId = 7,
             id = 7,
             artistName = "The Kid LAROI",
             bio = "Charlton Kenneth Jeffrey Howard, known professionally as The Kid LAROI, is an Australian rapper and singer.",
@@ -71,6 +78,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 15000000
         ),
         ArtistDetails(
+            artistId = 8,
             id = 8,
             artistName = "Eagles",
             bio = "The Eagles are an American rock band formed in Los Angeles in 1971.",
@@ -80,6 +88,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 18000000
         ),
         ArtistDetails(
+            artistId = 9,
             id = 9,
             artistName = "Dua Lipa",
             bio = "Dua Lipa is an English singer and songwriter known for her disco-influenced pop music.",
@@ -89,6 +98,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             numberOfFollowers = 28000000
         ),
         ArtistDetails(
+            artistId = 10,
             id = 10,
             artistName = "The Dave Brubeck Quartet",
             bio = "The Dave Brubeck Quartet was a jazz combo, formed in 1951, known for their innovative time signatures.",

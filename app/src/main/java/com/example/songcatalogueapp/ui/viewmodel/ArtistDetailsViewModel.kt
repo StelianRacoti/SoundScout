@@ -15,7 +15,7 @@ import javax.inject.Inject
 class ArtistDetailsViewModel @Inject constructor(
     private val getArtistDetailsByIdUseCase: GetArtistDetailsByIdUseCase
 ) : ViewModel() {
-    private val _artistDetailsState = MutableStateFlow<ArtistDetails?>(ArtistDetails())
+    private val _artistDetailsState = MutableStateFlow<ArtistDetails?>(ArtistDetails(artistId = 1))
     val artistDetailsState: StateFlow<ArtistDetails?> = _artistDetailsState
 
 

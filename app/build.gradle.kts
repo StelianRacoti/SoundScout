@@ -66,6 +66,7 @@ dependencies {
     implementation(libs.filament.android)
     implementation(libs.androidx.material3)
     implementation(libs.google.material)
+    implementation(libs.androidx.compose.navigation)
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
