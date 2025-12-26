@@ -11,9 +11,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.findNavController
+import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.application.receivers.BatteryChangedReceiver
 import com.example.songcatalogueapp.application.receivers.TravelAppReceiver
 import com.example.songcatalogueapp.application.services.UserInactivityService
@@ -42,9 +45,12 @@ class MainActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         _binding = MainPageBinding.inflate(layoutInflater)
-        enableEdgeToEdge()
-        setOnClickListeners()
         setContentView(binding.root)
+        WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = true
+        //enableEdgeToEdge()
+        setOnClickListeners()
+
         startCoroutines()
         askNotificationPermission()
         setReceivers()
@@ -99,6 +105,15 @@ class MainActivity : AppCompatActivity() {
                 "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
             )
             sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
+        }
+
+        val navController = findNavController(R.id.nav_host_main)
+
+        binding.homeButton.setOnClickListener {
+            navController.navigate(R.id.songListFragment) {
+                // Pop everything else from the back stack
+                popUpTo(navController.graph.startDestinationId) { inclusive = false }
+            }
         }
     }
 

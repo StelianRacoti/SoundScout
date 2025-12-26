@@ -1,8 +1,9 @@
 package com.example.songcatalogueapp.ui
 
-import com.example.songcatalogueapp.core.model.Genre
+import com.example.songcatalogueapp.core.model.ArtistDetails
 
 data class OnboardingState(
-    val pickedGenres: List<Genre> = emptyList(),
-    val pickedArtists: List<Int> = emptyList()
+    val selectedGenres: List<Int> = emptyList(),
+    val artists: List<ArtistDetails> = emptyList(),
+    val filteredArtists: List<ArtistDetails> = emptyList()
 )

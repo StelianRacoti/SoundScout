@@ -1,5 +1,6 @@
 package com.example.songcatalogueapp.infra.repository
 
+import android.util.Log
 import com.example.songcatalogueapp.core.model.User
 import com.example.songcatalogueapp.core.repository.UserRepository
 import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
@@ -36,10 +37,10 @@ class UserRepositoryImpl @Inject constructor(
             }
         }
 
-    private fun saveRememberLoggedIn(rememberLoggedIn: Boolean) {
+    override suspend fun saveRememberLoggedIn(isLoggedIn: Boolean) {
         sharedPreferencesHelper.saveBoolean(
             SharedPreferencesHelper.Companion.IS_LOGGED_IN,
-            rememberLoggedIn
+            isLoggedIn
         )
     }
 
@@ -47,4 +48,21 @@ class UserRepositoryImpl @Inject constructor(
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.EMAIL, email)
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.PASSWORD, password)
     }
+
+    override suspend fun saveSelectedGenres(genres: List<Int>) {
+        // Remember to make a constant for the selected Genres !!!!
+        //
+        //
+        //
+        sharedPreferencesHelper.saveIntList("selected_genres", genres)
+        val genresSaved = sharedPreferencesHelper.getIntList("selected_genres")
+        Log.d("Onboarding", "Genres saved in SharedPreferences: $genresSaved")
+    }
+
+    override suspend fun saveSelectedArtists(artistIDs: List<Int>) {
+        sharedPreferencesHelper.saveIntList("selected_artists",artistIDs)
+        val artistsSaved = sharedPreferencesHelper.getIntList("selected_artists")
+        Log.d("Onboarding", "Artists saved in SharedPreferences: $artistsSaved")
+    }
+
 }

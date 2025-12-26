@@ -59,7 +59,7 @@
     <string name="bpm">BPM:</string>
     <string name="duration">Duration:</string>
     <string name="tab_song_details">Song Details</string>
-    <string name="tab_artist_details">Artist Details</string>
+    <string name="tab_video_lyrics">Video &amp; Lyrics</string>
     <string name="empty_artist_info">Artist information unavailable</string>
     <string name="empty_song_info">Song information unavailable</string>
     <string name="name_surname_error">Missing name and surname</string>
@@ -68,4 +68,6 @@
     <string name="broadcast_button">Broadcast button</string>
     <string name="broadcast_notification_title"> Broadcast received</string>
     <string name="broadcast_notification_content"> Received broadcast from Travel app </string>
+    <string name="lyrics">Lyrics</string>
+    <string name="empty_song_details">No song data</string>
 </resources>

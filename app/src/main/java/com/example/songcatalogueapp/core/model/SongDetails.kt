@@ -9,5 +9,9 @@ data class SongDetails(
     val featuredArtists: List<String> = emptyList<String>(),
     val musicVideo: Boolean = false,
     val noStreams: Int = 0,
-    val releaseDate: LocalDate = LocalDate.MIN
+    val releaseDate: LocalDate = LocalDate.MIN,
+    val artistID: Int = 0,
+    val videoID: String = "",
+    val lyrics: String = ""
+
 )

@@ -3,8 +3,8 @@ package com.example.songcatalogueapp.ui.binding
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.example.songcatalogueapp.core.model.SongDetailsTab
-import com.example.songcatalogueapp.ui.view.ArtistDetailsFragment
 import com.example.songcatalogueapp.ui.view.SongDetailsFragment
+import com.example.songcatalogueapp.ui.view.SongLyricsFragment
 
 class DetailsFragmentAdapter(
     fragment: Fragment,
@@ -15,7 +15,7 @@ class DetailsFragmentAdapter(
 
     override fun createFragment(position: Int): Fragment = when (position) {
         SongDetailsTab.SongInfo.ordinal -> SongDetailsFragment.Companion.newInstance(songId)
-        SongDetailsTab.ArtistInfo.ordinal -> ArtistDetailsFragment.Companion.newInstance(songId)
+        SongDetailsTab.ArtistInfo.ordinal -> SongLyricsFragment.Companion.newInstance(songId)
         else -> throw IllegalStateException(
             "Unexpected position"
         )

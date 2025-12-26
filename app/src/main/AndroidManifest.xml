@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="com.songcatalogueapp.SOUND_SCOUT_PERMISSION" />
     <uses-permission android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES" />
+    <uses-permission android:name="android.permission.INTERNET"/>
+
 
     <application
         android:name=".MyApplication"
@@ -23,7 +25,7 @@
         android:theme="@style/Theme.SongCatalogueApp">
         <activity
             android:name=".ui.view.OnboardingActivity"
-            android:exported="false" />
+            android:exported="true" />
 
         <receiver
             android:name=".application.receivers.BootCompletedReceiver"

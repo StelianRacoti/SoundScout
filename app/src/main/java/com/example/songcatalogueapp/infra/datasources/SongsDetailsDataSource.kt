@@ -13,7 +13,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 1500000000,
-            releaseDate = LocalDate.of(2019, 11, 29)
+            releaseDate = LocalDate.of(2019, 11, 29),
+            videoID = "fHI8X4OXluQ",
+            lyrics = "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love"
         ),
         SongDetails(
             id = 2,
@@ -22,7 +24,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 250000000,
-            releaseDate = LocalDate.of(1975, 10, 31)
+            releaseDate = LocalDate.of(1975, 10, 31),
+            videoID = "fJ9rUzIMcZQ",
+            lyrics = "Is this the real life?\nIs this just fantasy?\nCaught in a landslide"
         ),
         SongDetails(
             id = 3,
@@ -31,7 +35,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 330000000,
-            releaseDate = LocalDate.of(2017, 1, 6)
+            releaseDate = LocalDate.of(2017, 1, 6),
+            videoID = "JGwWNGJdvx8",
+            lyrics = "The club isn't the best place to find a lover\nSo the bar is where I go\nMe and my friends at the table doing shots"
         ),
         SongDetails(
             id = 4,
@@ -40,7 +46,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 280000000,
-            releaseDate = LocalDate.of(2002, 10, 28)
+            releaseDate = LocalDate.of(2002, 10, 28),
+            videoID = "xFYQQPAOz7Y",
+            lyrics = "Look at the stars\nLook how they shine for you\nAnd everything you do"
         ),
         SongDetails(
             id = 5,
@@ -49,7 +57,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("Bruno Mars"),
             musicVideo = true,
             noStreams = 370000000,
-            releaseDate = LocalDate.of(2014, 11, 10)
+            releaseDate = LocalDate.of(2014, 11, 10),
+            videoID = "OPf0YbXqDm0",
+            lyrics = "This hit, that ice cold\nMichelle Pfeiffer, that white gold\nThis one for them hood girls"
         ),
         SongDetails(
             id = 6,
@@ -58,7 +68,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 1600000000,
-            releaseDate = LocalDate.of(1991, 9, 10)
+            releaseDate = LocalDate.of(1991, 9, 10),
+            videoID = "hTWKbfoikeg",
+            lyrics = "Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's overboard and self-assured"
         ),
         SongDetails(
             id = 7,
@@ -67,7 +79,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("Justin Bieber"),
             musicVideo = true,
             noStreams = 2100000000,
-            releaseDate = LocalDate.of(2021, 7, 9)
+            releaseDate = LocalDate.of(2021, 7, 9),
+            videoID = "kTJczUoc26U",
+            lyrics = "I’m at a place in my life\nI’m so happy that you’re alive\nI can’t believe what you did"
         ),
         SongDetails(
             id = 8,
@@ -76,7 +90,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = false,
             noStreams = 1000000000,
-            releaseDate = LocalDate.of(1977, 2, 22)
+            releaseDate = LocalDate.of(1977, 2, 22),
+            videoID = "dLl4PZtxia8",
+            lyrics = "Just a small-town girl\nLiving in a lonely world\nShe took the midnight train going anywhere"
         ),
         SongDetails(
             id = 9,
@@ -85,7 +101,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("DaBaby"),
             musicVideo = true,
             noStreams = 250000000,
-            releaseDate = LocalDate.of(2020, 3, 27)
+            releaseDate = LocalDate.of(2020, 3, 27),
+            videoID = "TUVcZfQe",
+            lyrics = "I’m out of my mind\nI don’t even know\nI might go insane"
         ),
         SongDetails(
             id = 10,
@@ -94,7 +112,9 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = false,
             noStreams = 500000000,
-            releaseDate = LocalDate.of(1959, 9, 21)
+            releaseDate = LocalDate.of(1959, 9, 21),
+            videoID = "DHuW1h1wHw",
+            lyrics = "Oh, when you were here before\nCouldn't look you in the eye\nYou're just like an angel"
         )
     )
 }

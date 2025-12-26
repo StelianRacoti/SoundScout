@@ -14,16 +14,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,8 +43,11 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.myfirstproject.project.Song
@@ -64,14 +73,30 @@ fun SongListScreen(
     uiState: SongListState,
     onItemClick: (Int) -> Unit
 ) {
+    Column(modifier = Modifier.fillMaxSize()) {
 
-    AnimatedVisibility(visible = uiState.isLoading, enter = fadeIn(), exit = fadeOut()) {
-        LoadingState()
-    }
-    AnimatedVisibility(visible = !uiState.isLoading, enter = fadeIn(), exit = fadeOut()) {
-        SongList(
-            uiState.songList, onItemClick
+        PageHeader(
+            title = "Song Collection",
+            onSearchQueryChange = { query ->
+                // hook this to ViewModel filtering later
+            }
         )
+
+        AnimatedVisibility(
+            visible = uiState.isLoading,
+            enter = fadeIn(),
+            exit = fadeOut()
+        ) {
+            LoadingState()
+        }
+
+        AnimatedVisibility(
+            visible = !uiState.isLoading,
+            enter = fadeIn(),
+            exit = fadeOut()
+        ) {
+            SongList(uiState.songList, onItemClick)
+        }
     }
 }
 
@@ -91,9 +116,10 @@ private fun SongTitleElement(songTitle: String) {
 
     Text(
         text = songTitle,
+        fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
         color = colorResource(R.color.md_theme_onPrimaryContainer),
         fontWeight = FontWeight.Bold,
-        fontSize = dimensionResource(R.dimen.song_title_font_size).value.sp
+        fontSize = 24.sp
     )
 
 }
@@ -140,7 +166,7 @@ private fun ListItem(song: Song, onItemClick: (Int) -> Unit) {
             .fillMaxWidth()
             .clickable { onItemClick(song.id) }
             .background(colorResource(R.color.md_theme_primaryContainer))
-            .height(dimensionResource(R.dimen.item_height)),
+            .height(120.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         SongAlbumImageElement(painterResource(R.drawable.album_image))
@@ -149,7 +175,7 @@ private fun ListItem(song: Song, onItemClick: (Int) -> Unit) {
         Column(verticalArrangement = Arrangement.Center) {
             SongTitleElement(song.title)
             SongArtistElement(song.artist)
-            SongGenresElement(song.genres.joinToString(Constants.COMMA_SEPARATOR) { it.name })
+            SongGenresElement(song.genres.joinToString(Constants.COMMA_SEPARATOR) { it.displayName })
         }
     }
 }
@@ -159,7 +185,6 @@ fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
 
     var visible by remember { mutableStateOf(false) }
 
-    // Trigger entry animation once when the screen appears
     LaunchedEffect(Unit) {
         visible = true
     }
@@ -169,7 +194,12 @@ fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
         enter = fadeIn(tween(400)) + slideInHorizontally(tween(400)) { it / 5 },
         exit = ExitTransition.None
     ) {
-        LazyColumn {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                //bottom = 16.dp
+            )
+        ) {
             items(songList) { song ->
                 ListItem(song = song, onItemClick = onItemClick)
                 Spacer(Modifier.size(dimensionResource(R.dimen.list_spacer_height)))
@@ -177,6 +207,83 @@ fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
         }
     }
 }
+
+@Composable
+fun PageHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    onSearchQueryChange: (String) -> Unit = {}
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            // ⬇️ prevents overlap with system status bar
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(colorResource(R.color.md_theme_secondary_mediumContrast))
+    ) {
+
+        Column(modifier = Modifier.padding(16.dp)) {
+
+            Text(
+                text = title,
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
+                color = colorResource(R.color.md_theme_onTertiary)
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            SearchField(onSearchQueryChange)
+        }
+
+        //  subtle separator
+        HorizontalDivider(
+            thickness = 2.dp
+        )
+    }
+}
+
+
+@Composable
+private fun SearchField(
+    onQueryChange: (String) -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+
+    androidx.compose.material3.OutlinedTextField(
+        value = query,
+        onValueChange = {
+            query = it
+            onQueryChange(it)
+        },
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text("Search songs") },
+        singleLine = true,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
+            unfocusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
+            disabledTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
+            cursorColor = colorResource(R.color.md_theme_primary),
+            focusedContainerColor = colorResource(R.color.md_theme_primaryContainer),
+            unfocusedContainerColor = colorResource(R.color.md_theme_secondaryContainer),
+            disabledContainerColor = colorResource(R.color.md_theme_secondaryContainer),
+            focusedBorderColor = colorResource(R.color.md_theme_primary),
+            unfocusedBorderColor = colorResource(R.color.md_theme_outline),
+            disabledBorderColor = colorResource(R.color.md_theme_outline),
+            focusedPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer),
+            unfocusedPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer),
+            disabledPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer)
+        ),
+        leadingIcon = {
+            Image(
+                painter = painterResource(android.R.drawable.ic_menu_search),
+                contentDescription = null
+            )
+        }
+    )
+}
+
 
 @Preview
 @Composable
@@ -219,5 +326,12 @@ fun songListScreenPreview() {
     SongList(songs, onItemClick = {})
 }
 
+
+@Preview
+@Composable
+fun headerPreview() {
+
+    PageHeader(title = "Song Collection")
+}
 
 
