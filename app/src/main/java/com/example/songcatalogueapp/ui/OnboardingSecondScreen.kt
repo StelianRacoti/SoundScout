@@ -1,5 +1,6 @@
 package com.example.songcatalogueapp.ui
 
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -70,14 +71,9 @@ fun SecondScreen(
     var selectedArtistIds by remember { mutableStateOf(setOf<Int>()) }
     val state by onboardingViewModel.state.collectAsStateWithLifecycle()
 
+    // Load artists once
     LaunchedEffect(Unit) {
         onboardingViewModel.getAllArtists()
-        onboardingViewModel.getArtistsByGenre(state.selectedGenres)
-    }
-
-    var searchQuery by remember { mutableStateOf("") }
-    val filteredArtists = state.artists.filter {
-        it.artistName.contains(searchQuery, ignoreCase = true)
     }
 
     Box(
@@ -94,17 +90,18 @@ fun SecondScreen(
         Column {
             ScreenHeader(title = "Pick your favourite artists", onBack)
 
-            // Search bar with suggestions
+            // 🔍 Search bar — delegated to ViewModel
             SearchArtistBarWithSuggestions(
-                query = searchQuery,
-                onQueryChange = { searchQuery = it },
-                artists = filteredArtists,
+                query = state.searchQuery,
+                onQueryChange = onboardingViewModel::onSearchQueryChange,
+                artists = state.searchResults,
                 selectedArtistIds = selectedArtistIds,
                 onArtistToggled = { artist ->
-                    selectedArtistIds = if (selectedArtistIds.contains(artist.artistId))
-                        selectedArtistIds - artist.artistId
-                    else
-                        selectedArtistIds + artist.artistId
+                    selectedArtistIds =
+                        if (selectedArtistIds.contains(artist.artistId))
+                            selectedArtistIds - artist.artistId
+                        else
+                            selectedArtistIds + artist.artistId
                 }
             )
 
@@ -112,20 +109,23 @@ fun SecondScreen(
 
             SectionHeader(title = "Suggested artists")
 
-            // Grid of artists
+            Log.d("Onboarding debug", "Selected genres are ${state.selectedGenres}")
+
+            // 🎨 Grid uses filteredArtists (single source of truth)
             ArtistsGrid(
-                artists = state.filteredArtists,
+                artists = state.suggestedArtists,
                 selectedArtistIds = selectedArtistIds,
                 onArtistToggled = { artist ->
-                    selectedArtistIds = if (selectedArtistIds.contains(artist.artistId))
-                        selectedArtistIds - artist.artistId
-                    else
-                        selectedArtistIds + artist.artistId
+                    selectedArtistIds =
+                        if (selectedArtistIds.contains(artist.artistId))
+                            selectedArtistIds - artist.artistId
+                        else
+                            selectedArtistIds + artist.artistId
                 }
             )
         }
 
-        // Next button
+        // ✅ Finish button
         NextScreenElement(
             displayText = "Finish",
             modifier = Modifier

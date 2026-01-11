@@ -7,7 +7,6 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -15,7 +14,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.findNavController
+import androidx.navigation.fragment.NavHostFragment
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.application.receivers.BatteryChangedReceiver
 import com.example.songcatalogueapp.application.receivers.TravelAppReceiver
@@ -49,11 +48,12 @@ class MainActivity : AppCompatActivity() {
         WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = true
         //enableEdgeToEdge()
-        setOnClickListeners()
+
 
         startCoroutines()
         askNotificationPermission()
         setReceivers()
+        setOnClickListeners()
     }
 
     override fun onResume() {
@@ -107,12 +107,19 @@ class MainActivity : AppCompatActivity() {
             sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
         }
 
-        val navController = findNavController(R.id.nav_host_main)
+
+        // need to further check why I needed this !!
+
+        // Find NavController safely
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_main) as NavHostFragment
+        val navController = navHostFragment.navController
 
         binding.homeButton.setOnClickListener {
-            navController.navigate(R.id.songListFragment) {
-                // Pop everything else from the back stack
-                popUpTo(navController.graph.startDestinationId) { inclusive = false }
+            // Navigate to SongListFragment
+            // So that if we are already in the song list fragment and we click home, it doesn't crash
+            if (navController.currentDestination?.id != R.id.songListFragment) {
+                navController.navigate(R.id.songListFragment)
             }
         }
     }

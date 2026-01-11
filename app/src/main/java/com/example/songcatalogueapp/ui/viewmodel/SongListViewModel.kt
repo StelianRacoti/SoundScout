@@ -28,11 +28,31 @@ class SongListViewModel @Inject constructor(
     private fun getAllSongs() {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
+
             delay(DELAY_MS)
+
             getAllSongsUseCase().collect { songs ->
-                _state.update { it.copy(songList = songs) }
+                _state.update {
+                    it.copy(
+                        songList = songs,
+                        isLoading = false
+                    )
+                }
             }
-            _state.update { it.copy(isLoading = false) }
+        }
+    }
+
+    private fun onSearchQueryChange(query: String) {
+        val filtered = state.value.songList.filter {
+            it.title.contains(query, ignoreCase = true) ||
+                    it.artist.contains(query, ignoreCase = true)
+        }
+
+        _state.update {
+            it.copy(
+                searchQuery = query,
+                filteredSongs = filtered
+            )
         }
     }
 

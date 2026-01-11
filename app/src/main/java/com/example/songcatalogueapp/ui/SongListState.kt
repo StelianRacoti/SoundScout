@@ -4,5 +4,7 @@ import com.example.myfirstproject.project.Song
 
 data class SongListState(
     val isLoading: Boolean = false,
-    val songList: List<Song> = emptyList()
+    val songList: List<Song> = emptyList(),
+    val filteredSongs: List<Song> = emptyList(),
+    val searchQuery: String = ""
 )
