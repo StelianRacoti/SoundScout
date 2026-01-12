@@ -98,14 +98,14 @@ class MainActivity : AppCompatActivity() {
             mainViewModel.setUserLoggedOut()
         }
 
-        binding.broadcastButton.setOnClickListener {
-            val intent = Intent("ACTION_SOUND_SCOUT")
-            intent.setClassName(
-                "com.inesengel.travelapp",                  // receiver package
-                "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
-            )
-            sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
-        }
+//        binding.broadcastButton.setOnClickListener {
+//            val intent = Intent("ACTION_SOUND_SCOUT")
+//            intent.setClassName(
+//                "com.inesengel.travelapp",                  // receiver package
+//                "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
+//            )
+//            sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
+//        }
 
 
         // need to further check why I needed this !!
@@ -121,6 +121,10 @@ class MainActivity : AppCompatActivity() {
             if (navController.currentDestination?.id != R.id.songListFragment) {
                 navController.navigate(R.id.songListFragment)
             }
+        }
+
+        binding.artistsButton.setOnClickListener {
+            navController.navigate(R.id.action_global_artistsPageFragment)
         }
     }
 

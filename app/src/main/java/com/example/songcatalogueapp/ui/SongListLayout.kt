@@ -28,10 +28,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +50,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.myfirstproject.project.Song
@@ -64,26 +65,35 @@ fun SongListScreen(
     songListViewModel: SongListViewModel,
     onItemClick: (Int) -> Unit
 ) {
-
+    // Collect state from ViewModel
     val state by songListViewModel.state.collectAsStateWithLifecycle()
-    SongListScreen(state, onItemClick)
 
+    SongListScreen(
+        uiState = state,
+        onItemClick = onItemClick,
+        onSearchQueryChange = songListViewModel::onSearchQueryChange
+    )
 }
 
 @Composable
 fun SongListScreen(
     uiState: SongListState,
-    onItemClick: (Int) -> Unit
+    onItemClick: (Int) -> Unit,
+    onSearchQueryChange: (String) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
 
+        // Page header
         PageHeader(
             title = "Song Collection",
-            onSearchQueryChange = { query ->
-                // hook this to ViewModel filtering later
-            }
+            query = uiState.searchQuery,
+            searchBarText = "Search songs...",
+            onSearchQueryChange = onSearchQueryChange
         )
 
+        //Spacer(modifier = Modifier.height(8.dp))
+
+        // Loading state
         AnimatedVisibility(
             visible = uiState.isLoading,
             enter = fadeIn(),
@@ -92,19 +102,22 @@ fun SongListScreen(
             LoadingState()
         }
 
+        // Song list (filtered or all songs)
         AnimatedVisibility(
             visible = !uiState.isLoading,
             enter = fadeIn(),
             exit = fadeOut()
         ) {
-            SongList(uiState.songList, onItemClick)
+            SongList(
+                songList = uiState.searchResults,
+                onItemClick = onItemClick
+            )
         }
     }
 }
 
 @Composable
 fun LoadingState() {
-
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -213,22 +226,23 @@ fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
 @Composable
 fun PageHeader(
     title: String,
-    modifier: Modifier = Modifier,
-    onSearchQueryChange: (String) -> Unit = {}
+    query: String = "",
+    onSearchQueryChange: ((String) -> Unit)? = null, // optional search bar
+    searchBarText: String = "",
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            // ⬇️ prevents overlap with system status bar
             .windowInsetsPadding(WindowInsets.statusBars)
             .background(colorResource(R.color.md_theme_secondary_mediumContrast))
     ) {
-
         Column(modifier = Modifier.padding(16.dp)) {
 
+            // Title
             Text(
                 text = title,
-                fontSize = 36.sp,
+                fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
                 color = colorResource(R.color.md_theme_onTertiary)
@@ -236,82 +250,25 @@ fun PageHeader(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            //SearchField(onSearchQueryChange)
-        }
-
-        //  subtle separator
-        HorizontalDivider(
-            thickness = 2.dp
-        )
-    }
-}
-
-
-@Composable
-fun SearchSongBarWithSuggestions(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    songs: List<Song>,
-    onSongClick: (Song) -> Unit
-) {
-    Column {
-
-        OutlinedTextField(
-            value = query,
-            onValueChange = onQueryChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            placeholder = { Text("Search songs...") },
-            singleLine = true,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
-                unfocusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
-                cursorColor = colorResource(R.color.md_theme_primary),
-                focusedContainerColor = colorResource(R.color.md_theme_primaryContainer),
-                unfocusedContainerColor = colorResource(R.color.md_theme_secondaryContainer)
-            ),
-            leadingIcon = {
-                Image(
-                    painter = painterResource(android.R.drawable.ic_menu_search),
-                    contentDescription = null
+            // Optional search bar
+            if (onSearchQueryChange != null) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = onSearchQueryChange,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 40.dp), // ensures internal padding works
+                    placeholder = { Text(searchBarText) },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
+                        unfocusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
+                        cursorColor = colorResource(R.color.md_theme_primary),
+                        focusedContainerColor = colorResource(R.color.md_theme_primaryContainer),
+                        unfocusedContainerColor = colorResource(R.color.md_theme_secondaryContainer)
+                    )
                 )
             }
-        )
-
-        AnimatedVisibility(
-            visible = query.isNotEmpty() && songs.isNotEmpty(),
-            enter = fadeIn(tween(200)),
-            exit = fadeOut(tween(150))
-        ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 250.dp)
-                    .padding(horizontal = 16.dp)
-            ) {
-                items(songs) { song ->
-                    SongSuggestionItem(song, onSongClick)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun SongSuggestionItem(
-    song: Song,
-    onClick: (Song) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick(song) }
-            .padding(12.dp)
-    ) {
-        Column {
-            Text(song.title, fontWeight = FontWeight.Bold)
-            Text(song.artist, fontSize = 14.sp)
         }
     }
 }

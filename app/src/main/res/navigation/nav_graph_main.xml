@@ -1,8 +1,11 @@
-<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph_main"
     app:startDestination="@id/songListFragment">
+
+    <!-- ================= HOME (SONGS) ================= -->
 
     <fragment
         android:id="@+id/songListFragment"
@@ -14,13 +17,36 @@
             app:destination="@id/detailsFragment" />
     </fragment>
 
+    <!-- ================= DETAILS ================= -->
+
     <fragment
         android:id="@+id/detailsFragment"
         android:name="com.example.songcatalogueapp.ui.view.DetailsFragment"
         tools:layout="@layout/fragment_details">
+
         <argument
             android:name="song_id"
             app:argType="integer" />
     </fragment>
+
+    <!-- ================= ARTISTS ================= -->
+
+    <fragment
+        android:id="@+id/artistsPageFragment"
+        android:name="com.example.songcatalogueapp.ui.view.ArtistsPageFragment" />
+
+    <!-- ================= GLOBAL ACTIONS ================= -->
+
+    <action
+        android:id="@+id/action_global_songListFragment"
+        app:destination="@id/songListFragment"
+        app:popUpTo="@id/nav_graph_main"
+        app:popUpToInclusive="false" />
+
+    <action
+        android:id="@+id/action_global_artistsPageFragment"
+        app:destination="@id/artistsPageFragment"
+        app:popUpTo="@id/nav_graph_main"
+        app:popUpToInclusive="false" />
 
 </navigation>

@@ -45,22 +45,23 @@
             tools:ignore="NestedWeights" />
 
         <ImageView
-            android:id="@+id/broadcast_button"
+            android:id="@+id/artists_button"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_margin="@dimen/main_page_icon_margin"
             android:layout_weight="1"
             android:contentDescription="@string/broadcast_button"
-            android:src="@drawable/broadcast"
+            android:src="@drawable/music_artist"
             app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
         <ImageView
+            android:id="@+id/playlist_button"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_margin="@dimen/main_page_icon_margin"
             android:layout_weight="1"
             android:contentDescription="@string/description_saved_button"
-            android:src="@drawable/diskette_bold"
+            android:src="@drawable/playlist"
             app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
         <ImageView

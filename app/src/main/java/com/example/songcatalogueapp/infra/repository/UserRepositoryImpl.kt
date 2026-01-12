@@ -65,4 +65,8 @@ class UserRepositoryImpl @Inject constructor(
         Log.d("Onboarding", "Artists saved in SharedPreferences: $artistsSaved")
     }
 
+    override fun getSelectedArtists(): Flow<List<Int>> = flow{
+        val selectedArtists = sharedPreferencesHelper.getIntList("selected_artists")
+        emit(selectedArtists)
+    }
 }
