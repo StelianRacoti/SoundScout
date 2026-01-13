@@ -7,6 +7,7 @@ import javax.inject.Inject
 class GetSelectedArtistsUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
+
     operator fun invoke(): Flow<List<Int>> {
         return userRepository.getSelectedArtists()
     }

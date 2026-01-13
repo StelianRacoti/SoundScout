@@ -9,6 +9,6 @@ data class ArtistDetails(
     val bio: String = "",
     val birthDate: LocalDate? = null,
     val genres: List<Genre> = emptyList<Genre>(),
-    val numberOfAlbums: Int = 0 ,
+    val numberOfAlbums: Int = 0,
     val numberOfFollowers: Int = 0
 )

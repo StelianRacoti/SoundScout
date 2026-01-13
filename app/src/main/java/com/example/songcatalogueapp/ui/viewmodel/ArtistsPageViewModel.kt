@@ -30,8 +30,9 @@ class ArtistsPageViewModel @Inject constructor(
     }
 
     private fun loadArtists() {
+
         viewModelScope.launch {
-           val allArtists = getAllArtistsUseCase().first()
+            val allArtists = getAllArtistsUseCase().first()
             val selectedArtists = getSelectedArtistsUseCase().first()
 
             _state.update {
@@ -46,6 +47,7 @@ class ArtistsPageViewModel @Inject constructor(
     }
 
     fun onArtistsSearchQueryChange(query: String) {
+
         _state.update { it.copy(searchQuery = query) }
 
         viewModelScope.launch {
@@ -62,8 +64,9 @@ class ArtistsPageViewModel @Inject constructor(
     }
 
     fun toggleArtistSelection(artistId: Int) {
+
         val currentlySelectedArtists = _state.value.selectedArtists.toMutableList()
-        if(artistId in currentlySelectedArtists) {
+        if (artistId in currentlySelectedArtists) {
             currentlySelectedArtists.remove(artistId)
         } else {
             currentlySelectedArtists.add(artistId)

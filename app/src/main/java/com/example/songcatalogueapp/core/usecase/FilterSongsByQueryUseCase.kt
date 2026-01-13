@@ -8,6 +8,7 @@ import javax.inject.Inject
 class FilterSongsByQueryUseCase @Inject constructor(
     private val repository: SongRepository
 ) {
+
     operator fun invoke(query: String): Flow<List<Song>> {
         return repository.searchSongs(query)
     }

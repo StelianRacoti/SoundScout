@@ -56,7 +56,7 @@ fun ThirdScreen(onBack: () -> Unit, onFinish: () -> Unit) {
                         checkedTrackColor = colorResource(R.color.md_theme_primaryContainer),
                         uncheckedThumbColor = colorResource(R.color.md_theme_secondary),
                         uncheckedTrackColor = colorResource(R.color.md_theme_secondaryContainer)
-                        
+
                     )
                 )
 

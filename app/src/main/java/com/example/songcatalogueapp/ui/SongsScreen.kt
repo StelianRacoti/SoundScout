@@ -39,6 +39,7 @@ import com.example.songcatalogueapp.ui.viewmodel.SongListViewModel
 fun SongListRoute(
     viewModel: SongListViewModel
 ) {
+
     val state by viewModel.state.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
 
@@ -78,6 +79,7 @@ fun SongListRoute(
 fun ArtistsTab(
     songs: List<Song>
 ) {
+
     val artists = remember(songs) {
         songs.map { it.artist }.distinct()
     }
@@ -96,6 +98,7 @@ fun ArtistsTab(
 fun SongsTab(
     songs: List<Song>
 ) {
+
     LazyColumn {
         items(
             items = songs,
@@ -112,6 +115,7 @@ fun SongRow(
     modifier: Modifier = Modifier,
     onClick: (Song) -> Unit = {}
 ) {
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -154,6 +158,7 @@ fun SongRow(
 
 @Composable
 fun LoadingContent() {
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -165,6 +170,7 @@ fun LoadingContent() {
 @Preview
 @Composable
 fun PreviewScreen() {
+    
     val songs = listOf<Song>(Song(title = "Vara nu dorm"), Song())
 
 

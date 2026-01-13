@@ -52,6 +52,7 @@ private fun GenreSelection(
     selectedGenres: Set<Int>,
     onSelectionChanged: (Set<Int>) -> Unit
 ) {
+
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
@@ -89,6 +90,7 @@ fun FirstScreen(
     onNext: () -> Unit,
     onBack: () -> Unit
 ) {
+
     var selectedGenres by remember { mutableStateOf(setOf<Int>()) }
 
     Box(
@@ -143,6 +145,7 @@ private fun GenreCard(
     onClick: () -> Unit,
     index: Int
 ) {
+
     var isPressed by remember { mutableStateOf(false) }
 
     // Scale animation (same behavior as before)

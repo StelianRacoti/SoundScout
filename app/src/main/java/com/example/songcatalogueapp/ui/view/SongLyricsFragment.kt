@@ -51,7 +51,8 @@ class SongLyricsFragment : Fragment() {
                 if (songDetails != null) {
                     // Load YouTube video
                     lifecycle.addObserver(binding.youtubePlayerView)
-                    binding.youtubePlayerView.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
+                    binding.youtubePlayerView.addYouTubePlayerListener(object :
+                        AbstractYouTubePlayerListener() {
                         override fun onReady(youTubePlayer: YouTubePlayer) {
                             // Use the videoID from songDetails
                             songDetails.videoID?.let { videoId ->

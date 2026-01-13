@@ -60,12 +60,12 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun saveSelectedArtists(artistIDs: List<Int>) {
-        sharedPreferencesHelper.saveIntList("selected_artists",artistIDs)
+        sharedPreferencesHelper.saveIntList("selected_artists", artistIDs)
         val artistsSaved = sharedPreferencesHelper.getIntList("selected_artists")
         Log.d("Onboarding", "Artists saved in SharedPreferences: $artistsSaved")
     }
 
-    override fun getSelectedArtists(): Flow<List<Int>> = flow{
+    override fun getSelectedArtists(): Flow<List<Int>> = flow {
         val selectedArtists = sharedPreferencesHelper.getIntList("selected_artists")
         emit(selectedArtists)
     }

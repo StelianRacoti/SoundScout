@@ -6,8 +6,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -41,9 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.core.model.ArtistDetails
 import com.example.songcatalogueapp.ui.viewmodel.ArtistsPageViewModel
-import com.example.songcatalogueapp.util.Constants
 import com.example.songcatalogueapp.util.formatFollowers
-import kotlinx.coroutines.selects.select
 
 @Composable
 fun ArtistsPageScreen(
@@ -185,7 +180,6 @@ fun ArtistListItem(
             .background(colorResource(R.color.md_theme_outline))
     )
 }
-
 
 
 @Preview

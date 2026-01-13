@@ -8,6 +8,7 @@ import javax.inject.Inject
 class FilterArtistsByNameUseCase @Inject constructor(
     private val artistDetailsRepository: ArtistDetailsRepository
 ) {
+
     operator fun invoke(query: String): Flow<List<ArtistDetails>> {
         return artistDetailsRepository.getArtistsByName(query)
     }

@@ -27,7 +27,7 @@ class ArtistsPageFragment : Fragment() {
             setContent {
                 ArtistsPageScreen(
                     artistsPageViewModel,
-                    onItemClick = {  }
+                    onItemClick = { }
                 )
             }
         }

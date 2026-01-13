@@ -7,7 +7,6 @@ import androidx.fragment.app.Fragment
 fun Activity.navigateTo(destination: Class<*>, finish: Boolean = true) {
 
     val intent = Intent(this, destination)
-    //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     startActivity(intent)
     if (finish) {
         this.finish()
@@ -17,7 +16,6 @@ fun Activity.navigateTo(destination: Class<*>, finish: Boolean = true) {
 fun Fragment.navigateTo(destination: Class<*>, finish: Boolean = true) {
 
     val intent = Intent(requireContext(), destination)
-    //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     startActivity(intent)
 }
 

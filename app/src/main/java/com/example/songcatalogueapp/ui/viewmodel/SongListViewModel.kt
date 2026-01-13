@@ -6,7 +6,6 @@ import com.example.songcatalogueapp.core.usecase.FilterSongsByQueryUseCase
 import com.example.songcatalogueapp.core.usecase.GetAllSongsUseCase
 import com.example.songcatalogueapp.ui.SongListState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -28,6 +27,7 @@ class SongListViewModel @Inject constructor(
     }
 
     private fun loadSongs() {
+
         viewModelScope.launch {
             getAllSongsUseCase().collect { allSongs ->
                 _state.update {
@@ -42,6 +42,7 @@ class SongListViewModel @Inject constructor(
     }
 
     fun onSearchQueryChange(query: String) {
+
         _state.update { it.copy(searchQuery = query) }
 
         viewModelScope.launch {

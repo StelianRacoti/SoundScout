@@ -68,6 +68,7 @@ fun SecondScreen(
     onBack: () -> Unit,
     onNext: () -> Unit
 ) {
+
     var selectedArtistIds by remember { mutableStateOf(setOf<Int>()) }
     val state by onboardingViewModel.state.collectAsStateWithLifecycle()
 
@@ -144,6 +145,7 @@ fun SecondScreen(
 
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier) {
+
     Text(
         text = title,
         fontSize = 20.sp,
@@ -165,6 +167,7 @@ fun SearchArtistBarWithSuggestions(
     onArtistToggled: (ArtistDetails) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Column(modifier = modifier.fillMaxWidth()) {
 
         Row(
@@ -240,6 +243,7 @@ fun ArtistSuggestionsList(
     onArtistToggled: (ArtistDetails) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     LazyColumn(
         modifier = modifier
             .heightIn(max = 300.dp)
@@ -263,6 +267,7 @@ fun ArtistBox(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
+
     Box(
         modifier = Modifier
             .size(150.dp)
@@ -320,6 +325,7 @@ fun SuggestionArtistBox(
     isSelected: Boolean,
     onClick: (ArtistDetails) -> Unit
 ) {
+
     val context = LocalContext.current
 
     Box(
@@ -393,6 +399,7 @@ fun ArtistsGrid(
     onArtistToggled: (ArtistDetails) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 80.dp),
@@ -414,6 +421,7 @@ fun ArtistsGrid(
 @Preview
 @Composable
 fun ArtistBoxPreview() {
+    
     ArtistBox(
         ArtistDetails(artistName = "The IDK Loartet"),
         isSelected = false,
