@@ -130,6 +130,14 @@ class MainActivity : AppCompatActivity() {
         binding.playlistButton.setOnClickListener {
             navController.navigate(R.id.action_global_playlistsPageFragment)
         }
+
+//        binding.logoutButton.setOnClickListener {
+//            mainViewModel.setUserLoggedOut()
+//        }
+
+        binding.logoutButton.setOnClickListener {
+            navController.navigate(R.id.action_global_profileFragment)
+        }
     }
 
     fun askNotificationPermission() {

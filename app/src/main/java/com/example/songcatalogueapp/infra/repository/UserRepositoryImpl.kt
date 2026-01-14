@@ -27,7 +27,18 @@ class UserRepositoryImpl @Inject constructor(
             sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.PASSWORD)
         val isLoggedIn =
             sharedPreferencesHelper.getBoolean(SharedPreferencesHelper.Companion.IS_LOGGED_IN)
-        emit(User(savedEmail, savedPassword, isLoggedIn))
+        val savedNickname =
+            sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.NICKNAME)
+        val savedName = sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.NAME)
+        emit(
+            User(
+                email = savedEmail,
+                isLoggedIn = isLoggedIn,
+                password = savedPassword,
+                name = savedName,
+                nickname = savedNickname
+            )
+        )
     }
 
     override fun loginUser(email: String, password: String, isLoggedIn: Boolean): Flow<Boolean> =
@@ -44,9 +55,16 @@ class UserRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun registerUser(email: String, password: String) {
+    override suspend fun registerUser(
+        email: String,
+        name: String,
+        nickname: String,
+        password: String
+    ) {
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.EMAIL, email)
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.PASSWORD, password)
+        sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.NAME, name)
+        sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.NICKNAME, nickname)
     }
 
     override suspend fun saveSelectedGenres(genres: List<Int>) {
@@ -71,7 +89,7 @@ class UserRepositoryImpl @Inject constructor(
         emit(selectedArtists)
     }
 
-    override fun getSelectedGenres(): Flow<List<Int>> = flow{
+    override fun getSelectedGenres(): Flow<List<Int>> = flow {
         val selectedGenres = sharedPreferencesHelper.getIntList("selected_genres")
         emit(selectedGenres)
     }
