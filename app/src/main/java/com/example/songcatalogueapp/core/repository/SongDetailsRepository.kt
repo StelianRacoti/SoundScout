@@ -5,4 +5,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface SongDetailsRepository {
     fun findSongDetailById(songId: Int): Flow<SongDetails?>
+
+    val songs: Flow<List<SongDetails>>
 }

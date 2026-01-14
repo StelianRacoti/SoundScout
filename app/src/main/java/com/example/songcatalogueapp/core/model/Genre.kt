@@ -12,5 +12,6 @@ enum class Genre(val displayName: String) {
     GRUNGE("Grunge"),
     FUNK("Funk"),
     KPOP("K-Pop"),
-    CLASSICAL("Classical")
+    CLASSICAL("Classical"),
+    DANCE( "Dance")
 }

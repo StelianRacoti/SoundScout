@@ -67,6 +67,12 @@ class UserRepositoryImpl @Inject constructor(
 
     override fun getSelectedArtists(): Flow<List<Int>> = flow {
         val selectedArtists = sharedPreferencesHelper.getIntList("selected_artists")
+        Log.d("PLAYLIST", "Selected artists = $selectedArtists")
         emit(selectedArtists)
+    }
+
+    override fun getSelectedGenres(): Flow<List<Int>> = flow{
+        val selectedGenres = sharedPreferencesHelper.getIntList("selected_genres")
+        emit(selectedGenres)
     }
 }

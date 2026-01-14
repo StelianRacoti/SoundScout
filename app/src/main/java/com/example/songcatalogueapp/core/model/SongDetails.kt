@@ -12,6 +12,7 @@ data class SongDetails(
     val releaseDate: LocalDate = LocalDate.MIN,
     val artistID: Int = 0,
     val videoID: String = "",
-    val lyrics: String = ""
+    val lyrics: String = "",
+    val genres: List<Genre> = emptyList()
 
 )

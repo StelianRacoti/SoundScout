@@ -22,11 +22,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -39,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
@@ -226,9 +229,10 @@ fun PageHeader(
     query: String = "",
     onSearchQueryChange: ((String) -> Unit)? = null, // optional search bar
     searchBarText: String = "",
+    showBackArrow: Boolean = false,
+    onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -237,14 +241,28 @@ fun PageHeader(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
 
-            // Title
-            Text(
-                text = title,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
-                color = colorResource(R.color.md_theme_onTertiary)
-            )
+            // Title row with optional back arrow
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (showBackArrow && onBackClick != null) {
+                    Icon(
+                        painter = painterResource(R.drawable.back_arrow),
+                        contentDescription = "Back",
+                        modifier = Modifier
+                            .clickable { onBackClick() }
+                            .size(32.dp),
+                        tint = Color.White
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                }
+
+                Text(
+                    text = title,
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
+                    color = colorResource(R.color.md_theme_onTertiary)
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -255,7 +273,7 @@ fun PageHeader(
                     onValueChange = onSearchQueryChange,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 40.dp), // ensures internal padding works
+                        .heightIn(min = 40.dp),
                     placeholder = { Text(searchBarText) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(

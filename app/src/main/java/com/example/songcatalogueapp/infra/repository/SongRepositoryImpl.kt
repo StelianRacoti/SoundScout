@@ -29,4 +29,8 @@ class SongRepositoryImpl @Inject constructor(
         emit(songsDataSource.songs)
     }
 
+    override fun findSongById(id: Int): Flow<Song> = songs.map { songList ->
+        songList.first { it.id == id }
+    }
+
 }

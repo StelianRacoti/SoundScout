@@ -35,6 +35,18 @@
         android:id="@+id/artistsPageFragment"
         android:name="com.example.songcatalogueapp.ui.view.ArtistsPageFragment" />
 
+    <!-- ================= PLAYLISTS ================= -->
+
+    <fragment
+        android:id="@+id/playlistPageFragment"
+        android:name="com.example.songcatalogueapp.ui.view.PlaylistPageFragment">
+
+    <action
+        android:id="@+id/action_playlistsFragment_to_songDetailsFragment"
+        app:destination="@id/detailsFragment" />
+
+    </fragment>
+
     <!-- ================= GLOBAL ACTIONS ================= -->
 
     <action
@@ -46,6 +58,12 @@
     <action
         android:id="@+id/action_global_artistsPageFragment"
         app:destination="@id/artistsPageFragment"
+        app:popUpTo="@id/nav_graph_main"
+        app:popUpToInclusive="false" />
+
+    <action
+        android:id="@+id/action_global_playlistsPageFragment"
+        app:destination="@id/playlistPageFragment"
         app:popUpTo="@id/nav_graph_main"
         app:popUpToInclusive="false" />
 

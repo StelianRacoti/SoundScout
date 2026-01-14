@@ -126,6 +126,10 @@ class MainActivity : AppCompatActivity() {
         binding.artistsButton.setOnClickListener {
             navController.navigate(R.id.action_global_artistsPageFragment)
         }
+
+        binding.playlistButton.setOnClickListener {
+            navController.navigate(R.id.action_global_playlistsPageFragment)
+        }
     }
 
     fun askNotificationPermission() {
