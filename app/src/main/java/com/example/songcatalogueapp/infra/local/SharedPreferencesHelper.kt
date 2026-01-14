@@ -2,6 +2,8 @@ package com.example.songcatalogueapp.infra.local
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import javax.inject.Inject
 
 class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPreferences) {
@@ -32,6 +34,21 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
 
     fun clear() {
         prefs.edit { clear() }
+    }
+
+    private val gson = Gson()
+
+    fun saveIntList(key: String, list: List<Int>) {
+        prefs.edit(commit = true) {
+            val json = gson.toJson(list)
+            putString(key, json)
+        }
+    }
+
+    fun getIntList(key: String): List<Int> {
+        val json = prefs.getString(key, "")
+        val type = object : TypeToken<List<Int>>() {}.type
+        return gson.fromJson(json, type)
     }
 
     companion object {

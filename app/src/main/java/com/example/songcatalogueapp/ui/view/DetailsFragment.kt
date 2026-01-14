@@ -47,7 +47,7 @@ class DetailsFragment : Fragment() {
             when (position) {
                 SongDetailsTab.SongInfo.ordinal -> tab.text = getString(R.string.tab_song_details)
                 SongDetailsTab.ArtistInfo.ordinal -> tab.text =
-                    getString(R.string.tab_artist_details)
+                    getString(R.string.tab_video_lyrics)
             }
         }.attach()
     }

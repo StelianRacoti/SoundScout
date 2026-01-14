@@ -2,42 +2,59 @@ package com.example.songcatalogueapp.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.songcatalogueapp.core.usecase.FilterSongsByQueryUseCase
 import com.example.songcatalogueapp.core.usecase.GetAllSongsUseCase
 import com.example.songcatalogueapp.ui.SongListState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SongListViewModel @Inject constructor(
-    val getAllSongsUseCase: GetAllSongsUseCase
+    private val getAllSongsUseCase: GetAllSongsUseCase,
+    private val filterSongsByQueryUseCase: FilterSongsByQueryUseCase
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(SongListState())
-    val state: StateFlow<SongListState>
-        get() = _state
+    private val _state = MutableStateFlow(SongListState(isLoading = true))
+    val state: StateFlow<SongListState> = _state
 
     init {
-        getAllSongs()
+        loadSongs()
     }
 
-    private fun getAllSongs() {
+    private fun loadSongs() {
+
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            delay(DELAY_MS)
-            getAllSongsUseCase().collect { songs ->
-                _state.update { it.copy(songList = songs) }
+            getAllSongsUseCase().collect { allSongs ->
+                _state.update {
+                    it.copy(
+                        songList = allSongs,
+                        searchResults = allSongs, // initial display is all songs
+                        isLoading = false
+                    )
+                }
             }
-            _state.update { it.copy(isLoading = false) }
         }
     }
 
-    companion object {
-        private const val DELAY_MS = 2_000L
-    }
+    fun onSearchQueryChange(query: String) {
 
+        _state.update { it.copy(searchQuery = query) }
+
+        viewModelScope.launch {
+            val filtered = if (query.isBlank()) {
+                _state.value.songList // show all songs
+            } else {
+                filterSongsByQueryUseCase(query).first() // filtered list
+            }
+
+            _state.update {
+                it.copy(searchResults = filtered)
+            }
+        }
+    }
 }

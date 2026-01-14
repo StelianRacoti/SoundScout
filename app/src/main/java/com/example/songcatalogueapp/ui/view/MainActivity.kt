@@ -7,13 +7,15 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.NavHostFragment
+import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.application.receivers.BatteryChangedReceiver
 import com.example.songcatalogueapp.application.receivers.TravelAppReceiver
 import com.example.songcatalogueapp.application.services.UserInactivityService
@@ -42,12 +44,16 @@ class MainActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         _binding = MainPageBinding.inflate(layoutInflater)
-        enableEdgeToEdge()
-        setOnClickListeners()
         setContentView(binding.root)
+        WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = true
+        //enableEdgeToEdge()
+
+
         startCoroutines()
         askNotificationPermission()
         setReceivers()
+        setOnClickListeners()
     }
 
     override fun onResume() {
@@ -92,13 +98,37 @@ class MainActivity : AppCompatActivity() {
             mainViewModel.setUserLoggedOut()
         }
 
-        binding.broadcastButton.setOnClickListener {
-            val intent = Intent("ACTION_SOUND_SCOUT")
-            intent.setClassName(
-                "com.inesengel.travelapp",                  // receiver package
-                "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
-            )
-            sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
+//        binding.broadcastButton.setOnClickListener {
+//            val intent = Intent("ACTION_SOUND_SCOUT")
+//            intent.setClassName(
+//                "com.inesengel.travelapp",                  // receiver package
+//                "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
+//            )
+//            sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
+//        }
+
+
+        // need to further check why I needed this !!
+
+        // Find NavController safely
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_main) as NavHostFragment
+        val navController = navHostFragment.navController
+
+        binding.homeButton.setOnClickListener {
+            // Navigate to SongListFragment
+            // So that if we are already in the song list fragment and we click home, it doesn't crash
+            if (navController.currentDestination?.id != R.id.songListFragment) {
+                navController.navigate(R.id.songListFragment)
+            }
+        }
+
+        binding.artistsButton.setOnClickListener {
+            navController.navigate(R.id.action_global_artistsPageFragment)
+        }
+
+        binding.playlistButton.setOnClickListener {
+            navController.navigate(R.id.action_global_playlistsPageFragment)
         }
     }
 

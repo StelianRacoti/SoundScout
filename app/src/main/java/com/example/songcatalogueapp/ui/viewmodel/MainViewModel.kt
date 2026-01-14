@@ -17,6 +17,7 @@ class MainViewModel @Inject constructor(
     val setUserLoggedOutState: SharedFlow<Unit> = _setUserLoggedOutState
 
     fun setUserLoggedOut() {
+
         viewModelScope.launch {
             _setUserLoggedOutState.emit(loggedOutUseCase.invoke())
         }

@@ -19,6 +19,7 @@ class SongDetailsViewModel @Inject constructor(
     val songDetailsState: StateFlow<SongDetails?> = _songDetailsState
 
     fun getSongDetailsById(songId: Int) {
+
         viewModelScope.launch(Dispatchers.IO) {
             getSongDetailsById.invoke(songId).collect { songDetails ->
                 _songDetailsState.value = songDetails

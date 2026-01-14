@@ -3,6 +3,9 @@ package com.example.songcatalogueapp.ui
 import com.example.myfirstproject.project.Song
 
 data class SongListState(
+    val songList: List<Song> = emptyList(),
     val isLoading: Boolean = false,
-    val songList: List<Song> = emptyList()
+    //  search part
+    val searchQuery: String = "",
+    val searchResults: List<Song> = emptyList()
 )

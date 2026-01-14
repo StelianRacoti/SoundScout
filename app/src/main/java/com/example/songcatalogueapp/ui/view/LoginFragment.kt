@@ -92,7 +92,7 @@ class LoginFragment : Fragment() {
 
     private fun startCoroutines() {
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             loginViewModel.loginUserState.flowWithLifecycle(
                 lifecycle,
                 Lifecycle.State.STARTED
@@ -111,7 +111,7 @@ class LoginFragment : Fragment() {
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             loginViewModel.enableButtonState.flowWithLifecycle(
                 lifecycle,
                 Lifecycle.State.STARTED

@@ -20,6 +20,7 @@ class LoginViewModel @Inject constructor(
     val enableButtonState: SharedFlow<Boolean> = _enableButtonState
 
     fun loginUser(email: String, password: String, isLoggedIn: Boolean) {
+
         viewModelScope.launch(Dispatchers.IO) {
             loginUserUseCase.invoke(email, password, isLoggedIn).collect { validCredentials ->
                 _loginUserState.emit(validCredentials)
@@ -28,6 +29,7 @@ class LoginViewModel @Inject constructor(
     }
 
     fun checkFields(email: String, password: String) {
+
         viewModelScope.launch(Dispatchers.IO) {
             _enableButtonState.emit(
                 email.isNotEmpty() &&

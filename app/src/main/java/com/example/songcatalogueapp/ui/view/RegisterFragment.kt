@@ -15,6 +15,7 @@ import com.example.songcatalogueapp.databinding.FragmentRegisterBinding
 import com.example.songcatalogueapp.ui.viewmodel.RegisterViewModel
 import com.example.songcatalogueapp.util.AuthError
 import com.example.songcatalogueapp.util.AuthStatus
+import com.example.songcatalogueapp.util.navigateTo
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -104,7 +105,7 @@ class RegisterFragment : Fragment() {
                 binding.editTextConfirmPassword.text.toString()
             )
             if (_correctRegistration) {
-                findNavController().navigateUp()
+                navigateTo(OnboardingActivity::class.java)
             }
         }
     }

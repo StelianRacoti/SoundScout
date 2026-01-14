@@ -1,5 +1,6 @@
 package com.example.songcatalogueapp.infra.datasources
 
+import com.example.songcatalogueapp.core.model.Genre
 import com.example.songcatalogueapp.core.model.SongDetails
 import java.time.LocalDate
 import javax.inject.Inject
@@ -13,7 +14,12 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 1500000000,
-            releaseDate = LocalDate.of(2019, 11, 29)
+            releaseDate = LocalDate.of(2019, 11, 29),
+            videoID = "fHI8X4OXluQ",
+            genres = listOf(Genre.POP, Genre.ELECTRONIC),
+            artistID = 1,
+            lyrics = "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love"
+
         ),
         SongDetails(
             id = 2,
@@ -22,7 +28,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 250000000,
-            releaseDate = LocalDate.of(1975, 10, 31)
+            releaseDate = LocalDate.of(1975, 10, 31),
+            videoID = "fJ9rUzIMcZQ",
+            genres = listOf(Genre.ROCK),
+            artistID = 2,
+            lyrics = "Is this the real life?\nIs this just fantasy?\nCaught in a landslide"
         ),
         SongDetails(
             id = 3,
@@ -31,7 +41,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 330000000,
-            releaseDate = LocalDate.of(2017, 1, 6)
+            releaseDate = LocalDate.of(2017, 1, 6),
+            videoID = "JGwWNGJdvx8",
+            genres = listOf(Genre.POP),
+            artistID = 3,
+            lyrics = "The club isn't the best place to find a lover\nSo the bar is where I go\nMe and my friends at the table doing shots"
         ),
         SongDetails(
             id = 4,
@@ -40,7 +54,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 280000000,
-            releaseDate = LocalDate.of(2002, 10, 28)
+            releaseDate = LocalDate.of(2002, 10, 28),
+            videoID = "xFYQQPAOz7Y",
+            genres = listOf(Genre.HIP_HOP),
+            artistID = 4,
+            lyrics = "Look at the stars\nLook how they shine for you\nAnd everything you do"
         ),
         SongDetails(
             id = 5,
@@ -49,7 +67,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("Bruno Mars"),
             musicVideo = true,
             noStreams = 370000000,
-            releaseDate = LocalDate.of(2014, 11, 10)
+            releaseDate = LocalDate.of(2014, 11, 10),
+            videoID = "OPf0YbXqDm0",
+            genres = listOf(Genre.POP),
+            artistID = 5,
+            lyrics = "This hit, that ice cold\nMichelle Pfeiffer, that white gold\nThis one for them hood girls"
         ),
         SongDetails(
             id = 6,
@@ -58,7 +80,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = true,
             noStreams = 1600000000,
-            releaseDate = LocalDate.of(1991, 9, 10)
+            releaseDate = LocalDate.of(1991, 9, 10),
+            videoID = "hTWKbfoikeg",
+            genres = listOf(Genre.ROCK, Genre.METAL),
+            artistID = 6,
+            lyrics = "Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's overboard and self-assured"
         ),
         SongDetails(
             id = 7,
@@ -67,7 +93,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("Justin Bieber"),
             musicVideo = true,
             noStreams = 2100000000,
-            releaseDate = LocalDate.of(2021, 7, 9)
+            releaseDate = LocalDate.of(2021, 7, 9),
+            videoID = "kTJczUoc26U",
+            genres = listOf(Genre.POP),
+            artistID = 7,
+            lyrics = "I’m at a place in my life\nI’m so happy that you’re alive\nI can’t believe what you did"
         ),
         SongDetails(
             id = 8,
@@ -76,7 +106,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = false,
             noStreams = 1000000000,
-            releaseDate = LocalDate.of(1977, 2, 22)
+            releaseDate = LocalDate.of(1977, 2, 22),
+            videoID = "dLl4PZtxia8",
+            genres = listOf(Genre.ROCK, Genre.COUNTRY),
+            artistID = 8,
+            lyrics = "Just a small-town girl\nLiving in a lonely world\nShe took the midnight train going anywhere"
         ),
         SongDetails(
             id = 9,
@@ -85,7 +119,11 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = listOf("DaBaby"),
             musicVideo = true,
             noStreams = 250000000,
-            releaseDate = LocalDate.of(2020, 3, 27)
+            releaseDate = LocalDate.of(2020, 3, 27),
+            videoID = "TUVcZfQe",
+            genres = listOf(Genre.POP, Genre.RNB),
+            artistID = 9,
+            lyrics = "I’m out of my mind\nI don’t even know\nI might go insane"
         ),
         SongDetails(
             id = 10,
@@ -94,7 +132,141 @@ class SongsDetailsDataSource @Inject constructor() {
             featuredArtists = emptyList(),
             musicVideo = false,
             noStreams = 500000000,
-            releaseDate = LocalDate.of(1959, 9, 21)
+            releaseDate = LocalDate.of(1959, 9, 21),
+            videoID = "DHuW1h1wHw",
+            genres = listOf(Genre.JAZZ),
+            artistID = 10,
+            lyrics = "Oh, when you were here before\nCouldn't look you in the eye\nYou're just like an angel"
+        ),
+        SongDetails(
+            id = 11,
+            duration = 215,
+            bpm = 118,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 900_000_000,
+            releaseDate = LocalDate.of(2020, 3, 20),
+            videoID = "x0tKGU7E5hU",
+            genres = listOf(Genre.POP, Genre.ELECTRONIC),
+            artistID = 1,
+            lyrics = "I saw you dancing in a crowded room\nYou look so happy when I'm not with you"
+        ),
+        SongDetails(
+            id = 12,
+            duration = 215,
+            bpm = 110,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 700_000_000,
+            releaseDate = LocalDate.of(1980, 8, 22),
+            videoID = "rY0WxgSXdEE",
+            genres = listOf(Genre.ROCK, Genre.FUNK),
+            artistID = 2,
+            lyrics = "Another one bites the dust\nAnd another one gone, and another one gone"
+        ),
+        SongDetails(
+            id = 13,
+            duration = 263,
+            bpm = 96,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 1_200_000_000,
+            releaseDate = LocalDate.of(2017, 1, 6),
+            videoID = "2Vv-BfVoq4g",
+            genres = listOf(Genre.POP),
+            artistID = 3,
+            lyrics = "I found a love for me\nDarling, just dive right in"
+        ),
+        SongDetails(
+            id = 14,
+            duration = 300,
+            bpm = 148,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 1_000_000_000,
+            releaseDate = LocalDate.of(2013, 10, 14),
+            videoID = "XbGs_qK2PQA",
+            genres = listOf(Genre.HIP_HOP),
+            artistID = 4,
+            lyrics = "Look, I was gonna go easy on you\nNot to hurt your feelings"
+        ),
+        SongDetails(
+            id = 15,
+            duration = 229,
+            bpm = 115,
+            featuredArtists = listOf("Amy Winehouse"),
+            musicVideo = true,
+            noStreams = 600_000_000,
+            releaseDate = LocalDate.of(2007, 8, 20),
+            videoID = "4H8V_7bJ5vI",
+            genres = listOf(Genre.POP, Genre.FUNK),
+            artistID = 5,
+            lyrics = "Well, sometimes I go out by myself\nAnd I look across the water"
+        ),
+        SongDetails(
+            id = 16,
+            duration = 219,
+            bpm = 116,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 500_000_000,
+            releaseDate = LocalDate.of(1991, 9, 24),
+            videoID = "hTWKbfoikeg",
+            genres = listOf(Genre.ROCK, Genre.GRUNGE),
+            artistID = 6,
+            lyrics = "Load up on guns, bring your friends\nIt's fun to lose and to pretend"
+        ),
+        SongDetails(
+            id = 17,
+            duration = 140,
+            bpm = 160,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 350_000_000,
+            releaseDate = LocalDate.of(2020, 7, 9),
+            videoID = "JHNGnY1D6QI",
+            genres = listOf(Genre.POP, Genre.HIP_HOP),
+            artistID = 7,
+            lyrics = "I can't lose you, I can't lose you\nNo, I can't"
+        ),
+        SongDetails(
+            id = 18,
+            duration = 225,
+            bpm = 74,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 450_000_000,
+            releaseDate = LocalDate.of(1973, 4, 17),
+            videoID = "Gxv-QN0Y8q4",
+            genres = listOf(Genre.ROCK, Genre.COUNTRY),
+            artistID = 8,
+            lyrics = "Desperado, why don't you come to your senses?\nYou been out ridin' fences for so long"
+        ),
+        SongDetails(
+            id = 19,
+            duration = 203,
+            bpm = 124,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 800_000_000,
+            releaseDate = LocalDate.of(2019, 11, 1),
+            videoID = "Nz-dm9vHTdE",
+            genres = listOf(Genre.POP, Genre.DANCE),
+            artistID = 9,
+            lyrics = "If you don't wanna see me dancing with somebody\nIf you wanna believe that anything could stop me"
+        ),
+        SongDetails(
+            id = 20,
+            duration = 310,
+            bpm = 170,
+            featuredArtists = emptyList(),
+            musicVideo = true,
+            noStreams = 50_000_000,
+            releaseDate = LocalDate.of(1959, 5, 18),
+            videoID = "zrGgH05FbjE",
+            genres = listOf(Genre.JAZZ),
+            artistID = 10,
+            lyrics = "Blue Rondo à la Turk, a piece in 9/8 time\nInnovative rhythms, playful melodies"
         )
     )
 }

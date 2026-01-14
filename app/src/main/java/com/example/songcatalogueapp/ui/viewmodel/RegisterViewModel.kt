@@ -27,6 +27,7 @@ class RegisterViewModel @Inject constructor(
         password: String,
         confirmPassword: String
     ) {
+
         viewModelScope.launch {
             val validEmail = validateEmail(email)
             val validPassword = validatePassword(password)

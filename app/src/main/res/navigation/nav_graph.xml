@@ -14,9 +14,6 @@
             android:id="@+id/action_login_to_register"
             app:destination="@id/fragment_register" />
 
-        <action
-            android:id="@+id/action_login_to_main"
-            app:destination="@id/main_screen" />
     </fragment>
 
     <fragment

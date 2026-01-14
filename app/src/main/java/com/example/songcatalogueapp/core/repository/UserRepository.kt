@@ -7,7 +7,14 @@ interface UserRepository {
     fun checkUserLoggedIn(): Flow<Boolean>
     suspend fun setUserLoggedOut()
     fun getSavedUser(): Flow<User>
+    fun getSelectedArtists(): Flow<List<Int>>
+    fun getSelectedGenres(): Flow<List<Int>>
     fun loginUser(email: String, password: String, isLoggedIn: Boolean): Flow<Boolean>
     suspend fun registerUser(email: String, password: String)
+
+    suspend fun saveSelectedGenres(genres: List<Int>)
+    suspend fun saveSelectedArtists(artistIDs: List<Int>)
+
+    suspend fun saveRememberLoggedIn(isLoggedIn: Boolean)
 
 }

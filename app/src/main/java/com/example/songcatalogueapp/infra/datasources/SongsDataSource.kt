@@ -65,6 +65,66 @@ class SongsDataSource @Inject constructor() {
             title = "Take Five",
             artist = "The Dave Brubeck Quartet",
             genres = listOf(Genre.JAZZ)
+        ),
+        Song(
+            id = 11,
+            title = "Save Your Tears",
+            artist = "The Weeknd",
+            genres = listOf(Genre.POP, Genre.ELECTRONIC)
+        ),
+        Song(
+            id = 12,
+            title = "Another One Bites the Dust",
+            artist = "Queen",
+            genres = listOf(Genre.ROCK, Genre.FUNK)
+        ),
+        Song(
+            id = 13,
+            title = "Perfect",
+            artist = "Ed Sheeran",
+            genres = listOf(Genre.POP)
+        ),
+        Song(
+            id = 14,
+            title = "Rap God",
+            artist = "Eminem",
+            genres = listOf(Genre.HIP_HOP)
+        ),
+        Song(
+            id = 15,
+            title = "Valerie",
+            artist = "Mark Ronson",
+            genres = listOf(Genre.POP, Genre.FUNK)
+        ),
+        Song(
+            id = 16,
+            title = "Come As You Are",
+            artist = "Nirvana",
+            genres = listOf(Genre.ROCK, Genre.GRUNGE)
+        ),
+        Song(
+            id = 17,
+            title = "Without You",
+            artist = "The Kid LAROI",
+            genres = listOf(Genre.POP, Genre.HIP_HOP)
+        ),
+        Song(
+            id = 18,
+            title = "Desperado",
+            artist = "Eagles",
+            genres = listOf(Genre.ROCK, Genre.COUNTRY)
+        ),
+        Song(
+            id = 19,
+            title = "Don't Start Now",
+            artist = "Dua Lipa",
+            genres = listOf(Genre.POP, Genre.DANCE)
+        ),
+        Song(
+            id = 20,
+            title = "Blue Rondo à la Turk",
+            artist = "The Dave Brubeck Quartet",
+            genres = listOf(Genre.JAZZ)
         )
     )
 }
