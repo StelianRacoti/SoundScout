@@ -17,5 +17,7 @@ interface UserRepository {
     suspend fun saveSelectedArtists(artistIDs: List<Int>)
 
     suspend fun saveRememberLoggedIn(isLoggedIn: Boolean)
+    suspend fun saveProfileImage(uriString: String)
+    fun getProfileImage(): Flow<String?>
 
 }

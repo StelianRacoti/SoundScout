@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
 
     <permission
         android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES"
         android:protectionLevel="signature" />
+    <uses-feature android:name="android.hardware.camera.any" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="com.songcatalogueapp.SOUND_SCOUT_PERMISSION" />
     <uses-permission android:name="com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES" />
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.INTERNET" />
 
 
     <application
@@ -35,6 +40,16 @@
             </intent-filter>
         </receiver>
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/path_provider" />
+        </provider>
+
         <activity
             android:name=".ui.view.AuthActivity"
             android:exported="false" />
@@ -56,5 +71,7 @@
             android:exported="false"
             android:foregroundServiceType="shortService" />
     </application>
+
+
 
 </manifest>

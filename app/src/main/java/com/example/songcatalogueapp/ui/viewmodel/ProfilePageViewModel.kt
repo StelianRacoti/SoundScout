@@ -1,11 +1,15 @@
 package com.example.songcatalogueapp.ui.viewmodel
 
+import android.net.Uri
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.songcatalogueapp.core.usecase.GetAndMapFavouriteArtistsUseCase
 import com.example.songcatalogueapp.core.usecase.GetAndMapFavouriteGenresUseCase
+import com.example.songcatalogueapp.core.usecase.GetProfileImageUseCase
 import com.example.songcatalogueapp.core.usecase.GetSavedUserDataUseCase
 import com.example.songcatalogueapp.core.usecase.SetUserLoggedOutUseCase
+import com.example.songcatalogueapp.core.usecase.UpdateProfileImageUseCase
 import com.example.songcatalogueapp.ui.ProfilePageState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -21,7 +25,9 @@ class ProfilePageViewModel @Inject constructor(
     private val getSavedUserDataUseCase: GetSavedUserDataUseCase,
     private val getAndMapFavouriteArtistsUseCase: GetAndMapFavouriteArtistsUseCase,
     private val getAndMapFavouriteGenresUseCase: GetAndMapFavouriteGenresUseCase,
-    private val loggedOutUseCase: SetUserLoggedOutUseCase
+    private val loggedOutUseCase: SetUserLoggedOutUseCase,
+    private val updateProfileImageUseCase: UpdateProfileImageUseCase,
+    private val getProfileImageUseCase: GetProfileImageUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfilePageState())
@@ -62,6 +68,11 @@ class ProfilePageViewModel @Inject constructor(
 
             }
 
+            getProfileImageUseCase().collect { uriString ->
+                _state.update { current ->
+                    current.copy(profileImageUri = uriString?.toUri())
+                }
+            }
 
         }
     }
@@ -73,6 +84,15 @@ class ProfilePageViewModel @Inject constructor(
 
         viewModelScope.launch {
             _setUserLoggedOutState.emit(loggedOutUseCase.invoke())
+        }
+    }
+
+    fun onProfileImageSelected(uri: Uri?) {
+        viewModelScope.launch {
+            updateProfileImageUseCase(uri)
+            _state.update { current ->
+                current.copy(profileImageUri = uri)
+            }
         }
     }
 
