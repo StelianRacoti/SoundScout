@@ -55,5 +55,7 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
         const val IS_LOGGED_IN = "isLoggedIn"
         const val EMAIL = "email"
         const val PASSWORD = "password"
+        const val NAME = "name"
+        const val NICKNAME = "nickname"
     }
 }

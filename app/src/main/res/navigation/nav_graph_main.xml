@@ -47,6 +47,13 @@
 
     </fragment>
 
+    <!-- ================= PROFILE ================= -->
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.songcatalogueapp.ui.view.ProfileFragment">
+    </fragment>
+
     <!-- ================= GLOBAL ACTIONS ================= -->
 
     <action
@@ -64,6 +71,11 @@
     <action
         android:id="@+id/action_global_playlistsPageFragment"
         app:destination="@id/playlistPageFragment"
+        app:popUpTo="@id/nav_graph_main"
+        app:popUpToInclusive="false" />
+
+    <action android:id="@+id/action_global_profileFragment"
+        app:destination="@+id/profileFragment"
         app:popUpTo="@id/nav_graph_main"
         app:popUpToInclusive="false" />
 

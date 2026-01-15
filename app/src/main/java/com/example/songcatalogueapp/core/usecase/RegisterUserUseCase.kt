@@ -7,7 +7,12 @@ class RegisterUserUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
 
-    suspend operator fun invoke(email: String, password: String) {
-        return userRepository.registerUser(email, password)
+    suspend operator fun invoke(email: String, password: String, nickname: String, name: String) {
+        return userRepository.registerUser(
+            email = email,
+            password = password,
+            nickname = nickname,
+            name = name
+        )
     }
 }
