@@ -57,5 +57,6 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
         const val PASSWORD = "password"
         const val NAME = "name"
         const val NICKNAME = "nickname"
+        const val PROFILE_IMAGE_URI = "profileImageUri"
     }
 }

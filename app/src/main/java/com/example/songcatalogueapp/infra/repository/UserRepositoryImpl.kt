@@ -93,4 +93,13 @@ class UserRepositoryImpl @Inject constructor(
         val selectedGenres = sharedPreferencesHelper.getIntList("selected_genres")
         emit(selectedGenres)
     }
+
+    override suspend fun saveProfileImage(uriString: String) {
+        sharedPreferencesHelper.saveString(SharedPreferencesHelper.PROFILE_IMAGE_URI, uriString)
+    }
+
+    override fun getProfileImage(): Flow<String?> = flow {
+        val profileImageUri = sharedPreferencesHelper.getString(SharedPreferencesHelper.PROFILE_IMAGE_URI)
+        emit(profileImageUri)
+    }
 }
