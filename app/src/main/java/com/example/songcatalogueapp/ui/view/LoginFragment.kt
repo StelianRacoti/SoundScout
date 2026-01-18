@@ -99,6 +99,7 @@ class LoginFragment : Fragment() {
             ).collect { validCredentials ->
                 if (validCredentials) {
                     navigateTo(MainActivity::class.java)
+                    requireActivity().finish()
                 } else {
                     Toast.makeText(
                         requireContext(),

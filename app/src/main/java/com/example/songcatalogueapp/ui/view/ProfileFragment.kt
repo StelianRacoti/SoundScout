@@ -57,6 +57,7 @@ class ProfileFragment : Fragment() {
                 Lifecycle.State.STARTED
             ).collect {
                 navigateTo(AuthActivity::class.java)
+                requireActivity().finish()
             }
         }
     }
