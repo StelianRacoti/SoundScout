@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,7 +73,8 @@ fun SongListScreen(
     SongListScreen(
         uiState = state,
         onItemClick = onItemClick,
-        onSearchQueryChange = songListViewModel::onSearchQueryChange
+        onSearchQueryChange = songListViewModel::onSearchQueryChange,
+        onToggleFavourite = songListViewModel::toggleFavouriteSongSongList
     )
 }
 
@@ -79,6 +82,7 @@ fun SongListScreen(
 fun SongListScreen(
     uiState: SongListState,
     onItemClick: (Int) -> Unit,
+    onToggleFavourite: (Int) -> Unit,
     onSearchQueryChange: (String) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -110,7 +114,9 @@ fun SongListScreen(
         ) {
             SongList(
                 songList = uiState.searchResults,
-                onItemClick = onItemClick
+                onItemClick = onItemClick,
+                onToggleFavourite = onToggleFavourite,
+                favouriteSongs = uiState.favouriteSongs
             )
         }
     }
@@ -134,7 +140,15 @@ private fun SongTitleElement(songTitle: String) {
         fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
         color = colorResource(R.color.md_theme_onPrimaryContainer),
         fontWeight = FontWeight.Bold,
-        fontSize = 24.sp
+        fontSize = 24.sp,
+        maxLines = 1,
+        overflow = TextOverflow.Clip,
+        modifier = Modifier.basicMarquee(
+            iterations = 1,
+            initialDelayMillis = 1000,
+            repeatDelayMillis = 2000,
+            velocity = 25.dp
+        )
     )
 
 }
@@ -166,7 +180,6 @@ private fun SongAlbumImageElement(contentPainter: Painter) {
         painter = contentPainter,
         modifier = Modifier
             .size(size = dimensionResource(R.dimen.song_image_size))
-            .padding(dimensionResource(R.dimen.song_image_padding))
             .clip(CircleShape),
         contentDescription = null
 
@@ -174,29 +187,78 @@ private fun SongAlbumImageElement(contentPainter: Painter) {
 }
 
 @Composable
-private fun ListItem(song: Song, onItemClick: (Int) -> Unit) {
+private fun ListItem(
+    song: Song,
+    onItemClick: (Int) -> Unit,
+    onFavouriteClick: (Int) -> Unit,
+    isFavourite: Boolean
+) {
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onItemClick(song.id) }
             .background(colorResource(R.color.md_theme_primaryContainer))
-            .height(120.dp),
+            .height(120.dp)
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        SongAlbumImageElement(painterResource(R.drawable.album_image))
 
-        Spacer(Modifier.size(dimensionResource(R.dimen.item_spacer_height)))
-        Column(verticalArrangement = Arrangement.Center) {
-            SongTitleElement(song.title)
-            SongArtistElement(song.artist)
-            SongGenresElement(song.genres.joinToString(Constants.COMMA_SEPARATOR) { it.displayName })
+        //Separate the album image and content from the heart icon, so that the heart icon can be clicked sepparately
+
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .clickable { onItemClick(song.id) },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            SongAlbumImageElement(painterResource(R.drawable.album_image))
+
+            Spacer(Modifier.width(12.dp))
+
+            // ⬅️ Text column is constrained
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center
+            ) {
+                SongTitleElement(
+                    song.title,
+                )
+
+                SongArtistElement(
+                    song.artist,
+                )
+
+                SongGenresElement(
+                    song.genres.joinToString(Constants.COMMA_SEPARATOR) { it.displayName },
+                )
+            }
         }
+
+
+        Spacer(Modifier.width(12.dp))
+
+
+        Icon(
+            painter = painterResource(
+                if (isFavourite) R.drawable.heart_full
+                else R.drawable.heart_empty
+            ),
+            contentDescription = "Toggle favorite",
+            modifier = Modifier
+                .size(40.dp)
+                .clickable { onFavouriteClick(song.id) },
+            tint = colorResource(R.color.md_theme_primary)
+        )
     }
 }
 
 @Composable
-fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
+fun SongList(
+    songList: List<Song>,
+    onItemClick: (Int) -> Unit,
+    onToggleFavourite: (Int) -> Unit,
+    favouriteSongs: List<Int>) {
 
     var visible by remember { mutableStateOf(false) }
 
@@ -216,7 +278,12 @@ fun SongList(songList: List<Song>, onItemClick: (Int) -> Unit) {
             )
         ) {
             items(songList) { song ->
-                ListItem(song = song, onItemClick = onItemClick)
+                ListItem(
+                    song = song,
+                    onItemClick = onItemClick,
+                    onFavouriteClick = { onToggleFavourite(song.id) },
+                    isFavourite = favouriteSongs.contains(song.id)
+                )
                 Spacer(Modifier.size(dimensionResource(R.dimen.list_spacer_height)))
             }
         }
@@ -328,7 +395,7 @@ fun songListScreenPreview() {
         )
     )
 
-    SongList(songs, onItemClick = {})
+    //SongList(songs, onItemClick = {})
 }
 
 

@@ -19,5 +19,7 @@ interface UserRepository {
     suspend fun saveRememberLoggedIn(isLoggedIn: Boolean)
     suspend fun saveProfileImage(uriString: String)
     fun getProfileImage(): Flow<String?>
+    suspend fun saveFavouriteSongs(songsIds: List<Int>)
+    fun getFavouriteSongs(): Flow<List<Int>?>
 
 }

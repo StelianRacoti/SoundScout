@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.ui.PlaylistsPageScreen
 import com.example.songcatalogueapp.ui.viewmodel.PlaylistsViewModel
+import com.example.songcatalogueapp.ui.viewmodel.SongListViewModel
 import com.example.songcatalogueapp.util.Constants
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -19,6 +20,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class PlaylistPageFragment: Fragment() {
 
     private val playlistsViewModel: PlaylistsViewModel by viewModels()
+    private val songListViewModel: SongListViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,7 +32,7 @@ class PlaylistPageFragment: Fragment() {
             setContent {
                 PlaylistsPageScreen(
                     playlistsViewModel = playlistsViewModel,
-                    onSongClick = {songId -> navigateToDetails(songId)}
+                    onSongClick = { songId -> navigateToDetails(songId) }
                 )
             }
         }

@@ -15,7 +15,7 @@
     <dimen name="main_scroll_menu_weight">8</dimen>
     <dimen name="menu_height">80dp</dimen>
     <dimen name="item_height">100dp</dimen>
-    <dimen name="song_image_size">100dp</dimen>
+    <dimen name="song_image_size">80dp</dimen>
     <dimen name="song_image_padding">10dp</dimen>
     <dimen name="list_spacer_height">2dp</dimen>
     <dimen name="item_spacer_height">10dp</dimen>

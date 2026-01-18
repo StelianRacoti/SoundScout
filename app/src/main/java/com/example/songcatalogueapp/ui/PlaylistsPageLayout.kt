@@ -11,17 +11,22 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,8 +35,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.core.model.Playlist
+import com.example.songcatalogueapp.core.model.PlaylistColor
 import com.example.songcatalogueapp.ui.viewmodel.PlaylistsViewModel
-
+import com.example.songcatalogueapp.ui.viewmodel.SongListViewModel
 
 
 @Composable
@@ -61,7 +67,9 @@ fun PlaylistsPageScreen(
             // Show songs in selected playlist
             SongList(
                 songList = state.selectedPlaylistSongs,
-                onItemClick = onSongClick
+                onItemClick = onSongClick,
+                onToggleFavourite = playlistsViewModel::toggleFavouriteSongPlaylist,
+                favouriteSongs = state.favouriteSongs
             )
         }
     }
@@ -79,8 +87,8 @@ fun PlaylistGrid(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        items(playlistsList) { playlist ->
-            PlaylistCard(playlist = playlist, onClick = onClick)
+        itemsIndexed(playlistsList) {index,  playlist ->
+            PlaylistCard(playlist = playlist, onClick = onClick, index = index)
 
         }
     }
@@ -89,9 +97,14 @@ fun PlaylistGrid(
 @Composable
 fun PlaylistCard(
     playlist: Playlist,
+    index: Int,
     modifier: Modifier = Modifier,
     onClick: (Playlist) -> Unit
 ) {
+
+    val background = PlaylistColor.getBackground(index)
+    val textColor = PlaylistColor.getTextColor(index)
+
     Column(
         modifier = modifier
             .clickable { onClick(playlist) }
@@ -99,29 +112,34 @@ fun PlaylistCard(
 
         Box(
             modifier = Modifier
-                .aspectRatio(1f) // ⬅️ perfect square
+                .aspectRatio(1f) // perfect square
                 .clip(RoundedCornerShape(16.dp))
-                .background(
-                    colorResource(R.color.md_theme_primaryContainer) // pastel later
-                )
+                .background(color = background)
                 .padding(12.dp)
         ) {
+            // Song count badge (bottom-left)
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(
-                        colorResource(R.color.md_theme_onPrimaryContainer).copy(alpha = 0.15f)
-                    )
+                    .background(textColor)
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
                     text = "${playlist.songs.size} songs",
                     fontSize = 13.sp,
-                    color = colorResource(R.color.md_theme_onPrimaryContainer),
+                    color = Color.White,
                     fontWeight = FontWeight.Medium
                 )
             }
+
+            // Heart icon centered
+            Icon(
+                painter = painterResource(R.drawable.heart_full),
+                contentDescription = "Playlist favorite",
+                modifier = Modifier.align(Alignment.Center).size(100.dp),
+                tint = textColor
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))

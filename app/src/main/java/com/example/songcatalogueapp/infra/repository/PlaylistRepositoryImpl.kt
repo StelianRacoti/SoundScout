@@ -1,8 +1,10 @@
 package com.example.songcatalogueapp.infra.repository
 
+import androidx.compose.ui.graphics.Color
 import com.example.myfirstproject.project.Song
 import com.example.songcatalogueapp.core.model.Playlist
 import com.example.songcatalogueapp.core.model.PlaylistIDs
+import com.example.songcatalogueapp.core.model.PlaylistColor
 import com.example.songcatalogueapp.core.model.SongDetails
 import com.example.songcatalogueapp.core.repository.PlaylistRepository
 import com.example.songcatalogueapp.core.repository.SongDetailsRepository
@@ -22,8 +24,9 @@ class PlaylistRepositoryImpl @Inject constructor(
         combine(
             songDetailsRepository.songs,
             userRepository.getSelectedArtists(),
-            userRepository.getSelectedGenres()
-        ) { songs, selectedArtists, selectedGenres ->
+            userRepository.getSelectedGenres(),
+            userRepository.getFavouriteSongs()
+        ) { songs, selectedArtists, selectedGenres, favouriteSongIds ->
 
             val favouriteArtistsSongs = songs.filter {
                 it.artistID in selectedArtists
@@ -36,6 +39,10 @@ class PlaylistRepositoryImpl @Inject constructor(
             val discoverSongs = songs.filter {
                 it.artistID !in selectedArtists &&
                         it.genres.any { genre -> genre.ordinal in selectedGenres }
+            }
+
+            val favouriteSongs = songs.filter {
+                favouriteSongIds?.contains(it.id) == true
             }
 
             listOfNotNull(
@@ -51,6 +58,10 @@ class PlaylistRepositoryImpl @Inject constructor(
                     id = PlaylistIDs.DISCOVER,
                     title = "Discover new sounds",
                     songs = discoverSongs
+                ) , buildPlaylist(
+                    id = PlaylistIDs.YOUR_SHELF,
+                    title = "Your favourite songs",
+                    songs = favouriteSongs
                 )
 
             )
@@ -67,10 +78,18 @@ class PlaylistRepositoryImpl @Inject constructor(
         songs: List<SongDetails>
     ): Playlist? {
         return if (songs.isNotEmpty()) {
+            val color = when (id) {
+                PlaylistIDs.YOUR_SHELF -> PlaylistColor.Pastels[0]
+                PlaylistIDs.FAV_ARTISTS -> PlaylistColor.Pastels[1]
+                PlaylistIDs.FAV_GENRES -> PlaylistColor.Pastels[2]
+                PlaylistIDs.DISCOVER -> PlaylistColor.Pastels[3]
+                else -> Color.White
+            }
             Playlist(
                 id = id,
                 title = title,
-                songs = songs
+                songs = songs,
+                color = color
             )
         } else null
     }
