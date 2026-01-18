@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.songcatalogueapp.core.usecase.FilterSongsByQueryUseCase
 import com.example.songcatalogueapp.core.usecase.GetAllSongsUseCase
+import com.example.songcatalogueapp.core.usecase.GetFavouriteSongsUseCase
+import com.example.songcatalogueapp.core.usecase.SaveFavouriteSongsUseCase
 import com.example.songcatalogueapp.ui.SongListState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +18,9 @@ import javax.inject.Inject
 @HiltViewModel
 class SongListViewModel @Inject constructor(
     private val getAllSongsUseCase: GetAllSongsUseCase,
-    private val filterSongsByQueryUseCase: FilterSongsByQueryUseCase
+    private val filterSongsByQueryUseCase: FilterSongsByQueryUseCase,
+    private val getFavouriteSongsUseCase: GetFavouriteSongsUseCase,
+    private val saveFavouriteSongsUseCase: SaveFavouriteSongsUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SongListState(isLoading = true))
@@ -24,6 +28,7 @@ class SongListViewModel @Inject constructor(
 
     init {
         loadSongs()
+        observeFavouriteSongs()
     }
 
     private fun loadSongs() {
@@ -54,6 +59,35 @@ class SongListViewModel @Inject constructor(
 
             _state.update {
                 it.copy(searchResults = filtered)
+            }
+        }
+    }
+
+    private fun observeFavouriteSongs(){
+        viewModelScope.launch {
+            getFavouriteSongsUseCase().collect { favouritesIds ->
+                _state.update {
+                    it.copy(favouriteSongs = favouritesIds ?: emptyList())
+                }
+
+            }
+        }
+    }
+
+    fun toggleFavouriteSongSongList(songId: Int) {
+        viewModelScope.launch{
+            val currentFavourties = _state.value.favouriteSongs
+
+            val updatedFavourites =
+                if(songId in currentFavourties) {
+                    currentFavourties - songId
+                } else {
+                    currentFavourties + songId
+                }
+
+            saveFavouriteSongsUseCase(updatedFavourites)
+            _state.update {
+                it.copy(favouriteSongs = updatedFavourites)
             }
         }
     }

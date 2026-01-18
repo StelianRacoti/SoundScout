@@ -1,6 +1,7 @@
 package com.example.songcatalogueapp.infra.repository
 
 import android.util.Log
+import androidx.compose.animation.SharedTransitionScope
 import com.example.songcatalogueapp.core.model.User
 import com.example.songcatalogueapp.core.repository.UserRepository
 import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
@@ -101,5 +102,14 @@ class UserRepositoryImpl @Inject constructor(
     override fun getProfileImage(): Flow<String?> = flow {
         val profileImageUri = sharedPreferencesHelper.getString(SharedPreferencesHelper.PROFILE_IMAGE_URI)
         emit(profileImageUri)
+    }
+
+    override suspend fun saveFavouriteSongs(songsIds: List<Int>) {
+        sharedPreferencesHelper.saveIntList(SharedPreferencesHelper.FAVOURITE_SONGS, songsIds)
+    }
+
+    override fun getFavouriteSongs(): Flow<List<Int>?> = flow{
+        val songsIds = sharedPreferencesHelper.getIntList(SharedPreferencesHelper.FAVOURITE_SONGS)
+        emit(songsIds)
     }
 }

@@ -9,6 +9,6 @@ class SaveSelectedArtistsUseCase @Inject constructor(
 
     suspend operator fun invoke(artists: List<Int>) {
         userRepository.saveSelectedArtists(artists)
-        return
+        //return
     }
 }

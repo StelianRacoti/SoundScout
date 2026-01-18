@@ -46,9 +46,15 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
     }
 
     fun getIntList(key: String): List<Int> {
-        val json = prefs.getString(key, "")
-        val type = object : TypeToken<List<Int>>() {}.type
-        return gson.fromJson(json, type)
+        val json = prefs.getString(key, null)
+        if(json.isNullOrBlank()) return emptyList()
+
+        return try {
+            val type = object : TypeToken<List<Int>>() {}.type
+            gson.fromJson<List<Int>>(json, type) ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 
     companion object {
@@ -58,5 +64,6 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
         const val NAME = "name"
         const val NICKNAME = "nickname"
         const val PROFILE_IMAGE_URI = "profileImageUri"
+        const val FAVOURITE_SONGS ="favouriteSongs"
     }
 }
