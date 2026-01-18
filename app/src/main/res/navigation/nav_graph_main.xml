@@ -59,24 +59,24 @@
     <action
         android:id="@+id/action_global_songListFragment"
         app:destination="@id/songListFragment"
-        app:popUpTo="@id/nav_graph_main"
+        app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />
 
     <action
         android:id="@+id/action_global_artistsPageFragment"
         app:destination="@id/artistsPageFragment"
-        app:popUpTo="@id/nav_graph_main"
+        app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />
 
     <action
         android:id="@+id/action_global_playlistsPageFragment"
         app:destination="@id/playlistPageFragment"
-        app:popUpTo="@id/nav_graph_main"
+        app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />
 
     <action android:id="@+id/action_global_profileFragment"
         app:destination="@+id/profileFragment"
-        app:popUpTo="@id/nav_graph_main"
+        app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />
 
 </navigation>
