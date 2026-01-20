@@ -7,5 +7,6 @@ data class ArtistsPageState(
     val selectedArtists: List<Int> = emptyList(),
     val isLoading: Boolean = false,
     val searchQuery: String = "",
-    val searchResult: List<ArtistDetails> = emptyList()
+    val searchResult: List<ArtistDetails> = emptyList(),
+    val lastToggledArtistId: Int? = null,
 )

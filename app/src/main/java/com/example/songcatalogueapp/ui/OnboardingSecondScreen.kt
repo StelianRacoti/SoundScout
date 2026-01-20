@@ -177,7 +177,7 @@ fun SearchArtistBarWithSuggestions(
             OutlinedTextField(
                 value = query,
                 onValueChange = { onQueryChange(it) },
-                placeholder = { Text("Search artists...", fontSize = 18.sp) },
+                placeholder = { Text("Search artists...", fontSize = 14.sp) },
                 singleLine = true,
                 shape = MaterialTheme.shapes.medium,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -195,10 +195,10 @@ fun SearchArtistBarWithSuggestions(
                     unfocusedPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer),
                     disabledPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer)
                 ),
-                textStyle = LocalTextStyle.current.copy(fontSize = 18.sp),
+                textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp)
             )
 
             if (query.isNotEmpty()) {
@@ -248,7 +248,7 @@ fun ArtistSuggestionsList(
         modifier = modifier
             .heightIn(max = 300.dp)
             .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(artists) { artist ->
             SuggestionArtistBox(
@@ -288,7 +288,7 @@ fun ArtistBox(
             modifier = Modifier
                 .padding(top = 8.dp)
                 .clip(CircleShape)
-                .size(100.dp)
+                .size(90.dp)
                 .align(Alignment.TopCenter),
             contentDescription = null
         )
@@ -300,7 +300,7 @@ fun ArtistBox(
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 5.dp)
+                .padding(bottom = 8.dp, end = 12.dp)
         )
         // Check/Plus icon in bottom-right corner
         Icon(
@@ -311,8 +311,8 @@ fun ArtistBox(
             else
                 colorResource(R.color.md_theme_onPrimaryContainer),
             modifier = Modifier
-                .size(32.dp)
-                .align(Alignment.BottomEnd)
+                .size(40.dp)
+                .align(Alignment.TopEnd)
                 .padding(8.dp)
         )
 

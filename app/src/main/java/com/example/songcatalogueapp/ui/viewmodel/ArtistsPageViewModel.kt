@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -63,20 +64,25 @@ class ArtistsPageViewModel @Inject constructor(
         }
     }
 
-    fun toggleArtistSelection(artistId: Int) {
-
-        val currentlySelectedArtists = _state.value.selectedArtists.toMutableList()
-        if (artistId in currentlySelectedArtists) {
-            currentlySelectedArtists.remove(artistId)
-        } else {
-            currentlySelectedArtists.add(artistId)
-        }
-
-        _state.update { it.copy(selectedArtists = currentlySelectedArtists) }
-
+    fun toggleArtistSelectionDeferred(artistId: Int) {
         viewModelScope.launch {
-            saveSelectedArtistsUseCase(currentlySelectedArtists)
+            val updatedSelected = _state.updateAndGet { state ->
+                val selected = state.selectedArtists.toMutableList()
+                if (artistId in selected) selected.remove(artistId)
+                else selected.add(artistId)
+
+                state.copy(
+                    selectedArtists = selected,
+                    lastToggledArtistId = null // reset animation trigger
+                )
+            }
+
+            saveSelectedArtistsUseCase(updatedSelected.selectedArtists)
         }
+    }
+
+    fun onArtistClicked(artistId: Int) {
+        _state.update { it.copy(lastToggledArtistId = artistId) }
     }
 
 

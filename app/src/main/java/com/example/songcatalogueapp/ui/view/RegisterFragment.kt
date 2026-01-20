@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -40,7 +42,17 @@ class RegisterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
         super.onViewCreated(view, savedInstanceState)
+
+        //using insets so that the keyboard doesn't cover up the edit box
+
+        ViewCompat.setOnApplyWindowInsetsListener(view) {v, insets ->
+            val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(0,0,0,imeInsets.bottom)
+            insets
+        }
+
         setOnClickListeners()
+        setFocusListeners()
         startCoroutines()
     }
 
@@ -106,7 +118,36 @@ class RegisterFragment : Fragment() {
             )
             if (_correctRegistration) {
                 navigateTo(OnboardingActivity::class.java)
+                requireActivity().finish()
             }
+        }
+    }
+
+    private fun setFocusListeners(){
+        with(binding) {
+            editTextName.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) scrollToView(v)
+            }
+            editTextNickname.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) scrollToView(v)
+            }
+            editTextEmail.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) scrollToView(v)
+            }
+            editTextPassword.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) scrollToView(v)
+            }
+            editTextConfirmPassword.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) scrollToView(v)
+            }
+        }
+
+    }
+
+    //helper method to scroll to the edit box in focus
+    private fun scrollToView(view: View) {
+        binding.fragmentRegister.post {
+            binding.fragmentRegister.smoothScrollTo(0, view.top)
         }
     }
 }

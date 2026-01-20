@@ -6,7 +6,34 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/details_tab_padding"
+    android:background="@color/md_theme_background"
     tools:context=".ui.view.SongDetailsFragment">
+
+    <!-- Artist Name -->
+    <TextView
+        android:id="@+id/label_artist_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/artist_name"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/song_details_artist_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/md_theme_onBackground"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_artist_name"
+        android:ellipsize="end"
+        android:gravity="center" />
 
     <!-- Duration -->
     <TextView
@@ -14,39 +41,47 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/duration"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/song_details_artist_name"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_duration"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_duration"
-        app:layout_constraintTop_toTopOf="@id/label_duration" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/label_duration"
+        tools:ignore="RtlSymmetry" />
 
     <!-- BPM -->
     <TextView
         android:id="@+id/label_bpm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/details_padding_bottom"
         android:text="@string/bpm"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/label_duration" />
+        app:layout_constraintTop_toBottomOf="@id/label_duration"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_bpm"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_bpm"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label_bpm" />
 
     <!-- Featured Artists -->
@@ -54,20 +89,23 @@
         android:id="@+id/label_featured_artists"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/details_padding_bottom"
         android:text="@string/featured_artists"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/label_bpm" />
+        app:layout_constraintTop_toBottomOf="@id/label_bpm"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_featured_artists"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_featured_artists"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label_featured_artists" />
 
     <!-- Music Video -->
@@ -75,20 +113,23 @@
         android:id="@+id/label_music_video"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/details_padding_bottom"
         android:text="@string/music_video"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/label_featured_artists" />
+        app:layout_constraintTop_toBottomOf="@id/label_featured_artists"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_music_video"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_music_video"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label_music_video" />
 
     <!-- Number of Streams -->
@@ -96,20 +137,23 @@
         android:id="@+id/label_streams"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/details_padding_bottom"
         android:text="@string/streams"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/label_music_video" />
+        app:layout_constraintTop_toBottomOf="@id/label_music_video"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_no_streams"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_streams"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label_streams" />
 
     <!-- Release Date -->
@@ -117,22 +161,26 @@
         android:id="@+id/label_release_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/details_padding_bottom"
         android:text="@string/release_date"
-        android:textSize="@dimen/details_text_size"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/label_streams" />
+        app:layout_constraintTop_toBottomOf="@id/label_streams"
+        android:layout_marginTop="16dp" />
 
     <TextView
         android:id="@+id/song_details_release_date"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/details_text_size"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="16sp"
+        android:paddingStart="8dp"
+        android:textColor="@color/md_theme_onBackground"
         app:layout_constraintStart_toEndOf="@id/label_release_date"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label_release_date" />
 
+    <!-- Empty state -->
     <TextView
         android:id="@+id/song_details_empty_state"
         android:layout_width="wrap_content"

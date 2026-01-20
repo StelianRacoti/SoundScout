@@ -26,8 +26,7 @@ class ArtistsPageFragment : Fragment() {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 ArtistsPageScreen(
-                    artistsPageViewModel,
-                    onItemClick = { }
+                    artistsPageViewModel
                 )
             }
         }

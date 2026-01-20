@@ -18,8 +18,8 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "fHI8X4OXluQ",
             genres = listOf(Genre.POP, Genre.ELECTRONIC),
             artistID = 1,
-            lyrics = "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love"
-
+            lyrics = "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love",
+            artistName = "The Weeknd"
         ),
         SongDetails(
             id = 2,
@@ -32,7 +32,8 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "fJ9rUzIMcZQ",
             genres = listOf(Genre.ROCK),
             artistID = 2,
-            lyrics = "Is this the real life?\nIs this just fantasy?\nCaught in a landslide"
+            lyrics = "Is this the real life?\nIs this just fantasy?\nCaught in a landslide",
+            artistName = "Queen"
         ),
         SongDetails(
             id = 3,
@@ -45,6 +46,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "JGwWNGJdvx8",
             genres = listOf(Genre.POP),
             artistID = 3,
+            artistName = "Ed Sheeran",
             lyrics = "The club isn't the best place to find a lover\nSo the bar is where I go\nMe and my friends at the table doing shots"
         ),
         SongDetails(
@@ -58,6 +60,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "xFYQQPAOz7Y",
             genres = listOf(Genre.HIP_HOP),
             artistID = 4,
+            artistName = "Eminem",
             lyrics = "Look at the stars\nLook how they shine for you\nAnd everything you do"
         ),
         SongDetails(
@@ -71,6 +74,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "OPf0YbXqDm0",
             genres = listOf(Genre.POP),
             artistID = 5,
+            artistName = "Mark Ronson",
             lyrics = "This hit, that ice cold\nMichelle Pfeiffer, that white gold\nThis one for them hood girls"
         ),
         SongDetails(
@@ -84,6 +88,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "hTWKbfoikeg",
             genres = listOf(Genre.ROCK, Genre.METAL),
             artistID = 6,
+            artistName = "Nirvana",
             lyrics = "Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's overboard and self-assured"
         ),
         SongDetails(
@@ -97,6 +102,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "kTJczUoc26U",
             genres = listOf(Genre.POP),
             artistID = 7,
+            artistName = "The Kid LAROI",
             lyrics = "I’m at a place in my life\nI’m so happy that you’re alive\nI can’t believe what you did"
         ),
         SongDetails(
@@ -110,6 +116,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "dLl4PZtxia8",
             genres = listOf(Genre.ROCK, Genre.COUNTRY),
             artistID = 8,
+            artistName = "Eagles",
             lyrics = "Just a small-town girl\nLiving in a lonely world\nShe took the midnight train going anywhere"
         ),
         SongDetails(
@@ -123,6 +130,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "TUVcZfQe",
             genres = listOf(Genre.POP, Genre.RNB),
             artistID = 9,
+            artistName = "Dua Lipa",
             lyrics = "I’m out of my mind\nI don’t even know\nI might go insane"
         ),
         SongDetails(
@@ -136,6 +144,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "DHuW1h1wHw",
             genres = listOf(Genre.JAZZ),
             artistID = 10,
+            artistName =  "The Dave Brubeck Quartet",
             lyrics = "Oh, when you were here before\nCouldn't look you in the eye\nYou're just like an angel"
         ),
         SongDetails(
@@ -149,6 +158,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "x0tKGU7E5hU",
             genres = listOf(Genre.POP, Genre.ELECTRONIC),
             artistID = 1,
+            artistName = "The Weeknd",
             lyrics = "I saw you dancing in a crowded room\nYou look so happy when I'm not with you"
         ),
         SongDetails(
@@ -162,6 +172,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "rY0WxgSXdEE",
             genres = listOf(Genre.ROCK, Genre.FUNK),
             artistID = 2,
+            artistName = "Queen",
             lyrics = "Another one bites the dust\nAnd another one gone, and another one gone"
         ),
         SongDetails(
@@ -175,6 +186,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "2Vv-BfVoq4g",
             genres = listOf(Genre.POP),
             artistID = 3,
+            artistName = "Ed Sheeran",
             lyrics = "I found a love for me\nDarling, just dive right in"
         ),
         SongDetails(
@@ -188,6 +200,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "XbGs_qK2PQA",
             genres = listOf(Genre.HIP_HOP),
             artistID = 4,
+            artistName = "Eminem",
             lyrics = "Look, I was gonna go easy on you\nNot to hurt your feelings"
         ),
         SongDetails(
@@ -201,6 +214,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "4H8V_7bJ5vI",
             genres = listOf(Genre.POP, Genre.FUNK),
             artistID = 5,
+            artistName = "Mark Ronson",
             lyrics = "Well, sometimes I go out by myself\nAnd I look across the water"
         ),
         SongDetails(
@@ -214,6 +228,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "hTWKbfoikeg",
             genres = listOf(Genre.ROCK, Genre.GRUNGE),
             artistID = 6,
+            artistName = "Nirvana",
             lyrics = "Load up on guns, bring your friends\nIt's fun to lose and to pretend"
         ),
         SongDetails(
@@ -227,6 +242,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "JHNGnY1D6QI",
             genres = listOf(Genre.POP, Genre.HIP_HOP),
             artistID = 7,
+            artistName = "The Kid LAROI",
             lyrics = "I can't lose you, I can't lose you\nNo, I can't"
         ),
         SongDetails(
@@ -240,6 +256,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "Gxv-QN0Y8q4",
             genres = listOf(Genre.ROCK, Genre.COUNTRY),
             artistID = 8,
+            artistName = "Eagles",
             lyrics = "Desperado, why don't you come to your senses?\nYou been out ridin' fences for so long"
         ),
         SongDetails(
@@ -253,6 +270,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "Nz-dm9vHTdE",
             genres = listOf(Genre.POP, Genre.DANCE),
             artistID = 9,
+            artistName = "Dua Lipa",
             lyrics = "If you don't wanna see me dancing with somebody\nIf you wanna believe that anything could stop me"
         ),
         SongDetails(
@@ -266,6 +284,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "zrGgH05FbjE",
             genres = listOf(Genre.JAZZ),
             artistID = 10,
+            artistName = "The Dave Brubeck Quartet",
             lyrics = "Blue Rondo à la Turk, a piece in 9/8 time\nInnovative rhythms, playful melodies"
         )
     )

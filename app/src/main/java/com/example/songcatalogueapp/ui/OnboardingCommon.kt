@@ -103,19 +103,6 @@ fun ScreenHeader(title: String, onArrowClick: () -> Unit) {
 
 
 @Composable
-fun ScreenQuestion(question: String) {
-
-    Text(
-        text = question,
-        modifier = Modifier.padding(all = 15.dp),
-        fontSize = 34.sp,
-        lineHeight = 40.sp
-    )
-
-}
-
-
-@Composable
 fun NextScreenElement(
     displayText: String,
     modifier: Modifier = Modifier,
