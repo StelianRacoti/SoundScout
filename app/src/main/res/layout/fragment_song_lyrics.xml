@@ -27,13 +27,13 @@
             <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
                 android:id="@+id/youtubePlayerView"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="@dimen/youtube_player_height"
                 app:autoPlay="false" />
 
             <!-- Small space -->
             <View
                 android:layout_width="match_parent"
-                android:layout_height="16dp" />
+                android:layout_height="@dimen/small_spacing" />
 
             <!-- Lyrics Label -->
             <TextView
@@ -50,13 +50,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/details_text_size"
-                android:lineSpacingExtra="4dp"
-                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="@dimen/lyrics_line_spacing"
+                android:layout_marginTop="@dimen/lyrics_top_margin"
                 android:textColor="@color/md_theme_onBackground" />
 
         </LinearLayout>
     </ScrollView>
 
+    <!-- Empty State -->
     <TextView
         android:id="@+id/song_lyrics_empty_state"
         android:layout_width="wrap_content"

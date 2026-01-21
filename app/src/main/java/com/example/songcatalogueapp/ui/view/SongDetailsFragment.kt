@@ -28,6 +28,7 @@ class SongDetailsFragment : Fragment() {
     private val songDetailsViewModel: SongDetailsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         arguments?.let {
             songId = it.getInt(Constants.ARG_SONG_ID)
@@ -39,6 +40,7 @@ class SongDetailsFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
         _binding = FragmentSongInfoBinding.inflate(inflater, container, false)
         songDetailsViewModel.getSongDetailsById(songId)
         startCoroutines()
@@ -80,20 +82,21 @@ class SongDetailsFragment : Fragment() {
 
     @SuppressLint("DefaultLocale")
     private fun formatStreams(count: Int): String {
+
         val absCount = kotlin.math.abs(count.toLong())
         return when {
             absCount >= 1_000_000_000 -> String.format("%.1fB", count / 1_000_000_000.0)
             absCount >= 1_000_000 -> String.format("%.1fM", count / 1_000_000.0)
-            absCount >= 1_000-> String.format("%.1fK", count / 1_000.0)
+            absCount >= 1_000 -> String.format("%.1fK", count / 1_000.0)
             else -> count.toString()
         }
     }
 
     fun formatReleaseDate(date: LocalDate): String {
+
         val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy")
         return date.format(formatter)
     }
-
 
     companion object {
         fun newInstance(songId: Int) = SongDetailsFragment().apply {

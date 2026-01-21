@@ -7,8 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface PlaylistRepository {
     fun getGeneratedPlaylists(): Flow<List<Playlist>>
-
     fun getPlaylistById(id: Int): Flow<Playlist?>
-
     fun mapSongDetailsToSong(songDetails: List<SongDetails>): Flow<List<Song>>
 }

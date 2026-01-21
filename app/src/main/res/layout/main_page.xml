@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_screen"
     android:layout_width="match_parent"
@@ -8,8 +8,7 @@
     android:background="@color/md_theme_background"
     android:orientation="vertical">
 
-
-    <!--nav host container -->
+    <!-- Nav host container -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_main"
         android:name="androidx.navigation.fragment.NavHostFragment"
@@ -26,7 +25,7 @@
     <LinearLayout
         android:id="@+id/menu_view"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="@dimen/main_page_menu_height"
         android:background="@color/md_theme_secondary_mediumContrast"
         android:orientation="horizontal"
         app:layout_constraintBottom_toTopOf="@id/bottom_spacer"
@@ -44,10 +43,10 @@
             <ImageView
                 android:id="@+id/home_button"
                 android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/broadcast_button"
+                android:layout_height="@dimen/main_page_button_icon_height"
+                android:layout_marginTop="@dimen/main_page_button_margin_top"
+                android:layout_marginBottom="@dimen/main_page_button_margin_bottom"
+                android:contentDescription="@string/main_page_broadcast_button"
                 android:src="@drawable/home"
                 app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
@@ -55,12 +54,11 @@
                 android:id="@+id/home_menu_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Home"
+                android:text="@string/main_page_home"
                 android:textColor="@color/md_theme_onSecondary_mediumContrast"
-                android:textSize="10sp" />
+                android:textSize="@dimen/main_page_button_text_size" />
 
         </LinearLayout>
-
 
         <!-- Artists Button -->
         <LinearLayout
@@ -73,10 +71,10 @@
             <ImageView
                 android:id="@+id/artists_button"
                 android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/broadcast_button"
+                android:layout_height="@dimen/main_page_button_icon_height"
+                android:layout_marginTop="@dimen/main_page_button_margin_top"
+                android:layout_marginBottom="@dimen/main_page_button_margin_bottom"
+                android:contentDescription="@string/main_page_broadcast_button"
                 android:src="@drawable/music_artist"
                 app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
@@ -84,9 +82,9 @@
                 android:id="@+id/artists_menu_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Artists"
+                android:text="@string/main_page_artists"
                 android:textColor="@color/md_theme_onSecondary_mediumContrast"
-                android:textSize="10sp" />
+                android:textSize="@dimen/main_page_button_text_size" />
 
         </LinearLayout>
 
@@ -101,10 +99,10 @@
             <ImageView
                 android:id="@+id/playlist_button"
                 android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/description_saved_button"
+                android:layout_height="@dimen/main_page_button_icon_height"
+                android:layout_marginTop="@dimen/main_page_button_margin_top"
+                android:layout_marginBottom="@dimen/main_page_button_margin_bottom"
+                android:contentDescription="@string/main_page_saved_button"
                 android:src="@drawable/playlist"
                 app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
@@ -112,13 +110,13 @@
                 android:id="@+id/playlists_menu_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Playlists"
+                android:text="@string/main_page_playlists"
                 android:textColor="@color/md_theme_onSecondary_mediumContrast"
-                android:textSize="10sp" />
+                android:textSize="@dimen/main_page_button_text_size" />
 
         </LinearLayout>
 
-        <!-- Settings -->
+        <!-- Logout / Settings Button -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -129,10 +127,10 @@
             <ImageView
                 android:id="@+id/logout_button"
                 android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/logout_button"
+                android:layout_height="@dimen/main_page_button_icon_height"
+                android:layout_marginTop="@dimen/main_page_button_margin_top"
+                android:layout_marginBottom="@dimen/main_page_button_margin_bottom"
+                android:contentDescription="@string/main_page_logout_button"
                 android:src="@drawable/settings"
                 app:tint="@color/md_theme_onSecondary_mediumContrast" />
 
@@ -140,23 +138,23 @@
                 android:id="@+id/logout_menu_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Logout"
+                android:text="@string/main_page_logout"
                 android:textColor="@color/md_theme_onSecondary_mediumContrast"
-                android:textSize="10sp" />
+                android:textSize="@dimen/main_page_button_text_size" />
+
         </LinearLayout>
 
     </LinearLayout>
+
+    <!-- Bottom spacer -->
     <androidx.cardview.widget.CardView
         android:id="@+id/bottom_spacer"
         android:layout_width="match_parent"
-        android:layout_height="20dp"
+        android:layout_height="@dimen/main_page_bottom_spacer_height"
         app:layout_constraintTop_toBottomOf="@+id/menu_view"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:cardCornerRadius="0dp"
-        android:backgroundTint="@color/md_theme_secondary_mediumContrast"
-        />
+        android:backgroundTint="@color/md_theme_secondary_mediumContrast" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-

@@ -9,6 +9,7 @@ import javax.inject.Inject
 class GetAndMapFavouriteGenresUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
+
     operator fun invoke(): Flow<List<Genre>> =
         userRepository.getSelectedGenres()
             .map { ids ->

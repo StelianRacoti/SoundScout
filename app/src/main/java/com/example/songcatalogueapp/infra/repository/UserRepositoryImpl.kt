@@ -1,7 +1,6 @@
 package com.example.songcatalogueapp.infra.repository
 
 import android.util.Log
-import androidx.compose.animation.SharedTransitionScope
 import com.example.songcatalogueapp.core.model.User
 import com.example.songcatalogueapp.core.repository.UserRepository
 import com.example.songcatalogueapp.infra.local.SharedPreferencesHelper
@@ -23,6 +22,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getSavedUser(): Flow<User> = flow {
+
         val savedEmail = sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.EMAIL)
         val savedPassword =
             sharedPreferencesHelper.getString(SharedPreferencesHelper.Companion.PASSWORD)
@@ -50,6 +50,7 @@ class UserRepositoryImpl @Inject constructor(
         }
 
     override suspend fun saveRememberLoggedIn(isLoggedIn: Boolean) {
+
         sharedPreferencesHelper.saveBoolean(
             SharedPreferencesHelper.Companion.IS_LOGGED_IN,
             isLoggedIn
@@ -62,6 +63,7 @@ class UserRepositoryImpl @Inject constructor(
         nickname: String,
         password: String
     ) {
+
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.EMAIL, email)
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.PASSWORD, password)
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.Companion.NAME, name)
@@ -69,46 +71,51 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun saveSelectedGenres(genres: List<Int>) {
-        // Remember to make a constant for the selected Genres !!!!
-        //
-        //
-        //
+
         sharedPreferencesHelper.saveIntList("selected_genres", genres)
         val genresSaved = sharedPreferencesHelper.getIntList("selected_genres")
         Log.d("Onboarding", "Genres saved in SharedPreferences: $genresSaved")
     }
 
     override suspend fun saveSelectedArtists(artistIDs: List<Int>) {
+
         sharedPreferencesHelper.saveIntList("selected_artists", artistIDs)
         val artistsSaved = sharedPreferencesHelper.getIntList("selected_artists")
         Log.d("Onboarding", "Artists saved in SharedPreferences: $artistsSaved")
     }
 
     override fun getSelectedArtists(): Flow<List<Int>> = flow {
+
         val selectedArtists = sharedPreferencesHelper.getIntList("selected_artists")
         Log.d("PLAYLIST", "Selected artists = $selectedArtists")
         emit(selectedArtists)
     }
 
     override fun getSelectedGenres(): Flow<List<Int>> = flow {
+
         val selectedGenres = sharedPreferencesHelper.getIntList("selected_genres")
         emit(selectedGenres)
     }
 
     override suspend fun saveProfileImage(uriString: String) {
+
         sharedPreferencesHelper.saveString(SharedPreferencesHelper.PROFILE_IMAGE_URI, uriString)
     }
 
     override fun getProfileImage(): Flow<String?> = flow {
-        val profileImageUri = sharedPreferencesHelper.getString(SharedPreferencesHelper.PROFILE_IMAGE_URI)
+
+        val profileImageUri =
+            sharedPreferencesHelper.getString(SharedPreferencesHelper.PROFILE_IMAGE_URI)
         emit(profileImageUri)
     }
 
     override suspend fun saveFavouriteSongs(songsIds: List<Int>) {
+
         sharedPreferencesHelper.saveIntList(SharedPreferencesHelper.FAVOURITE_SONGS, songsIds)
     }
 
-    override fun getFavouriteSongs(): Flow<List<Int>?> = flow{
+    override fun getFavouriteSongs(): Flow<List<Int>?> = flow {
+
         val songsIds = sharedPreferencesHelper.getIntList(SharedPreferencesHelper.FAVOURITE_SONGS)
         emit(songsIds)
     }

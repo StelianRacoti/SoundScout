@@ -33,20 +33,20 @@ class ProfileFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 ProfilePageScreen(
                     profilePageViewModel = profilePageViewModel,
-                     onLogout = { onLogoutButtonPress() })
+                    onLogout = { onLogoutButtonPress() })
             }
         }
     }
 
-    private fun onLogoutButtonPress(){
+    private fun onLogoutButtonPress() {
 
         profilePageViewModel.setUserLoggedOut()
-
     }
 
     private fun startCoroutines() {

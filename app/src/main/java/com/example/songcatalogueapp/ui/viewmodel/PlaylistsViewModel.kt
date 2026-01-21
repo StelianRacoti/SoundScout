@@ -33,6 +33,7 @@ class PlaylistsViewModel @Inject constructor(
     }
 
     private fun observePlaylists() {
+
         viewModelScope.launch {
             getPlaylistsUseCase().collect { playlists ->
                 _state.update {
@@ -45,8 +46,9 @@ class PlaylistsViewModel @Inject constructor(
     }
 
     fun selectPlaylist(playlist: Playlist) {
+
         viewModelScope.launch {
-            // Convert SongDetails to Song using your existing usecase
+            // Convert SongDetails to Song
             val songs = getSongsForPlaylistUseCase(playlist.id).first()
 
             _state.update {
@@ -67,6 +69,7 @@ class PlaylistsViewModel @Inject constructor(
     }
 
     fun toggleFavouriteSongPlaylist(songId: Int) {
+
         viewModelScope.launch {
             val currentFavourites = _state.value.favouriteSongs
 
@@ -87,16 +90,13 @@ class PlaylistsViewModel @Inject constructor(
         }
     }
 
-    private fun observeFavouriteSongs(){
+    private fun observeFavouriteSongs() {
         viewModelScope.launch {
             getFavouriteSongsUseCase().collect { favouritesIds ->
                 _state.update {
                     it.copy(favouriteSongs = favouritesIds)
                 }
-
             }
         }
     }
-
-
 }

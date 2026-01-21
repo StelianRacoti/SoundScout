@@ -38,5 +38,5 @@ abstract class RepositoryModule {
 
     @Singleton
     @Binds
-    abstract fun bindPlaylistRepository(playlistRepositoryImpl: PlaylistRepositoryImpl) : PlaylistRepository
+    abstract fun bindPlaylistRepository(playlistRepositoryImpl: PlaylistRepositoryImpl): PlaylistRepository
 }

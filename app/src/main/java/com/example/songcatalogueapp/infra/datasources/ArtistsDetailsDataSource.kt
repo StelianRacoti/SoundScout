@@ -16,8 +16,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.POP, Genre.ELECTRONIC, Genre.RNB),
             numberOfAlbums = 5,
             numberOfFollowers = 30000000,
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 2,
             id = 2,
             artistName = "Queen",
@@ -26,8 +25,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.ROCK),
             numberOfAlbums = 15,
             numberOfFollowers = 25000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 3,
             id = 3,
             artistName = "Ed Sheeran",
@@ -36,8 +34,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.POP),
             numberOfAlbums = 6,
             numberOfFollowers = 35000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 4,
             id = 4,
             artistName = "Eminem",
@@ -46,8 +43,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.HIP_HOP),
             numberOfAlbums = 11,
             numberOfFollowers = 40000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 5,
             id = 5,
             artistName = "Mark Ronson",
@@ -56,8 +52,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.POP, Genre.FUNK),
             numberOfAlbums = 6,
             numberOfFollowers = 12000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 6,
             id = 6,
             artistName = "Nirvana",
@@ -66,8 +61,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.ROCK, Genre.METAL, Genre.GRUNGE),
             numberOfAlbums = 3,
             numberOfFollowers = 22000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 7,
             id = 7,
             artistName = "The Kid LAROI",
@@ -76,8 +70,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.POP, Genre.HIP_HOP),
             numberOfAlbums = 1,
             numberOfFollowers = 15000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 8,
             id = 8,
             artistName = "Eagles",
@@ -86,8 +79,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.ROCK, Genre.COUNTRY),
             numberOfAlbums = 7,
             numberOfFollowers = 18000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 9,
             id = 9,
             artistName = "Dua Lipa",
@@ -96,8 +88,7 @@ class ArtistsDetailsDataSource @Inject constructor() {
             genres = listOf(Genre.POP, Genre.RNB),
             numberOfAlbums = 3,
             numberOfFollowers = 28000000
-        ),
-        ArtistDetails(
+        ), ArtistDetails(
             artistId = 10,
             id = 10,
             artistName = "The Dave Brubeck Quartet",

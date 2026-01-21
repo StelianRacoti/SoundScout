@@ -9,13 +9,9 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.flowWithLifecycle
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.application.receivers.BatteryChangedReceiver
@@ -23,18 +19,13 @@ import com.example.songcatalogueapp.application.receivers.TravelAppReceiver
 import com.example.songcatalogueapp.application.services.UserInactivityService
 import com.example.songcatalogueapp.core.model.Page
 import com.example.songcatalogueapp.databinding.MainPageBinding
-import com.example.songcatalogueapp.ui.PageHeader
-import com.example.songcatalogueapp.ui.viewmodel.MainViewModel
-import com.example.songcatalogueapp.util.navigateTo
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private var _binding: MainPageBinding? = null
     private val binding get() = _binding!!
-    private val mainViewModel: MainViewModel by viewModels()
 
     private var selectedPage: Page = Page.HOME
     private val requestNotificationPermission =
@@ -53,10 +44,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = true
-        //enableEdgeToEdge()
 
-
-        startCoroutines()
         askNotificationPermission()
         setReceivers()
         setOnClickListeners()
@@ -78,18 +66,6 @@ class MainActivity : AppCompatActivity() {
         startService(intent)
     }
 
-    private fun startCoroutines() {
-
-        lifecycleScope.launch {
-            mainViewModel.setUserLoggedOutState.flowWithLifecycle(
-                lifecycle,
-                Lifecycle.State.STARTED
-            ).collect {
-                navigateTo(AuthActivity::class.java)
-            }
-        }
-    }
-
     private fun setReceivers() {
 
         val batteryChangedReceiver: BroadcastReceiver = BatteryChangedReceiver()
@@ -102,22 +78,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setOnClickListeners() {
-        binding.logoutButton.setOnClickListener {
-            mainViewModel.setUserLoggedOut()
-        }
-
-//        binding.broadcastButton.setOnClickListener {
-//            val intent = Intent("ACTION_SOUND_SCOUT")
-//            intent.setClassName(
-//                "com.inesengel.travelapp",                  // receiver package
-//                "com.inesengel.travelapp.UI.view.receivers.ColleagueReceiver" // fully qualified receiver class
-//            )
-//            sendBroadcast(intent, "com.inesengel.travelapp.permission.ACCESS_MY_ENTITIES")
-//        }
-
-
-        // need to further check why I needed this !!
-
         // Find NavController safely
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_main) as NavHostFragment
@@ -135,17 +95,15 @@ class MainActivity : AppCompatActivity() {
             navController.navigate(R.id.action_global_playlistsPageFragment)
         }
 
-//        binding.logoutButton.setOnClickListener {
-//            mainViewModel.setUserLoggedOut()
-//        }
-
         binding.logoutButton.setOnClickListener {
             navController.navigate(R.id.action_global_profileFragment)
         }
     }
 
     private fun setupNavControllerListener() {
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_main) as NavHostFragment
+
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.nav_host_main) as NavHostFragment
         val navController = navHostFragment.navController
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -205,13 +163,13 @@ class MainActivity : AppCompatActivity() {
                     // Always exit when Home is visible
                     finish()
                 }
+
                 else -> {
                     navController.popBackStack()
                 }
             }
         }
     }
-
 
 }
 

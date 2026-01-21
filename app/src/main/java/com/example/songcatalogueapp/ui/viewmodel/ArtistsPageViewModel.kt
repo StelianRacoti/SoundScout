@@ -65,6 +65,7 @@ class ArtistsPageViewModel @Inject constructor(
     }
 
     fun toggleArtistSelectionDeferred(artistId: Int) {
+
         viewModelScope.launch {
             val updatedSelected = _state.updateAndGet { state ->
                 val selected = state.selectedArtists.toMutableList()
@@ -82,6 +83,7 @@ class ArtistsPageViewModel @Inject constructor(
     }
 
     fun onArtistClicked(artistId: Int) {
+
         _state.update { it.copy(lastToggledArtistId = artistId) }
     }
 

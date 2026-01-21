@@ -23,6 +23,7 @@ class SongListFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
@@ -35,6 +36,7 @@ class SongListFragment : Fragment() {
     }
 
     private fun navigateToDetails(songId: Int) {
+
         val bundle = Bundle().apply { putInt(Constants.ARG_SONG_ID, songId) }
         findNavController().navigate(
             R.id.action_songListFragment_to_detailsFragment,

@@ -3,8 +3,8 @@ package com.example.songcatalogueapp.core.model
 import java.time.LocalDate
 
 data class SongDetails(
-    val id: Int = 0,                     // matches the Song id
-    val duration: Int = 0,               // in seconds
+    val id: Int = 0,                  // same as songID (FK is you will)
+    val duration: Int = 0,
     val bpm: Int = 0,
     val featuredArtists: List<String> = emptyList<String>(),
     val musicVideo: Boolean = false,

@@ -11,22 +11,22 @@
     <!-- Content -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="110dp"
+        android:layout_height="@dimen/static_page_header_height"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="@dimen/static_page_header_padding"
         android:gravity="center_vertical">
 
         <!-- Back arrow -->
         <ImageView
             android:id="@+id/backArrow"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="@dimen/static_page_header_back_size"
+            android:layout_height="@dimen/static_page_header_back_size"
             android:src="@drawable/back_arrow"
             android:contentDescription=""
             app:tint="@android:color/white" />
 
         <Space
-            android:layout_width="12dp"
+            android:layout_width="@dimen/static_page_header_space_width"
             android:layout_height="wrap_content" />
 
         <!-- Title -->
@@ -34,8 +34,8 @@
             android:id="@+id/pageTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Title"
-            android:textSize="28sp"
+            android:text="@string/static_page_header_title"
+            android:textSize="@dimen/static_page_header_title_text_size"
             android:textColor="@color/md_theme_onTertiary"
             android:fontFamily="@font/bruno_ace_sc"
             android:textStyle="bold" />

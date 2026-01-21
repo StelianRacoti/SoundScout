@@ -20,6 +20,7 @@ class DetailsViewModel @Inject constructor(
     val song = _song.asStateFlow()
 
     fun loadSong(songId: Int) {
+
         viewModelScope.launch {
             getSongByIdUseCase(songId)
                 .collect { songItem ->

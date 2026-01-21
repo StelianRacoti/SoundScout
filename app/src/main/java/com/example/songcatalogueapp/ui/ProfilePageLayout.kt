@@ -24,8 +24,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -46,10 +48,13 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -89,6 +94,8 @@ fun ProfilePageScreen(
             }
         }
     }
+    val cameraDeniedText = stringResource(R.string.profile_camera_permission_denied)
+
 
     //Permission launcher here
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -99,7 +106,11 @@ fun ProfilePageScreen(
                 cameraLauncher.launch(uri)  // ✅ only launch if non-null
             }
         } else {
-            Toast.makeText(context, "Camera permission denied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                cameraDeniedText,
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -108,26 +119,29 @@ fun ProfilePageScreen(
     ) { uri: Uri? ->
         uri?.let {
             val savedUri = context.copyGalleryImageToApp(it)
-            profilePageViewModel.onProfileImageSelected(savedUri) }
+            profilePageViewModel.onProfileImageSelected(savedUri)
+        }
 
     }
 
 
 
     Column(Modifier.fillMaxSize()) {
-        PageHeader(title = "Hey, ${state.nickname}")
+        PageHeader(title = stringResource(R.string.profile_header_greeting, state.nickname))
 
         ProfileContent(
             uiState = state,
             onLogout = onLogout,
             onCameraClick = {
+                // Create the URI BEFORE requesting permission
+                val uri = createNewCameraUri(context)
+                latestCameraUri = uri
+
                 val permissionCheck = ContextCompat.checkSelfPermission(
                     context, Manifest.permission.CAMERA
                 )
                 if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
-                    val uri = createNewCameraUri(context)
-                    latestCameraUri = uri
-                    cameraLauncher.launch(uri) // ✅ now 'uri' is non-null
+                    cameraLauncher.launch(uri)
                 } else {
                     permissionLauncher.launch(Manifest.permission.CAMERA)
                 }
@@ -142,21 +156,21 @@ fun ProfilePageScreen(
 
 @Composable
 fun ProfileContent(
-    uiState: ProfilePageState,        // Pass the full UI state
+    uiState: ProfilePageState,
     onLogout: () -> Unit,
-    onCameraClick: () -> Unit,       // Callback to launch camera
-    onGalleryClick: () -> Unit       // Callback to launch gallery
+    onCameraClick: () -> Unit,
+    onGalleryClick: () -> Unit
 ) {
+    val scrollState = rememberScrollState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .verticalScroll(scrollState) // ✅ enables scrolling
+            .padding(dimensionResource(R.dimen.profile_screen_padding)),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-
-        // Pass the ViewModel-controlled image URI
         ProfilePicture(
             imageUri = uiState.profileImageUri,
             onCameraClick = onCameraClick,
@@ -165,15 +179,15 @@ fun ProfileContent(
 
         ProfileName(name = uiState.name)
 
-        SectionTitle("Your favourite genres")
+        SectionTitle(stringResource(R.string.profile_section_favourite_genres))
         GenreChips(genres = uiState.favouriteGenres)
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.profile_large_spacing)))
 
-        SectionTitle("Your favourite artists")
+        SectionTitle(stringResource(R.string.profile_section_favourite_artists))
         ArtistChips(uiState.favouriteArtists)
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.profile_large_spacing)))
 
         LogoutButton(onLogout = onLogout)
     }
@@ -183,29 +197,33 @@ fun ProfileContent(
 fun SectionTitle(text: String) {
     Text(
         text = text,
-        fontSize = 20.sp,
+        fontSize = dimensionResource(R.dimen.profile_section_title_text_size).value.sp,
         fontWeight = FontWeight.SemiBold,
-        fontFamily = FontFamily(Font(R.font.bruno_ace_sc))
+        fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
+        textAlign = TextAlign.Center
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.profile_section_spacing)))
 }
 
 @Composable
 fun GenreChips(genres: List<Genre>) {
     FlowRow(
         horizontalArrangement = Arrangement.Center,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.profile_artist_chip_vertical_padding))
     ) {
         genres.forEach { genre ->
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
                     .background(colorResource(R.color.md_theme_primaryContainer))
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.profile_chip_horizontal_padding),
+                        vertical = dimensionResource(R.dimen.profile_chip_vertical_padding)
+                    )
             ) {
                 Text(
                     text = genre.displayName,
-                    fontSize = 14.sp,
+                    fontSize = dimensionResource(R.dimen.profile_chip_text_size).value.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -220,7 +238,7 @@ fun ArtistChips(
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.profile_artist_chip_vertical_padding))
     ) {
         artists.forEach { artist ->
             ArtistChip(artistName = artist.artistName)
@@ -236,11 +254,14 @@ fun ArtistChip(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(colorResource(R.color.md_theme_primaryContainer))
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .padding(
+                horizontal = dimensionResource(R.dimen.profile_artist_chip_horizontal_padding),
+                vertical = dimensionResource(R.dimen.profile_artist_chip_vertical_padding)
+            )
     ) {
         Text(
             text = artistName,
-            fontSize = 14.sp,
+            fontSize = dimensionResource(R.dimen.profile_chip_text_size).value.sp,
             fontWeight = FontWeight.Medium,
             color = colorResource(R.color.md_theme_onPrimaryContainer)
         )
@@ -257,7 +278,7 @@ fun LogoutButton(onLogout: () -> Unit) {
         )
     ) {
         Text(
-            text = "Log out",
+            text = stringResource(R.string.profile_logout_button),
             color = colorResource(R.color.md_theme_onPrimaryContainer_mediumContrast)
         )
     }
@@ -274,46 +295,43 @@ fun ProfilePicture(
 
     Box(
         modifier = Modifier
-            .padding(8.dp)
-            .size(140.dp),
+            .padding(dimensionResource(R.dimen.profile_picture_padding))
+            .size(dimensionResource(R.dimen.profile_picture_size)),
         contentAlignment = Alignment.Center
     ) {
 
-        // Profile image
         Box(
             modifier = modifier
                 .fillMaxSize()
                 .clip(CircleShape)
-                .background(colorResource(R.color.md_theme_primaryContainer))
-                .border(3.dp, colorResource(R.color.md_theme_primary), CircleShape),
+                .border(
+                    dimensionResource(R.dimen.profile_picture_border_width),
+                    colorResource(R.color.md_theme_primary),
+                    CircleShape
+                ),
             contentAlignment = Alignment.Center
         ) {
-            if (imageUri != null) {
-                Image(
-                    painter = rememberAsyncImagePainter(model = imageUri),
-                    contentDescription = "Profile picture",
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-            } else {
-                Image(
-                    painter = painterResource(R.drawable.profile_picture_placeholder),
-                    contentDescription = "Profile picture",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(20.dp),
-                    contentScale = ContentScale.Crop
-                )
-            }
+
+            val painter = rememberAsyncImagePainter(
+                model = imageUri,
+                placeholder = painterResource(R.drawable.profile_picture_placeholder),
+                error = painterResource(R.drawable.profile_picture_placeholder)
+            )
+
+            Image(
+                painter = painter,
+                contentDescription = stringResource(R.string.profile_picture_content_desc),
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
         }
 
         // Edit button
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(12.dp)
-                .size(36.dp)
+                .padding(dimensionResource(R.dimen.profile_edit_button_padding))
+                .size(dimensionResource(R.dimen.profile_edit_button_size))
                 .clip(CircleShape)
                 .background(colorResource(R.color.md_theme_secondary_mediumContrast))
                 .clickable { showPickerDialog = true },
@@ -321,9 +339,9 @@ fun ProfilePicture(
         ) {
             Icon(
                 painter = painterResource(R.drawable.edit),
-                contentDescription = "Edit profile picture",
+                contentDescription = stringResource(R.string.profile_edit_picture),
                 tint = colorResource(R.color.md_theme_onSecondary_mediumContrast),
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.profile_edit_icon_size))
             )
         }
     }
@@ -379,7 +397,7 @@ fun ProfileName(name: String) {
 
     Text(
         text = name,
-        fontSize = 24.sp
+        fontSize = dimensionResource(R.dimen.profile_name_text_size).value.sp
     )
     Spacer(modifier = Modifier.height(12.dp))
 }
@@ -400,29 +418,32 @@ fun ProfileImagePickerBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+                .padding(
+                    horizontal = dimensionResource(R.dimen.profile_bottom_sheet_horizontal_padding),
+                    vertical = dimensionResource(R.dimen.profile_bottom_sheet_vertical_padding)
+                ),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.profile_bottom_sheet_spacing))
         ) {
 
             Text(
-                text = "Change profile picture",
+                text = stringResource(R.string.profile_change_picture_title),
                 style = MaterialTheme.typography.titleMedium,
-                fontSize = 24.sp
+                fontSize = dimensionResource(R.dimen.profile_bottom_sheet_title_text_size).value.sp
             )
 
             PickerOption(
                 icon = painterResource(R.drawable.camera),
-                text = "Take photo",
+                text = stringResource(R.string.profile_take_photo),
                 onClick = onCameraClick
             )
 
             PickerOption(
                 icon = painterResource(R.drawable.gallery),
-                text = "Choose from gallery",
+                text = stringResource(R.string.profile_choose_gallery),
                 onClick = onGalleryClick
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.profile_screen_padding)))
         }
     }
 }
@@ -439,49 +460,18 @@ fun PickerOption(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .clickable { onClick() }
-            .padding(vertical = 12.dp),
+            .padding(vertical = dimensionResource(R.dimen.profile_picker_row_vertical_padding)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             painter = icon,
             contentDescription = null,
-            modifier = Modifier.size(32.dp),
+            modifier = Modifier.size(dimensionResource(R.dimen.profile_picker_icon_size)),
             tint = MaterialTheme.colorScheme.onSurface
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
-        Text(text = text, fontSize = 20.sp)
+        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.profile_screen_padding)))
+        Text(text = text, fontSize = dimensionResource(R.dimen.profile_picker_option_text_size).value.sp)
     }
 
 }
-
-//@Preview(showBackground = true)
-//@Composable
-//fun ProfilePagePreview() {
-//    ProfilePageScreen(
-//        uiState = ProfilePageState(
-//            nickname = "Stelian",
-//            favouriteGenres = listOf(
-//                Genre.POP,
-//                Genre.ROCK,
-//                Genre.JAZZ,
-//                Genre.POP,
-//                Genre.ROCK,
-//                Genre.JAZZ,
-//                Genre.POP,
-//                Genre.ROCK,
-//                Genre.JAZZ
-//
-//            ),
-//            favouriteArtists = listOf(
-//                ArtistDetails(id = 1, artistName = "Daft Punk"),
-//                ArtistDetails(id = 2, artistName = "Arctic Monkeys"),
-//                ArtistDetails(id = 3, artistName = "Radiohead"),
-//                ArtistDetails(id = 1, artistName = "Dua Lipa"),
-//                ArtistDetails(id = 2, artistName = "Eagles"),
-//                ArtistDetails(id = 3, artistName = "Queen")
-//            )
-//        ),
-//        onLogout = {}
-//    )
-//}

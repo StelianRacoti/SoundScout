@@ -14,6 +14,7 @@ class GetAndMapFavouriteArtistsUseCase @Inject constructor(
     private val userRepository: UserRepository,
     private val artistDetailsRepository: ArtistDetailsRepository
 ) {
+
     @OptIn(ExperimentalCoroutinesApi::class)
     operator fun invoke(): Flow<List<ArtistDetails>> =
         userRepository.getSelectedArtists()

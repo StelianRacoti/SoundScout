@@ -144,7 +144,7 @@ class SongsDetailsDataSource @Inject constructor() {
             videoID = "DHuW1h1wHw",
             genres = listOf(Genre.JAZZ),
             artistID = 10,
-            artistName =  "The Dave Brubeck Quartet",
+            artistName = "The Dave Brubeck Quartet",
             lyrics = "Oh, when you were here before\nCouldn't look you in the eye\nYou're just like an angel"
         ),
         SongDetails(
