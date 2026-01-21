@@ -1,5 +1,6 @@
 package com.example.songcatalogueapp.ui.view
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +16,8 @@ import com.example.songcatalogueapp.ui.viewmodel.SongDetailsViewModel
 import com.example.songcatalogueapp.util.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 @AndroidEntryPoint
 class SongDetailsFragment : Fragment() {
@@ -51,6 +54,7 @@ class SongDetailsFragment : Fragment() {
             ).collect { songDetails ->
                 if (songDetails != null) {
                     binding.apply {
+                        songDetailsArtistName.text = songDetails.artistName
                         songDetailsDuration.text =
                             getString(
                                 R.string.song_duration,
@@ -63,8 +67,8 @@ class SongDetailsFragment : Fragment() {
                             else songDetails.featuredArtists.joinToString(Constants.COMMA_SEPARATOR)
                         songDetailsMusicVideo.text =
                             if (songDetails.musicVideo) getString(R.string.yes) else getString(R.string.no)
-                        songDetailsNoStreams.text = songDetails.noStreams.toString()
-                        songDetailsReleaseDate.text = songDetails.releaseDate.toString()
+                        songDetailsNoStreams.text = formatStreams(songDetails.noStreams)
+                        songDetailsReleaseDate.text = formatReleaseDate(songDetails.releaseDate)
                     }
                 } else {
                     // Just show the empty state message
@@ -73,6 +77,23 @@ class SongDetailsFragment : Fragment() {
             }
         }
     }
+
+    @SuppressLint("DefaultLocale")
+    private fun formatStreams(count: Int): String {
+        val absCount = kotlin.math.abs(count.toLong())
+        return when {
+            absCount >= 1_000_000_000 -> String.format("%.1fB", count / 1_000_000_000.0)
+            absCount >= 1_000_000 -> String.format("%.1fM", count / 1_000_000.0)
+            absCount >= 1_000-> String.format("%.1fK", count / 1_000.0)
+            else -> count.toString()
+        }
+    }
+
+    fun formatReleaseDate(date: LocalDate): String {
+        val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy")
+        return date.format(formatter)
+    }
+
 
     companion object {
         fun newInstance(songId: Int) = SongDetailsFragment().apply {

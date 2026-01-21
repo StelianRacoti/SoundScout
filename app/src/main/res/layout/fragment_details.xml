@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/details_view"
@@ -8,24 +9,37 @@
     android:fitsSystemWindows="true"
     tools:context=".ui.view.DetailsFragment">
 
+    <!-- ================= PAGE HEADER ================= -->
+
+    <include
+        android:id="@+id/pageHeader"
+        layout="@layout/page_header"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= TAB LAYOUT ================= -->
+
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/details_tab_layout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pageHeader"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:tabGravity="fill"
         app:tabMode="fixed" />
+
+    <!-- ================= VIEW PAGER ================= -->
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/details_view_pager"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@color/cardview_light_background"
+        app:layout_constraintTop_toBottomOf="@id/details_tab_layout"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/details_tab_layout" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

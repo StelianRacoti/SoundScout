@@ -37,7 +37,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.songcatalogueapp.R
@@ -186,7 +189,7 @@ private fun GenreCard(
                 .padding(horizontal = 12.dp)
                 .fillMaxWidth()
                 .offset(y = offsetY)
-                .height(100.dp)
+                .height(70.dp)
                 .alpha(alpha)
                 .scale(scale)
                 .clickable {
@@ -212,14 +215,15 @@ private fun GenreCard(
                 // Genre text
                 Text(
                     text = genre.displayName,
-                    fontSize = 32.sp,
+                    fontSize = 28.sp,
                     fontWeight = if (selected)
                         FontWeight.Bold else FontWeight.Normal,
+                    fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
                     color = if (selected)
                         colorResource(R.color.md_theme_onPrimary)
                     else
                         colorResource(R.color.md_theme_onSecondaryContainer),
-                    modifier = Modifier.align(Alignment.TopStart)
+                    modifier = Modifier.align(Alignment.CenterStart)
                 )
 
                 // Plus / Check icon in bottom-right
@@ -240,5 +244,16 @@ private fun GenreCard(
             }
         }
     }
+}
+
+@Preview (showBackground = true)
+@Composable
+private fun SomePreview(){
+    GenreCard(
+        genre = Genre.POP,
+        selected = false,
+        onClick = { },
+        index = 1,
+    )
 }
 

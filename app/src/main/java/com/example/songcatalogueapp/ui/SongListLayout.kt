@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -95,7 +96,7 @@ fun SongListScreen(
             onSearchQueryChange = onSearchQueryChange
         )
 
-        //Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(2.dp))
 
         // Loading state
         AnimatedVisibility(
@@ -113,7 +114,7 @@ fun SongListScreen(
             exit = fadeOut()
         ) {
             SongList(
-                songList = uiState.searchResults,
+                songList = uiState.searchResults.sortedBy { it.title },
                 onItemClick = onItemClick,
                 onToggleFavourite = onToggleFavourite,
                 favouriteSongs = uiState.favouriteSongs
@@ -140,7 +141,7 @@ private fun SongTitleElement(songTitle: String) {
         fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
         color = colorResource(R.color.md_theme_onPrimaryContainer),
         fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
+        fontSize = 20.sp,
         maxLines = 1,
         overflow = TextOverflow.Clip,
         modifier = Modifier.basicMarquee(
@@ -198,7 +199,7 @@ private fun ListItem(
         modifier = Modifier
             .fillMaxWidth()
             .background(colorResource(R.color.md_theme_primaryContainer))
-            .height(120.dp)
+            .height(80.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -246,7 +247,7 @@ private fun ListItem(
             ),
             contentDescription = "Toggle favorite",
             modifier = Modifier
-                .size(40.dp)
+                .size(32.dp)
                 .clickable { onFavouriteClick(song.id) },
             tint = colorResource(R.color.md_theme_primary)
         )
@@ -258,7 +259,8 @@ fun SongList(
     songList: List<Song>,
     onItemClick: (Int) -> Unit,
     onToggleFavourite: (Int) -> Unit,
-    favouriteSongs: List<Int>) {
+    favouriteSongs: List<Int>
+) {
 
     var visible by remember { mutableStateOf(false) }
 
@@ -324,7 +326,7 @@ fun PageHeader(
 
                 Text(
                     text = title,
-                    fontSize = 32.sp,
+                    fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
                     color = colorResource(R.color.md_theme_onTertiary)
@@ -340,9 +342,15 @@ fun PageHeader(
                     onValueChange = onSearchQueryChange,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 40.dp),
-                    placeholder = { Text(searchBarText) },
+                        .heightIn(min = 48.dp), // ✅ Material-safe minimum
+                    placeholder = {
+                        Text(
+                            text = searchBarText,
+                            fontSize = 14.sp
+                        )
+                    },
                     singleLine = true,
+                    textStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
                         unfocusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
@@ -351,6 +359,27 @@ fun PageHeader(
                         unfocusedContainerColor = colorResource(R.color.md_theme_secondaryContainer)
                     )
                 )
+
+//                TextField(
+//                    value = query,
+//                    onValueChange = onSearchQueryChange,
+//                    singleLine = true,
+//                    modifier = Modifier
+//                        .fillMaxWidth()
+//                        .height(48.dp), // optional fixed height
+//                    textStyle = TextStyle(
+//                        fontSize = 12.sp,
+//                        color = colorResource(R.color.md_theme_onPrimaryContainer) // text color
+//                    ),
+//                    colors = TextFieldDefaults.colors(),
+//                    placeholder = {
+//                        Text(
+//                            text = "Search songs...", // your placeholder text
+//                            fontSize = 12.sp
+//                        )
+//                    }
+//                )
+
             }
         }
     }
