@@ -11,8 +11,6 @@ class DetailsFragmentAdapter(
     private val songId: Int
 ) : FragmentStateAdapter(fragment) {
 
-    private val context = fragment.requireContext()
-
     override fun createFragment(position: Int): Fragment = when (position) {
         SongDetailsTab.SongInfo.ordinal -> SongDetailsFragment.Companion.newInstance(songId)
         SongDetailsTab.ArtistInfo.ordinal -> SongLyricsFragment.Companion.newInstance(songId)

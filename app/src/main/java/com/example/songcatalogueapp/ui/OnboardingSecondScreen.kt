@@ -50,11 +50,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.songcatalogueapp.R
@@ -89,7 +90,7 @@ fun SecondScreen(
         )
 
         Column {
-            ScreenHeader(title = "Pick your favourite artists", onBack)
+            ScreenHeader(title = stringResource(R.string.onboarding_artists_title), onBack)
 
             // 🔍 Search bar — delegated to ViewModel
             SearchArtistBarWithSuggestions(
@@ -106,9 +107,9 @@ fun SecondScreen(
                 }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.onboarding_section_spacing)))
 
-            SectionHeader(title = "Suggested artists")
+            SectionHeader(title = stringResource(R.string.onboarding_artists_section_suggested))
 
             Log.d("Onboarding debug", "Selected genres are ${state.selectedGenres}")
 
@@ -128,10 +129,10 @@ fun SecondScreen(
 
         // ✅ Finish button
         NextScreenElement(
-            displayText = "Finish",
+            displayText = stringResource(R.string.onboarding_finish_button),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp)
+                .padding(dimensionResource(R.dimen.first_screen_next_button_padding))
                 .clickable {
                     onboardingViewModel.saveUserPreferences(
                         genres = state.selectedGenres,
@@ -148,12 +149,15 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier) {
 
     Text(
         text = title,
-        fontSize = 20.sp,
+        fontSize = dimensionResource(R.dimen.onboarding_section_header_text_size).value.sp,
         fontWeight = FontWeight.Bold,
         color = colorResource(R.color.md_theme_primary_mediumContrast),
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(
+                horizontal = dimensionResource(R.dimen.onboarding_screen_padding_horizontal),
+                vertical = dimensionResource(R.dimen.onboarding_section_header_padding_vertical)
+            )
     )
 }
 
@@ -177,7 +181,12 @@ fun SearchArtistBarWithSuggestions(
             OutlinedTextField(
                 value = query,
                 onValueChange = { onQueryChange(it) },
-                placeholder = { Text("Search artists...", fontSize = 14.sp) },
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.onboarding_artists_search_placeholder),
+                        fontSize = dimensionResource(R.dimen.onboarding_search_text_size).value.sp
+                    )
+                },
                 singleLine = true,
                 shape = MaterialTheme.shapes.medium,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -195,10 +204,10 @@ fun SearchArtistBarWithSuggestions(
                     unfocusedPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer),
                     disabledPlaceholderColor = colorResource(R.color.md_theme_onSecondaryContainer)
                 ),
-                textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+                textStyle = LocalTextStyle.current.copy(fontSize = dimensionResource(R.dimen.onboarding_search_text_size).value.sp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = dimensionResource(R.dimen.onboarding_search_horizontal_padding))
             )
 
             if (query.isNotEmpty()) {
@@ -230,7 +239,7 @@ fun SearchArtistBarWithSuggestions(
             onArtistToggled = onArtistToggled,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = dimensionResource(R.dimen.onboarding_search_horizontal_padding))
         )
     }
 }
@@ -246,9 +255,9 @@ fun ArtistSuggestionsList(
 
     LazyColumn(
         modifier = modifier
-            .heightIn(max = 300.dp)
-            .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .heightIn(max = dimensionResource(R.dimen.onboarding_suggestions_max_height))
+            .padding(vertical = dimensionResource(R.dimen.onboarding_suggestions_vertical_padding)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.onboarding_suggestions_item_spacing))
     ) {
         items(artists) { artist ->
             SuggestionArtistBox(
@@ -270,37 +279,39 @@ fun ArtistBox(
 
     Box(
         modifier = Modifier
-            .size(150.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(dimensionResource(R.dimen.onboarding_artist_box_size))
+            .clip(RoundedCornerShape(dimensionResource(R.dimen.onboarding_artist_box_corner_radius)))
             .background(
                 if (!isSelected) colorResource(R.color.md_theme_primaryContainer)
                 else colorResource(R.color.md_theme_primary_mediumContrast)
             )
             .border(
-                width = 2.dp,
+                width = dimensionResource(R.dimen.onboarding_artist_box_border_width),
                 color = colorResource(R.color.md_theme_primary), // choose a subtle outline color
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.onboarding_artist_box_corner_radius))
             )
             .clickable { onClick() }
     ) {
         Image(
             painter = painterResource(R.drawable.dualipa),
             modifier = Modifier
-                .padding(top = 8.dp)
+                .padding(top = dimensionResource(R.dimen.onboarding_artist_image_top_padding))
                 .clip(CircleShape)
-                .size(90.dp)
+                .size(dimensionResource(R.dimen.onboarding_artist_image_size))
                 .align(Alignment.TopCenter),
             contentDescription = null
         )
         Text(
             text = artist.artistName,
-            fontSize = 16.sp,
+            fontSize = dimensionResource(R.dimen.onboarding_artist_name_text_size).value.sp,
             color = if (isSelected) colorResource(R.color.md_theme_onPrimary_mediumContrast)
             else colorResource(R.color.md_theme_onPrimaryContainer),
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 8.dp, end = 12.dp)
+                .padding(
+                    bottom = dimensionResource(R.dimen.onboarding_artist_name_bottom_padding),
+                )
         )
         // Check/Plus icon in bottom-right corner
         Icon(
@@ -311,9 +322,9 @@ fun ArtistBox(
             else
                 colorResource(R.color.md_theme_onPrimaryContainer),
             modifier = Modifier
-                .size(40.dp)
+                .size(dimensionResource(R.dimen.onboarding_artist_action_icon_size))
                 .align(Alignment.TopEnd)
-                .padding(8.dp)
+                .padding(dimensionResource(R.dimen.onboarding_artist_action_icon_padding))
         )
 
     }
@@ -331,15 +342,15 @@ fun SuggestionArtistBox(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(dimensionResource(R.dimen.onboarding_artist_box_corner_radius)))
             .background(
                 if (isSelected) colorResource(R.color.md_theme_primary_mediumContrast)
                 else colorResource(R.color.md_theme_primaryContainer)
             )
             .border(
-                width = 2.dp,
+                width = dimensionResource(R.dimen.onboarding_artist_box_border_width),
                 color = colorResource(R.color.md_theme_primary), // choose a subtle outline color
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.onboarding_artist_box_corner_radius))
             )
             .clickable {
                 onClick(artist)
@@ -357,20 +368,23 @@ fun SuggestionArtistBox(
                     ).show()
                 }
             }
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(
+                horizontal = dimensionResource(R.dimen.onboarding_suggestion_padding_horizontal),
+                vertical = dimensionResource(R.dimen.onboarding_suggestion_padding_vertical)
+            )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
                 painter = painterResource(R.drawable.dualipa), // replace with actual artist image
                 contentDescription = null,
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(dimensionResource(R.dimen.onboarding_suggestion_image_size))
                     .clip(CircleShape)
             )
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.onboarding_artist_name_end_padding)))
             Text(
                 text = artist.artistName,
-                fontSize = 16.sp,
+                fontSize = dimensionResource(R.dimen.onboarding_artist_name_text_size).value.sp,
                 color = if (isSelected)
                     colorResource(R.color.md_theme_onPrimary)
                 else colorResource(R.color.md_theme_onPrimaryContainer),
@@ -385,7 +399,7 @@ fun SuggestionArtistBox(
                     colorResource(R.color.md_theme_onPrimary_mediumContrast)
                 else
                     colorResource(R.color.md_theme_onPrimaryContainer),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.onboarding_suggestion_icon_size))
             )
         }
     }
@@ -402,9 +416,14 @@ fun ArtistsGrid(
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 80.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(
+            start = dimensionResource(R.dimen.onboarding_artist_grid_spacing),
+            end = dimensionResource(R.dimen.onboarding_artist_grid_spacing),
+            top = dimensionResource(R.dimen.onboarding_artist_grid_spacing),
+            bottom = dimensionResource(R.dimen.onboarding_artist_grid_bottom_padding)
+        ),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.onboarding_artist_grid_spacing)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.onboarding_artist_grid_spacing)),
         modifier = modifier
     ) {
         items(artists) { artist ->
@@ -421,7 +440,7 @@ fun ArtistsGrid(
 @Preview
 @Composable
 fun ArtistBoxPreview() {
-    
+
     ArtistBox(
         ArtistDetails(artistName = "The IDK Loartet"),
         isSelected = false,

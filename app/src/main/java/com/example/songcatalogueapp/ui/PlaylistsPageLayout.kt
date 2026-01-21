@@ -26,7 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.core.model.Playlist
 import com.example.songcatalogueapp.core.model.PlaylistColor
+import com.example.songcatalogueapp.core.model.PlaylistTitle
 import com.example.songcatalogueapp.ui.viewmodel.PlaylistsViewModel
 import com.example.songcatalogueapp.ui.viewmodel.SongListViewModel
 
@@ -49,9 +52,12 @@ fun PlaylistsPageScreen(
     val state by playlistsViewModel.state.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize()) {
+
         // Dynamic header: show "Playlists" or selected playlist's title
         PageHeader(
-            title = state.selectedPLaylist?.title ?: "Playlists",
+            title = state.selectedPLaylist
+                ?.let { playlistTitle(it.titleKey) }
+                ?: stringResource(R.string.playlists),
             showBackArrow = if(state.selectedPLaylist != null) true else false,
             onBackClick = { playlistsViewModel.clearSelectedPlaylist() }
         )
@@ -84,9 +90,9 @@ fun PlaylistGrid(
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        contentPadding = PaddingValues(dimensionResource(R.dimen.playlist_grid_padding)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.playlist_grid_spacing)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.playlist_grid_spacing))
     ) {
         itemsIndexed(playlistsList) {index,  playlist ->
             PlaylistCard(playlist = playlist, onClick = onClick, index = index)
@@ -114,21 +120,21 @@ fun PlaylistCard(
         Box(
             modifier = Modifier
                 .aspectRatio(1f) // perfect square
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(dimensionResource(R.dimen.playlist_card_corner_radius)))
                 .background(color = background)
-                .padding(12.dp)
+                .padding(dimensionResource(R.dimen.playlist_card_inner_padding))
         ) {
             // Song count badge (bottom-left)
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(dimensionResource(R.dimen.playlist_badge_corner_radius)))
                     .background(textColor)
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    .padding(horizontal = dimensionResource(R.dimen.playlist_badge_horizontal_padding), vertical = dimensionResource(R.dimen.playlist_badge_vertical_padding))
             ) {
                 Text(
-                    text = "${playlist.songs.size} songs",
-                    fontSize = 13.sp,
+                    text = stringResource(R.string.playlist_song_count, playlist.songs.count()),
+                    fontSize = dimensionResource(R.dimen.playlist_badge_text_size).value.sp,
                     color = Color.White,
                     fontWeight = FontWeight.Medium
                 )
@@ -138,7 +144,7 @@ fun PlaylistCard(
             Icon(
                 painter = painterResource(R.drawable.heart_full),
                 contentDescription = "Playlist favorite",
-                modifier = Modifier.align(Alignment.Center).size(100.dp),
+                modifier = Modifier.align(Alignment.Center).size(dimensionResource(R.dimen.playlist_heart_icon_size)),
                 tint = textColor
             )
         }
@@ -146,9 +152,14 @@ fun PlaylistCard(
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = playlist.title,
+            text = when(playlist.titleKey){
+                PlaylistTitle.DISCOVER -> stringResource(R.string.discover_playlist_name)
+                PlaylistTitle.YOUR_SHELF -> stringResource(R.string.your_shelf_playlist_name)
+                PlaylistTitle.YOUR_FAV_GENRES -> stringResource(R.string.favourite_genre_playlist_name)
+                PlaylistTitle.YOUR_FAV_ARTISTS -> stringResource(R.string.favourite_artist_playlist_name)
+            },
             fontWeight = FontWeight.SemiBold,
-            fontSize = 16.sp,
+            fontSize = dimensionResource(R.dimen.playlist_title_text_size).value.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -158,26 +169,12 @@ fun PlaylistCard(
     }
 }
 
-@Preview
 @Composable
-fun PlaylistPreview() {
-    val playlist = Playlist(id = 2, title = "Demo playlist")
-    val playlists = listOf<Playlist>(
-        Playlist(title = "Play 1"),
-        Playlist(title = "Play 2"),
-        Playlist(title = "Play 3"),
-        Playlist(title = "Play 4"),
-        Playlist(title = "Play 5"),
-        Playlist(title = "Play 2"),
-        Playlist(title = "Play 3"),
-        Playlist(title = "Play 4"),
-        Playlist(title = "Play 5")
-    )
-    Column(modifier = Modifier.fillMaxSize()) {
-
-        PageHeader(
-            title = "Playlists"
-        )
-        PlaylistGrid(playlistsList = playlists, onClick = {})
+fun playlistTitle(playlistTitle: PlaylistTitle): String {
+    return when (playlistTitle) {
+        PlaylistTitle.YOUR_FAV_ARTISTS -> stringResource(R.string.favourite_artist_playlist_name)
+        PlaylistTitle.YOUR_FAV_GENRES -> stringResource(R.string.favourite_genre_playlist_name)
+        PlaylistTitle.DISCOVER -> stringResource(R.string.discover_playlist_name)
+        PlaylistTitle.YOUR_SHELF -> stringResource(R.string.your_shelf_playlist_name)
     }
 }

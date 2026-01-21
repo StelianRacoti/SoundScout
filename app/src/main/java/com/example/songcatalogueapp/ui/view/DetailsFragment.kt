@@ -39,6 +39,7 @@ class DetailsFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         _binding = FragmentDetailsBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -46,15 +47,9 @@ class DetailsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1️⃣ Observe the song
         observeSong()
-
-        // 2️⃣ Load the song from the use case
         detailsViewModel.loadSong(songId)
-
-        // 3️⃣ Setup the tabs
         initViewPager()
-
         setOnClickListeners()
     }
 

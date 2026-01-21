@@ -45,9 +45,9 @@ class RegisterFragment : Fragment() {
 
         //using insets so that the keyboard doesn't cover up the edit box
 
-        ViewCompat.setOnApplyWindowInsetsListener(view) {v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
             val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(0,0,0,imeInsets.bottom)
+            v.setPadding(0, 0, 0, imeInsets.bottom)
             insets
         }
 
@@ -62,6 +62,7 @@ class RegisterFragment : Fragment() {
     }
 
     private fun startCoroutines() {
+
         lifecycleScope.launch {
             registerViewModel.validCredentials.flowWithLifecycle(
                 lifecycle,
@@ -81,6 +82,7 @@ class RegisterFragment : Fragment() {
     }
 
     private fun mapErrors(authStatus: AuthStatus.AuthError) {
+
         when (authStatus.error) {
             AuthError.INVALID_NAME -> binding.editTextName.error =
                 getString(R.string.name_surname_error)
@@ -123,7 +125,8 @@ class RegisterFragment : Fragment() {
         }
     }
 
-    private fun setFocusListeners(){
+    private fun setFocusListeners() {
+
         with(binding) {
             editTextName.setOnFocusChangeListener { v, hasFocus ->
                 if (hasFocus) scrollToView(v)

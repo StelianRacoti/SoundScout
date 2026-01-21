@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -90,13 +91,13 @@ fun SongListScreen(
 
         // Page header
         PageHeader(
-            title = "Song Collection",
+            title = stringResource(R.string.song_list_title),
             query = uiState.searchQuery,
-            searchBarText = "Search songs...",
+            searchBarText = stringResource(R.string.song_list_search_placeholder),
             onSearchQueryChange = onSearchQueryChange
         )
 
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.song_list_top_spacer_height)))
 
         // Loading state
         AnimatedVisibility(
@@ -141,14 +142,14 @@ private fun SongTitleElement(songTitle: String) {
         fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
         color = colorResource(R.color.md_theme_onPrimaryContainer),
         fontWeight = FontWeight.Bold,
-        fontSize = 20.sp,
+        fontSize = dimensionResource(R.dimen.song_title_font_size).value.sp,
         maxLines = 1,
         overflow = TextOverflow.Clip,
         modifier = Modifier.basicMarquee(
             iterations = 1,
             initialDelayMillis = 1000,
             repeatDelayMillis = 2000,
-            velocity = 25.dp
+            velocity = dimensionResource(R.dimen.song_title_marquee_velocity)
         )
     )
 
@@ -160,6 +161,8 @@ private fun SongArtistElement(artist: String) {
     Text(
         text = artist,
         color = colorResource(R.color.md_theme_onPrimaryContainer),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         fontSize = dimensionResource(R.dimen.song_artist_font_size).value.sp
     )
 }
@@ -199,8 +202,8 @@ private fun ListItem(
         modifier = Modifier
             .fillMaxWidth()
             .background(colorResource(R.color.md_theme_primaryContainer))
-            .height(80.dp)
-            .padding(horizontal = 16.dp),
+            .height(dimensionResource(R.dimen.song_list_item_height))
+            .padding(horizontal = dimensionResource(R.dimen.song_list_item_horizontal_padding)),
         verticalAlignment = Alignment.CenterVertically
     ) {
 
@@ -215,7 +218,7 @@ private fun ListItem(
 
             SongAlbumImageElement(painterResource(R.drawable.album_image))
 
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(dimensionResource(R.dimen.song_list_item_inner_spacing)))
 
             // ⬅️ Text column is constrained
             Column(
@@ -237,7 +240,7 @@ private fun ListItem(
         }
 
 
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(dimensionResource(R.dimen.song_list_item_inner_spacing)))
 
 
         Icon(
@@ -245,9 +248,9 @@ private fun ListItem(
                 if (isFavourite) R.drawable.heart_full
                 else R.drawable.heart_empty
             ),
-            contentDescription = "Toggle favorite",
+            contentDescription = null,
             modifier = Modifier
-                .size(32.dp)
+                .size(dimensionResource(R.dimen.song_list_favourite_icon_size))
                 .clickable { onFavouriteClick(song.id) },
             tint = colorResource(R.color.md_theme_primary)
         )
@@ -275,9 +278,6 @@ fun SongList(
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                //bottom = 16.dp
-            )
         ) {
             items(songList) { song ->
                 ListItem(
@@ -302,55 +302,62 @@ fun PageHeader(
     onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+
     Column(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.statusBars)
-            .background(colorResource(R.color.md_theme_secondary_mediumContrast))
+            .background(colorResource(R.color.md_theme_secondary_mediumContrast)),
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier.padding(dimensionResource(R.dimen.page_header_padding)),
+            verticalArrangement = Arrangement.Center
+        ) {
 
             // Title row with optional back arrow
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (showBackArrow && onBackClick != null) {
                     Icon(
                         painter = painterResource(R.drawable.back_arrow),
-                        contentDescription = "Back",
+                        contentDescription = null,
                         modifier = Modifier
                             .clickable { onBackClick() }
-                            .size(32.dp),
+                            .size(dimensionResource(R.dimen.page_header_icon_size)),
                         tint = Color.White
                     )
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.page_header_icon_spacing)))
                 }
 
                 Text(
                     text = title,
-                    fontSize = 28.sp,
+                    fontSize = dimensionResource(R.dimen.page_header_title_size).value.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
-                    color = colorResource(R.color.md_theme_onTertiary)
+                    color = colorResource(R.color.md_theme_onTertiary),
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
 
             // Optional search bar
             if (onSearchQueryChange != null) {
+                Spacer(modifier = Modifier.height(12.dp))
                 OutlinedTextField(
                     value = query,
                     onValueChange = onSearchQueryChange,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 48.dp), // ✅ Material-safe minimum
+                        .heightIn(min = dimensionResource(R.dimen.search_bar_min_height)), // ✅ Material-safe minimum
                     placeholder = {
                         Text(
                             text = searchBarText,
-                            fontSize = 14.sp
+                            fontSize = dimensionResource(R.dimen.search_bar_text_size).value.sp
                         )
                     },
                     singleLine = true,
-                    textStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp),
+                    textStyle = TextStyle(
+                        fontSize = dimensionResource(R.dimen.search_bar_text_size).value.sp,
+                        lineHeight = dimensionResource(R.dimen.search_bar_line_height).value.sp
+                    ),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
                         unfocusedTextColor = colorResource(R.color.md_theme_onPrimaryContainer),
@@ -359,26 +366,6 @@ fun PageHeader(
                         unfocusedContainerColor = colorResource(R.color.md_theme_secondaryContainer)
                     )
                 )
-
-//                TextField(
-//                    value = query,
-//                    onValueChange = onSearchQueryChange,
-//                    singleLine = true,
-//                    modifier = Modifier
-//                        .fillMaxWidth()
-//                        .height(48.dp), // optional fixed height
-//                    textStyle = TextStyle(
-//                        fontSize = 12.sp,
-//                        color = colorResource(R.color.md_theme_onPrimaryContainer) // text color
-//                    ),
-//                    colors = TextFieldDefaults.colors(),
-//                    placeholder = {
-//                        Text(
-//                            text = "Search songs...", // your placeholder text
-//                            fontSize = 12.sp
-//                        )
-//                    }
-//                )
 
             }
         }

@@ -70,4 +70,87 @@
     <string name="broadcast_notification_content"> Received broadcast from Travel app </string>
     <string name="lyrics">Lyrics</string>
     <string name="empty_song_details">No song data</string>
+    <string name="favourite_genre_playlist_name">Your favourite genres</string>
+    <string name="favourite_artist_playlist_name">Your favourite artists</string>
+    <string name="discover_playlist_name">Discover new sounds</string>
+    <string name="your_shelf_playlist_name">Your shelf</string>
+    <string name="playlists">Playlists</string>
+    <string name="favourite_artists_section_title">Your favourite artists</string>
+    <string name="other_artists_section_title">Other artists</string>
+    <string name="first_screen_title">Pick your favourite genres</string>
+    <string name="first_screen_next_button_text">Next ></string>
+    <string name="second_screen_title"> Pick your favourite artists</string>
+    <string name="second_screen_section_title">Suggested artists</string>
+    <string name="second_screen_searchbar_placeholder">Search artists …</string>
+
+    <!-- Onboarding - Second Screen -->
+    <string name="onboarding_artists_title">Pick your favourite artists</string>
+    <string name="onboarding_artists_section_suggested">Suggested artists</string>
+    <string name="onboarding_artists_search_placeholder">Search artists...</string>
+    <string name="onboarding_finish_button">Finish</string>
+
+    <!-- Content descriptions -->
+    <string name="content_desc_clear_search">Clear search</string>
+    <string name="content_desc_artist_selected">Selected</string>
+    <string name="content_desc_artist_add">Add</string>
+
+    <!-- Toast messages -->
+    <string name="toast_artist_added">%1$s added to favourites</string>
+    <string name="toast_artist_removed">%1$s removed from favourites</string>
+
+    <!-- Playlists - Main Page -->
+    <string name="playlists_title">Playlists</string>
+
+    <!-- Playlist names -->
+    <string name="playlist_discover_name">Discover</string>
+    <string name="playlist_your_shelf_name">Your shelf</string>
+    <string name="playlist_favourite_genres_name">Favourite genres</string>
+    <string name="playlist_favourite_artists_name">Favourite artists</string>
+
+    <!-- Playlist card -->
+    <string name="playlist_song_count">%1$d songs</string>
+    <string name="content_desc_playlist_favorite">Playlist favorite</string>
+
+    <!-- Profile page -->
+    <string name="profile_header_greeting">Hey, %1$s</string>
+    <string name="profile_logout_button">Log out</string>
+
+    <!-- Section titles -->
+    <string name="profile_section_favourite_genres">Your favourite genres</string>
+    <string name="profile_section_favourite_artists">Your favourite artists</string>
+
+    <!-- Permissions / errors -->
+    <string name="profile_camera_permission_denied">Camera permission denied</string>
+
+    <!-- Profile picture -->
+    <string name="profile_picture_content_desc">Profile picture</string>
+    <string name="profile_edit_picture">Edit profile picture</string>
+
+    <!-- Bottom sheet -->
+    <string name="profile_change_picture_title">Change profile picture</string>
+    <string name="profile_take_photo">Take photo</string>
+    <string name="profile_choose_gallery">Choose from gallery</string>
+
+    <!-- Song list -->
+    <string name="song_list_title">Song Collection</string>
+    <string name="song_list_search_placeholder">Search songs...</string>
+
+    <string name="main_page_home">Home</string>
+    <string name="main_page_artists">Artists</string>
+    <string name="main_page_playlists">Playlists</string>
+    <string name="main_page_logout">Profile</string>
+    <string name="main_page_broadcast_button">Broadcast</string>
+    <string name="main_page_saved_button">Saved</string>
+    <string name="main_page_logout_button">Logout</string>
+
+    <string name="static_page_header_title">Title</string>
+
+    <string name="splash_screen_appname_sound">Sound</string>
+    <string name="splash_screen_appname_scout">Scout</string>
+
+
+
+
+
+
 </resources>

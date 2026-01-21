@@ -3,8 +3,9 @@ package com.example.songcatalogueapp.infra.repository
 import androidx.compose.ui.graphics.Color
 import com.example.myfirstproject.project.Song
 import com.example.songcatalogueapp.core.model.Playlist
-import com.example.songcatalogueapp.core.model.PlaylistIDs
 import com.example.songcatalogueapp.core.model.PlaylistColor
+import com.example.songcatalogueapp.core.model.PlaylistIDs
+import com.example.songcatalogueapp.core.model.PlaylistTitle
 import com.example.songcatalogueapp.core.model.SongDetails
 import com.example.songcatalogueapp.core.repository.PlaylistRepository
 import com.example.songcatalogueapp.core.repository.SongDetailsRepository
@@ -48,19 +49,19 @@ class PlaylistRepositoryImpl @Inject constructor(
             listOfNotNull(
                 buildPlaylist(
                     id = PlaylistIDs.FAV_ARTISTS,
-                    title = "Your favourite artists",
+                    titleKey = PlaylistTitle.YOUR_FAV_ARTISTS,
                     songs = favouriteArtistsSongs
                 ), buildPlaylist(
                     id = PlaylistIDs.FAV_GENRES,
-                    title = "Your favourite genres",
+                    titleKey = PlaylistTitle.YOUR_FAV_GENRES,
                     songs = favouriteGenresSongs
                 ), buildPlaylist(
                     id = PlaylistIDs.DISCOVER,
-                    title = "Discover new sounds",
+                    titleKey = PlaylistTitle.DISCOVER,
                     songs = discoverSongs
-                ) , buildPlaylist(
+                ), buildPlaylist(
                     id = PlaylistIDs.YOUR_SHELF,
-                    title = "Your favourite songs",
+                    titleKey = PlaylistTitle.YOUR_SHELF,
                     songs = favouriteSongs
                 )
 
@@ -74,7 +75,7 @@ class PlaylistRepositoryImpl @Inject constructor(
 
     private fun buildPlaylist(
         id: Int,
-        title: String,
+        titleKey: PlaylistTitle,
         songs: List<SongDetails>
     ): Playlist? {
         return if (songs.isNotEmpty()) {
@@ -87,7 +88,7 @@ class PlaylistRepositoryImpl @Inject constructor(
             }
             Playlist(
                 id = id,
-                title = title,
+                titleKey = titleKey,
                 songs = songs,
                 color = color
             )
@@ -96,6 +97,7 @@ class PlaylistRepositoryImpl @Inject constructor(
 
 
     // the following method is used in order to be able to reuse the SongList composable
+    // it turns a flow of a list of SongDetails into a flow of list of the corresponding Song
     override fun mapSongDetailsToSong(songDetails: List<SongDetails>): Flow<List<Song>> =
         combine(
             songDetails.map { songDetails ->

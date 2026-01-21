@@ -36,7 +36,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -59,10 +61,13 @@ private fun GenreSelection(
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(top = 30.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(bottom = 24.dp, top = 20.dp)
+            .padding(horizontal = dimensionResource(R.dimen.genre_selection_column_horizontal_padding))
+            .padding(top = dimensionResource(R.dimen.genre_selection_column_top_padding)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.genre_selection_vertical_arrangement_spacing)),
+        contentPadding = PaddingValues(
+            bottom = dimensionResource(R.dimen.genre_selection_content_padding_bottom),
+            top = dimensionResource(R.dimen.genre_selection_content_padding_top)
+        )
     ) {
         itemsIndexed(
             items = genres,
@@ -99,7 +104,6 @@ fun FirstScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-        //.background(colorResource(R.color.md_theme_background))
     ) {
         Image(
             painter = painterResource(R.drawable.background_onboarding),
@@ -107,10 +111,9 @@ fun FirstScreen(
             modifier = Modifier.matchParentSize()
         )
         Column(
-            modifier = Modifier.padding(bottom = 80.dp)
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.first_screen_bottom_padding))
         ) {
-            ScreenHeader(title = "Pick your favourite genres", onBack)
-            //ScreenQuestion("What genres of music do you listen to?")
+            ScreenHeader(title = stringResource(R.string.first_screen_title), onBack)
 
             GenreSelection(
                 genres = Genre.entries,
@@ -123,10 +126,10 @@ fun FirstScreen(
         }
 
         NextScreenElement(
-            displayText = "Next >",
+            displayText = stringResource(R.string.first_screen_next_button_text),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp)
+                .padding(dimensionResource(R.dimen.first_screen_next_button_padding))
                 .alpha(if (selectedGenres.isNotEmpty()) 1f else 0.4f)
                 .clickable(enabled = selectedGenres.isNotEmpty()) {
                     Log.d(
@@ -139,7 +142,6 @@ fun FirstScreen(
         )
     }
 }
-
 
 @Composable
 private fun GenreCard(
@@ -186,10 +188,10 @@ private fun GenreCard(
     AnimatedVisibility(visible = visible) {
         ElevatedCard(
             modifier = Modifier
-                .padding(horizontal = 12.dp)
+                .padding(horizontal = dimensionResource(R.dimen.first_screen_elevatedcard_horizontal_padding))
                 .fillMaxWidth()
                 .offset(y = offsetY)
-                .height(70.dp)
+                .height(dimensionResource(R.dimen.first_screen_elevatedcard_height))
                 .alpha(alpha)
                 .scale(scale)
                 .clickable {
@@ -198,7 +200,7 @@ private fun GenreCard(
                     isPressed = false
                 },
             elevation = CardDefaults.elevatedCardElevation(
-                defaultElevation = if (selected) 12.dp else 6.dp
+                defaultElevation = dimensionResource(R.dimen.first_screen_elevatedcard_selected_elevation)
             ),
             colors = CardDefaults.elevatedCardColors(
                 containerColor = if (selected)
@@ -210,12 +212,15 @@ private fun GenreCard(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.first_screen_genre_box_hor_padding),
+                        vertical = dimensionResource(R.dimen.first_screen_genre_box_ver_padding)
+                    )
             ) {
                 // Genre text
                 Text(
                     text = genre.displayName,
-                    fontSize = 28.sp,
+                    fontSize = dimensionResource(R.dimen.first_screen_genre_text_fontSize).value.sp,
                     fontWeight = if (selected)
                         FontWeight.Bold else FontWeight.Normal,
                     fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
@@ -237,18 +242,18 @@ private fun GenreCard(
                     else
                         colorResource(R.color.md_theme_onSecondaryContainer),
                     modifier = Modifier
-                        .padding(bottom = 12.dp)
+                        .padding(bottom = dimensionResource(R.dimen.first_screen_genre_icon_bottom_padding))
                         .align(Alignment.BottomEnd)
-                        .size(24.dp)
+                        .size(dimensionResource(R.dimen.first_screen_genre_icon_size))
                 )
             }
         }
     }
 }
 
-@Preview (showBackground = true)
+@Preview(showBackground = true)
 @Composable
-private fun SomePreview(){
+private fun SomePreview() {
     GenreCard(
         genre = Genre.POP,
         selected = false,

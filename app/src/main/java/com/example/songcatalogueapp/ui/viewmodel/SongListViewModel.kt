@@ -63,11 +63,12 @@ class SongListViewModel @Inject constructor(
         }
     }
 
-    private fun observeFavouriteSongs(){
+    private fun observeFavouriteSongs() {
+
         viewModelScope.launch {
             getFavouriteSongsUseCase().collect { favouritesIds ->
                 _state.update {
-                    it.copy(favouriteSongs = favouritesIds ?: emptyList())
+                    it.copy(favouriteSongs = favouritesIds)
                 }
 
             }
@@ -75,14 +76,14 @@ class SongListViewModel @Inject constructor(
     }
 
     fun toggleFavouriteSongSongList(songId: Int) {
-        viewModelScope.launch{
-            val currentFavourties = _state.value.favouriteSongs
+        viewModelScope.launch {
+            val currentFavourites = _state.value.favouriteSongs
 
             val updatedFavourites =
-                if(songId in currentFavourties) {
-                    currentFavourties - songId
+                if (songId in currentFavourites) {
+                    currentFavourites - songId
                 } else {
-                    currentFavourties + songId
+                    currentFavourites + songId
                 }
 
             saveFavouriteSongsUseCase(updatedFavourites)

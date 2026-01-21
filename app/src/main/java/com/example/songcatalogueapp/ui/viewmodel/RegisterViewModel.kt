@@ -46,7 +46,12 @@ class RegisterViewModel @Inject constructor(
             } else if (!validConfirmPassword) {
                 _validCredentials.emit(AuthStatus.AuthError(AuthError.MISMATCHED_PASSWORDS))
             } else {
-                registerUserUseCase.invoke(email = email, password = password, nickname = nickname, name = nameSurname)
+                registerUserUseCase.invoke(
+                    email = email,
+                    password = password,
+                    nickname = nickname,
+                    name = nameSurname
+                )
                 _validCredentials.emit(AuthStatus.AuthSuccess())
             }
         }

@@ -36,6 +36,7 @@ class SongLyricsFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         _binding = FragmentSongLyricsBinding.inflate(inflater, container, false)
         songDetailsViewModel.getSongDetailsById(songId)
         startCoroutines()
@@ -43,6 +44,7 @@ class SongLyricsFragment : Fragment() {
     }
 
     private fun startCoroutines() {
+
         lifecycleScope.launch {
             songDetailsViewModel.songDetailsState.flowWithLifecycle(
                 lifecycle,

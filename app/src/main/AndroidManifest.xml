@@ -52,8 +52,8 @@
 
         <activity
             android:name=".ui.view.AuthActivity"
-            android:windowSoftInputMode="stateHidden|adjustResize"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".ui.view.MainActivity"
             android:exported="false" />
@@ -72,7 +72,6 @@
             android:exported="false"
             android:foregroundServiceType="shortService" />
     </application>
-
 
 
 </manifest>

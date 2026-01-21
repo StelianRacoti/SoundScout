@@ -8,8 +8,9 @@ import javax.inject.Inject
 class GetSongByIDUseCase @Inject constructor(
     private val songRepository: SongRepository
 ) {
-    operator fun invoke (songId: Int): Flow<Song> {
-        return  songRepository.findSongById(songId)
+
+    operator fun invoke(songId: Int): Flow<Song> {
+        return songRepository.findSongById(songId)
 
     }
 }

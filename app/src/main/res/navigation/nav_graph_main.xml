@@ -1,5 +1,4 @@
-<navigation
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph_main"
@@ -41,9 +40,9 @@
         android:id="@+id/playlistPageFragment"
         android:name="com.example.songcatalogueapp.ui.view.PlaylistPageFragment">
 
-    <action
-        android:id="@+id/action_playlistsFragment_to_songDetailsFragment"
-        app:destination="@id/detailsFragment" />
+        <action
+            android:id="@+id/action_playlistsFragment_to_songDetailsFragment"
+            app:destination="@id/detailsFragment" />
 
     </fragment>
 
@@ -51,8 +50,7 @@
 
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.example.songcatalogueapp.ui.view.ProfileFragment">
-    </fragment>
+        android:name="com.example.songcatalogueapp.ui.view.ProfileFragment"></fragment>
 
     <!-- ================= GLOBAL ACTIONS ================= -->
 
@@ -74,7 +72,8 @@
         app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />
 
-    <action android:id="@+id/action_global_profileFragment"
+    <action
+        android:id="@+id/action_global_profileFragment"
         app:destination="@+id/profileFragment"
         app:popUpTo="@id/songListFragment"
         app:popUpToInclusive="false" />

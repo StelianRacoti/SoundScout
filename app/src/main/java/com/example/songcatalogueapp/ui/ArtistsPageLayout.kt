@@ -2,7 +2,6 @@ package com.example.songcatalogueapp.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -35,25 +34,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.songcatalogueapp.R
 import com.example.songcatalogueapp.core.model.ArtistDetails
 import com.example.songcatalogueapp.ui.viewmodel.ArtistsPageViewModel
 import com.example.songcatalogueapp.util.formatFollowers
-import kotlinx.coroutines.delay
 
 @Composable
 fun ArtistsPageScreen(
     artistsPageViewModel: ArtistsPageViewModel
 ) {
+
     val state by artistsPageViewModel.state.collectAsStateWithLifecycle()
 
     ArtistsPageScreen(
@@ -75,9 +75,9 @@ fun ArtistsPageScreen(
     lastToggledArtistId: Int?,
     onToggleDeferred: (Int) -> Unit
 ) {
+
     Column(modifier = Modifier.fillMaxSize()) {
 
-        // Page header
         PageHeader(
             title = "Artists",
             query = uiState.searchQuery,
@@ -110,13 +110,14 @@ fun ArtistList(
     onArtistClick: (Int) -> Unit,
     onToggleDeferred: (Int) -> Unit
 ) {
+
     val favouriteArtists = artists.filter { it.id in selectedArtistIds }.sortedBy { it.artistName }
     val otherArtists = artists.filter { it.id !in selectedArtistIds }.sortedBy { it.artistName }
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
 
         if (favouriteArtists.isNotEmpty()) {
-            item { ArtistSectionHeader(title = "Your favourite artists") }
+            item { ArtistSectionHeader(title = stringResource(R.string.favourite_artists_section_title)) }
             items(favouriteArtists, key = { "fav -${it.id}" }) { artist ->
                 AnimatedArtistListItem(
                     artist = artist,
@@ -129,8 +130,8 @@ fun ArtistList(
         }
 
         if (otherArtists.isNotEmpty()) {
-            item { ArtistSectionHeader(title = "Other artists") }
-            items(otherArtists, key = { "other -${it.id} "}) { artist ->
+            item { ArtistSectionHeader(title = stringResource(R.string.other_artists_section_title)) }
+            items(otherArtists, key = { "other -${it.id} " }) { artist ->
                 AnimatedArtistListItem(
                     artist = artist,
                     isSelected = false,
@@ -162,8 +163,8 @@ fun ArtistListItem(
                     if (isSelected) colorResource(R.color.md_theme_primary)
                     else colorResource(R.color.md_theme_primaryContainer)
                 )
-                .heightIn(min = 80.dp)
-                .padding(horizontal = 16.dp),
+                .heightIn(min = dimensionResource(R.dimen.artist_item_heightIn))
+                .padding(horizontal = dimensionResource(R.dimen.artist_item_padding_horizontal)),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
@@ -171,16 +172,16 @@ fun ArtistListItem(
                 painter = painterResource(R.drawable.dualipa),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(dimensionResource(R.dimen.artist_item_image_size))
                     .clip(CircleShape)
             )
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.artist_item_image_content_spacer_width)))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = artist.artistName,
-                    fontSize = 20.sp,
+                    fontSize = dimensionResource(R.dimen.artist_item_name_fontSize).value.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily(Font(R.font.bruno_ace_sc)),
                     maxLines = 1,
@@ -193,7 +194,7 @@ fun ArtistListItem(
 
                 Text(
                     text = artist.genres.joinToString(", ") { it.displayName },
-                    fontSize = 18.sp,
+                    fontSize = dimensionResource(R.dimen.artist_item_genres_fontSize).value.sp,
                     color = if (isSelected)
                         colorResource(R.color.md_theme_onPrimary)
                     else
@@ -202,7 +203,7 @@ fun ArtistListItem(
 
                 Text(
                     text = "${formatFollowers(artist.numberOfFollowers)} followers",
-                    fontSize = 16.sp,
+                    fontSize = dimensionResource(R.dimen.artist_item_followers_fontSize).value.sp,
                     color = if (isSelected)
                         colorResource(R.color.md_theme_onPrimary)
                     else
@@ -219,14 +220,16 @@ fun ArtistListItem(
                 else
                     colorResource(R.color.md_theme_onPrimaryContainer),
                 contentDescription = null,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.artist_item_icon_size))
             )
         }
 
         Spacer(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(2.dp)
+                .height(
+                    dimensionResource(R.dimen.list_spacer_height)
+                )
                 .background(colorResource(R.color.md_theme_background))
         )
     }
@@ -273,8 +276,11 @@ fun ArtistSectionHeader(title: String) {
         modifier = Modifier
             .fillMaxWidth()
             .background(colorResource(R.color.md_theme_background))
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        fontSize = 18.sp,
+            .padding(
+                horizontal = dimensionResource(R.dimen.artist_section_horizontal_padding),
+                vertical = dimensionResource(R.dimen.artist_section_vertical_padding)
+            ),
+        fontSize = dimensionResource(R.dimen.artist_section_fontSize).value.sp,
         fontWeight = FontWeight.Bold,
         color = colorResource(R.color.md_theme_primary)
     )

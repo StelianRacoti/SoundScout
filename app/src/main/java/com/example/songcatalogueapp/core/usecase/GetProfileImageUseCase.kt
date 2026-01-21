@@ -7,6 +7,7 @@ import javax.inject.Inject
 class GetProfileImageUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
+
     operator fun invoke(): Flow<String?> {
         return userRepository.getProfileImage()
     }

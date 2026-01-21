@@ -47,7 +47,7 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
 
     fun getIntList(key: String): List<Int> {
         val json = prefs.getString(key, null)
-        if(json.isNullOrBlank()) return emptyList()
+        if (json.isNullOrBlank()) return emptyList()
 
         return try {
             val type = object : TypeToken<List<Int>>() {}.type
@@ -64,6 +64,6 @@ class SharedPreferencesHelper @Inject constructor(private val prefs: SharedPrefe
         const val NAME = "name"
         const val NICKNAME = "nickname"
         const val PROFILE_IMAGE_URI = "profileImageUri"
-        const val FAVOURITE_SONGS ="favouriteSongs"
+        const val FAVOURITE_SONGS = "favouriteSongs"
     }
 }

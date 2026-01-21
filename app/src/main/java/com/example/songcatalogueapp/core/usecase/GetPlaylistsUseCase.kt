@@ -8,7 +8,8 @@ import javax.inject.Inject
 class GetPlaylistsUseCase @Inject constructor(
     private val playlistRepository: PlaylistRepository
 ) {
-    operator fun invoke() : Flow<List<Playlist>> {
+
+    operator fun invoke(): Flow<List<Playlist>> {
         return playlistRepository.getGeneratedPlaylists()
     }
 

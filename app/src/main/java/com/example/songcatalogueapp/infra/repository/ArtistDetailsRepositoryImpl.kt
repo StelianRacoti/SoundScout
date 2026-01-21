@@ -14,14 +14,17 @@ class ArtistDetailsRepositoryImpl @Inject constructor(
     ArtistDetailsRepository {
 
     override fun findArtistDetailsById(songId: Int): Flow<ArtistDetails?> = flow {
+
         emit(artistsDetailsDataSource.artistDetailsList.find { it.id == songId })
     }
 
     override fun getAllArtistDetails(): Flow<List<ArtistDetails>> = flow {
+
         emit(artistsDetailsDataSource.artistDetailsList)
     }
 
     override fun getArtistsByGenres(genresOrdinals: List<Int>): Flow<List<ArtistDetails>> = flow {
+
         val selectedGenres = genresOrdinals.mapNotNull { ordinal ->
             Genre.entries.getOrNull(ordinal)
         }

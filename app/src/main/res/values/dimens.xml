@@ -17,14 +17,211 @@
     <dimen name="item_height">100dp</dimen>
     <dimen name="song_image_size">70dp</dimen>
     <dimen name="song_image_padding">10dp</dimen>
-    <dimen name="list_spacer_height">2dp</dimen>
+    <dimen name="list_spacer_height">4dp</dimen>
     <dimen name="item_spacer_height">10dp</dimen>
     <dimen name="title_start_margin">16dp</dimen>
     <dimen name="artist_start_margin">14dp</dimen>
-    <dimen name="song_title_font_size">30sp</dimen>
     <dimen name="song_artist_font_size">18sp</dimen>
     <dimen name="song_genre_font_size">16sp</dimen>
     <dimen name="details_tab_padding">16dp</dimen>
     <dimen name="details_text_size">16sp</dimen>
     <dimen name="details_padding_bottom">8dp</dimen>
+    <dimen name="artist_item_heightIn">80dp</dimen>
+    <dimen name="artist_item_padding_horizontal">16dp</dimen>
+    <dimen name="artist_item_image_size">64dp</dimen>
+    <dimen name="artist_item_image_content_spacer_width">16dp</dimen>
+    <dimen name="artist_item_name_fontSize">20sp</dimen>
+    <dimen name="artist_item_genres_fontSize">18sp</dimen>
+    <dimen name="artist_item_followers_fontSize">16sp</dimen>
+    <dimen name="artist_item_icon_size">24dp</dimen>
+    <dimen name="artist_list_animation_delay">200</dimen>
+    <dimen name="artist_section_fontSize">18sp</dimen>
+    <dimen name="artist_section_horizontal_padding">16dp</dimen>
+    <dimen name="artist_section_vertical_padding">12dp</dimen>
+    <dimen name="onboarding_back_arrow_size">50dp</dimen>
+    <dimen name="onboarding_back_arrow_padding">10dp</dimen>
+    <dimen name="onboarding_title_fontSize">18sp</dimen>
+    <dimen name="onboarding_header_all_padding">16dp</dimen>
+    <dimen name="onboarding_header_top_padding">20dp</dimen>
+    <dimen name="onboarding_next_screen_button_width">100dp</dimen>
+    <dimen name="onboarding_next_screen_button_height">50dp</dimen>
+    <dimen name="onboarding_next_screen_button_rounded_corner">8dp</dimen>
+    <dimen name="onboarding_next_screen_button_fontSize">20sp</dimen>
+    <dimen name="genre_selection_column_horizontal_padding">16dp</dimen>
+    <dimen name="genre_selection_column_top_padding">30dp</dimen>
+    <dimen name="genre_selection_vertical_arrangement_spacing">12dp</dimen>
+    <dimen name="genre_selection_content_padding_bottom">24dp</dimen>
+    <dimen name="genre_selection_content_padding_top">20dp</dimen>
+    <dimen name="first_screen_bottom_padding">80dp</dimen>
+    <dimen name="first_screen_next_button_padding">16dp</dimen>
+    <dimen name="first_screen_elevatedcard_horizontal_padding">12dp</dimen>
+    <dimen name="first_screen_elevatedcard_height">70dp</dimen>
+    <dimen name="first_screen_elevatedcard_selected_elevation">12dp</dimen>
+    <dimen name="first_screen_elevatedcard_unselected_elevation">6dp</dimen>
+    <dimen name="first_screen_genre_box_hor_padding">20dp</dimen>
+    <dimen name="first_screen_genre_box_ver_padding">12dp</dimen>
+    <dimen name="first_screen_genre_text_fontSize">28sp</dimen>
+    <dimen name="first_screen_genre_icon_bottom_padding">12dp</dimen>
+    <dimen name="first_screen_genre_icon_size">24dp</dimen>
+
+    <!-- Onboarding - Second Screen spacing -->
+    <dimen name="onboarding_screen_padding_horizontal">16dp</dimen>
+    <dimen name="onboarding_screen_padding_vertical">8dp</dimen>
+
+    <dimen name="onboarding_section_spacing">8dp</dimen>
+
+    <!-- Search bar -->
+    <dimen name="onboarding_search_text_size">14sp</dimen>
+    <dimen name="onboarding_search_horizontal_padding">16dp</dimen>
+
+    <!-- Section header -->
+    <dimen name="onboarding_section_header_text_size">20sp</dimen>
+    <dimen name="onboarding_section_header_padding_vertical">8dp</dimen>
+
+    <!-- Artist grid -->
+    <dimen name="onboarding_artist_grid_spacing">16dp</dimen>
+    <dimen name="onboarding_artist_grid_bottom_padding">80dp</dimen>
+
+    <!-- Artist box -->
+    <dimen name="onboarding_artist_box_size">150dp</dimen>
+    <dimen name="onboarding_artist_box_corner_radius">12dp</dimen>
+    <dimen name="onboarding_artist_box_border_width">2dp</dimen>
+
+    <dimen name="onboarding_artist_image_size">90dp</dimen>
+    <dimen name="onboarding_artist_image_top_padding">8dp</dimen>
+
+    <dimen name="onboarding_artist_name_text_size">14sp</dimen>
+    <dimen name="onboarding_artist_name_bottom_padding">8dp</dimen>
+    <dimen name="onboarding_artist_name_end_padding">12dp</dimen>
+
+    <dimen name="onboarding_artist_action_icon_size">40dp</dimen>
+    <dimen name="onboarding_artist_action_icon_padding">8dp</dimen>
+
+    <!-- Suggestions list -->
+    <dimen name="onboarding_suggestions_max_height">300dp</dimen>
+    <dimen name="onboarding_suggestions_vertical_padding">8dp</dimen>
+    <dimen name="onboarding_suggestions_item_spacing">4dp</dimen>
+
+    <!-- Suggestion item -->
+    <dimen name="onboarding_suggestion_image_size">48dp</dimen>
+    <dimen name="onboarding_suggestion_icon_size">24dp</dimen>
+    <dimen name="onboarding_suggestion_padding_horizontal">12dp</dimen>
+    <dimen name="onboarding_suggestion_padding_vertical">8dp</dimen>
+
+    <!-- Playlist grid -->
+    <dimen name="playlist_grid_padding">16dp</dimen>
+    <dimen name="playlist_grid_spacing">16dp</dimen>
+
+    <!-- Playlist card -->
+    <dimen name="playlist_card_corner_radius">16dp</dimen>
+    <dimen name="playlist_card_inner_padding">12dp</dimen>
+    <dimen name="playlist_card_spacing_bottom">4dp</dimen>
+
+    <!-- Song count badge -->
+    <dimen name="playlist_badge_corner_radius">12dp</dimen>
+    <dimen name="playlist_badge_horizontal_padding">10dp</dimen>
+    <dimen name="playlist_badge_vertical_padding">4dp</dimen>
+    <dimen name="playlist_badge_text_size">11sp</dimen>
+
+    <!-- Playlist icon -->
+    <dimen name="playlist_heart_icon_size">100dp</dimen>
+
+    <!-- Playlist title -->
+    <dimen name="playlist_title_text_size">16sp</dimen>
+
+    <!-- Screen padding -->
+    <dimen name="profile_screen_padding">16dp</dimen>
+
+    <!-- Profile picture -->
+    <dimen name="profile_picture_size">140dp</dimen>
+    <dimen name="profile_picture_padding">8dp</dimen>
+    <dimen name="profile_picture_border_width">3dp</dimen>
+    <dimen name="profile_picture_placeholder_padding">20dp</dimen>
+
+    <!-- Edit icon -->
+    <dimen name="profile_edit_button_size">36dp</dimen>
+    <dimen name="profile_edit_icon_size">18dp</dimen>
+    <dimen name="profile_edit_button_padding">12dp</dimen>
+
+    <!-- Text spacing -->
+    <dimen name="profile_section_spacing">12dp</dimen>
+    <dimen name="profile_large_spacing">24dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="profile_name_text_size">24sp</dimen>
+    <dimen name="profile_section_title_text_size">18sp</dimen>
+    <dimen name="profile_chip_text_size">14sp</dimen>
+    <dimen name="profile_picker_option_text_size">20sp</dimen>
+    <dimen name="profile_bottom_sheet_title_text_size">24sp</dimen>
+
+    <!-- Chips -->
+    <dimen name="profile_chip_horizontal_padding">12dp</dimen>
+    <dimen name="profile_chip_vertical_padding">6dp</dimen>
+    <dimen name="profile_artist_chip_horizontal_padding">14dp</dimen>
+    <dimen name="profile_artist_chip_vertical_padding">8dp</dimen>
+
+    <!-- Bottom sheet -->
+    <dimen name="profile_bottom_sheet_horizontal_padding">24dp</dimen>
+    <dimen name="profile_bottom_sheet_vertical_padding">16dp</dimen>
+    <dimen name="profile_bottom_sheet_spacing">20dp</dimen>
+
+    <!-- Picker option -->
+    <dimen name="profile_picker_icon_size">32dp</dimen>
+    <dimen name="profile_picker_row_vertical_padding">12dp</dimen>
+    <dimen name="profile_picker_icon_text_spacing">16dp</dimen>
+
+    <!-- Song list screen -->
+    <dimen name="song_list_top_spacer_height">2dp</dimen>
+
+    <!-- Song title -->
+    <dimen name="song_title_font_size">20sp</dimen>
+    <dimen name="song_title_marquee_velocity">25dp</dimen>
+
+    <!-- List item -->
+    <dimen name="song_list_item_height">80dp</dimen>
+    <dimen name="song_list_item_horizontal_padding">16dp</dimen>
+    <dimen name="song_list_item_inner_spacing">12dp</dimen>
+    <dimen name="song_list_favourite_icon_size">32dp</dimen>
+
+    <!-- Page header -->
+    <dimen name="page_header_padding">16dp</dimen>
+    <dimen name="page_header_title_size">24sp</dimen>
+    <dimen name="page_header_icon_size">32dp</dimen>
+    <dimen name="page_header_icon_spacing">12dp</dimen>
+
+    <!-- Search bar -->
+    <dimen name="search_bar_top_spacing">12dp</dimen>
+    <dimen name="search_bar_min_height">48dp</dimen>
+    <dimen name="search_bar_text_size">14sp</dimen>
+    <dimen name="search_bar_line_height">16sp</dimen>
+
+    <dimen name="artist_label_padding_start">20dp</dimen>
+    <dimen name="artist_label_text_size">18sp</dimen>
+    <dimen name="song_details_text_padding_start">8dp</dimen>
+    <dimen name="song_details_text_size_large">26sp</dimen>
+    <dimen name="song_details_text_size">16sp</dimen>
+    <dimen name="song_details_margin_top">12dp</dimen>
+    <dimen name="song_details_margin_top_extra">16dp</dimen>
+
+    <dimen name="youtube_player_height">200dp</dimen>
+    <dimen name="small_spacing">16dp</dimen>
+    <dimen name="lyrics_top_margin">8dp</dimen>
+    <dimen name="lyrics_line_spacing">4dp</dimen>
+
+    <dimen name="main_page_menu_height">50dp</dimen>
+    <dimen name="main_page_bottom_spacer_height">20dp</dimen>
+    <dimen name="main_page_button_icon_height">28dp</dimen>
+    <dimen name="main_page_button_margin_top">6dp</dimen>
+    <dimen name="main_page_button_margin_bottom">2dp</dimen>
+    <dimen name="main_page_button_text_size">10sp</dimen>
+
+    <dimen name="static_page_header_height">110dp</dimen>
+    <dimen name="static_page_header_padding">16dp</dimen>
+    <dimen name="static_page_header_back_size">32dp</dimen>
+    <dimen name="static_page_header_space_width">12dp</dimen>
+    <dimen name="static_page_header_title_text_size">28sp</dimen>
+    <dimen name="splash_screen_margin_horizontal">20dp</dimen>
+
+
+
 </resources>

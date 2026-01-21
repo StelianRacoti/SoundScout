@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 data class Playlist(
     val id: Int = 0,
-    val title: String = "",
+    val titleKey: PlaylistTitle,
     val songs: List<SongDetails> = emptyList(),
     val color: Color = Color.White
 )

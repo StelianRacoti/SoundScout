@@ -33,11 +33,15 @@ class ProfilePageViewModel @Inject constructor(
     private val _state = MutableStateFlow(ProfilePageState())
     val state: StateFlow<ProfilePageState> = _state
 
+    private val _setUserLoggedOutState = MutableSharedFlow<Unit>()
+    val setUserLoggedOutState: SharedFlow<Unit> = _setUserLoggedOutState
+
     init {
         observeUser()
     }
 
     private fun observeUser() {
+
         viewModelScope.launch {
             getSavedUserDataUseCase().collect { user ->
                 _state.update {
@@ -49,23 +53,19 @@ class ProfilePageViewModel @Inject constructor(
             }
 
             getAndMapFavouriteGenresUseCase().collect { genres ->
-
                 _state.update {
                     it.copy(
                         favouriteGenres = genres
                     )
                 }
-
             }
 
             getAndMapFavouriteArtistsUseCase().collect { artists ->
-
                 _state.update {
                     it.copy(
                         favouriteArtists = artists
                     )
                 }
-
             }
 
             getProfileImageUseCase().collect { uriString ->
@@ -76,9 +76,6 @@ class ProfilePageViewModel @Inject constructor(
 
         }
     }
-
-    private val _setUserLoggedOutState = MutableSharedFlow<Unit>()
-    val setUserLoggedOutState: SharedFlow<Unit> = _setUserLoggedOutState
 
     fun setUserLoggedOut() {
 

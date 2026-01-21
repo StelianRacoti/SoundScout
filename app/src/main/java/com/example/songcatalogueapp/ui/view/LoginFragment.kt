@@ -32,6 +32,7 @@ class LoginFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
         _binding = FragmentLoginBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -79,7 +80,6 @@ class LoginFragment : Fragment() {
 
     private fun addTextChangedListeners() {
 
-        // Update the button state everytime the text in the edit texts is changed
         binding.loginTextEmail.addTextChangedListener {
             updateButtonState()
         }
